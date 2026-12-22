@@ -31,11 +31,15 @@ The game opens with an animated title screen: the room photos pan, zoom and fade
 
 ## Photos and 3D view
 
-The five rooms and the character cards use real photos from [Pexels](https://www.pexels.com/license/) (free to use, no attribution required). Pexels photo IDs: rooms 20540999, 4508751, 3735741, 28501318, 19699979; Agent Nova 9944901; Coach Mia 9304682; drone 529598. The photos are embedded in `Index.html` (WebP), so the game still runs offline and on Apps Script.
+The five rooms and the character cards use real photos from [Pexels](https://www.pexels.com/license/) (free to use, no attribution required). Pexels photo IDs: rooms 20540999, 4508751, 3735741, 28501318, 19699979; Agent Nova 9944901 (also Agent A, background removed); Agent B 6690064 (background removed); Coach Mia 9304682; drone 529598. The photos are embedded in `Index.html` (WebP), so the game still runs offline and on Apps Script.
 
 The room photo moves slightly with the agent, the mouse and the phone's tilt (parallax), so the room feels like a real space. With reduced motion turned on, the photo stays still.
 
-## Agent look
+## Choose your agent
+
+The agent is a real person cut out of a photo. Pick **Agent A** (black suit, rope climber) or **Agent B** (climbing harness) in 選擇特務 / Choose your agent. The choice is saved in the browser. (Older versions used a drawn agent with outfit options; that drawing is now only a fallback.)
+
+## Agent look (old, fallback)
 On the home page, choose Agent Nova's outfit (stealth suit, classic suit, lab coat, leather jacket or neon tech suit), hair style, hair colour, skin tone and accessory, or press **Random look**. The preview updates at once, the choice is saved in the browser, and it does not change the score or the cloud record.
 
 ## AR mode
