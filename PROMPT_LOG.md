@@ -57,6 +57,7 @@
 | 47 | 好，重拍截圖更新簡報跟PDF跟講稿,然後ppt應該可以[…]用本地端給網址不要用github的然後qrcode也要 | Retook the screenshots and updated the slides, PDF and presenter script to v16. The slides now give the game link from the local server and a QR code instead of the GitHub link. (Part of the prompt is left out because it names a workplace.) |
 | 48 | 可不可以用之前隨機的不要用[…]的 | Went back to the random Cloudflare link. `分享給同學.bat` now also runs `share_qr.py`, which writes the new link and QR code into the slides each time and opens a large QR page. The slides, PDF and script no longer show a fixed address. |
 | 49 | 然後google sheet確定全不都連好了對八裡面還有一個index還要複製程式碼過去嗎 | Confirmed the local server reads and writes the Google Sheet; explained that pasting Index.html into Apps Script only updates the online /exec copy. |
+| 50 | Index貼好了也部署了 …/exec 這是新的 | Checked the new web app: it serves the v16 game and reads the sheet with the same token. Pointed the local server at the new deployment. The browser tab still showed the old title because the Code.gs in Apps Script was older, so I copied the current Code.gs for pasting. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
