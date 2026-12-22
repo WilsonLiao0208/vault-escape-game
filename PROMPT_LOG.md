@@ -26,6 +26,7 @@
 | 16 | 我每問一句幫我更新一次截圖 | The Word file of the conversation is now rebuilt after every question. |
 | 17 | 遊戲名字可以改白話一點嗎（選了「金庫大逃脫」） | Renamed the game from 懸空密令 to 金庫大逃脫 in the game, Apps Script, server, README, slides, PDF and speaker script. |
 | 18 | 等等人物有好看嗎?然後有腳色介紹嗎 | Added a Characters section on the home page: Agent Nova (follows the chosen look), Coach Mia and the security drone, each with a portrait, role and key facts in both languages. |
+| 19 | 然後臉跟眼睛那些都有喔 | Gave every face irises, pupils, highlights, eyelids, lashes and cheeks. In the portraits Nova wears the goggles on the forehead so the face shows. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
@@ -48,5 +49,6 @@
 | v7 | Agent look: five outfits, four hair styles, four hair colours, four skin tones and three accessories, saved in the browser. The agent is redrawn with longer limbs, a smaller head, shading and outfit details. |
 | v8 | Renamed the game to 金庫大逃脫 (a plainer, more game-like name). Nothing else changed. |
 | v9 | Characters section on the home page with portraits of Agent Nova, Coach Mia and the security drone, drawn with the in-game art. |
+| v10 | More detailed faces (eyes with iris, pupil, highlight and eyelid; cheeks). Goggles sit on the forehead in portraits. |
 
 The git history of this folder (`git log`) records the committed versions.

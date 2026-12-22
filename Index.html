@@ -592,7 +592,8 @@ let look=(()=>{const d={outfit:'stealth',hair:'short',hairCol:'black',skin:'s2',
 function shade(hex,k){const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return '#'+[n>>16,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')}
 function limb(c,pts,w,col){c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1]);
  c.strokeStyle=shade(col,-.55);c.lineWidth=w+2;c.stroke();c.strokeStyle=col;c.lineWidth=w;c.stroke();c.strokeStyle=shade(col,.22);c.lineWidth=Math.max(1,w*.28);c.beginPath();c.moveTo(pts[0]-w*.18,pts[1]);for(let i=2;i<pts.length;i+=2)c.lineTo(pts[i]-w*.18,pts[i+1]);c.stroke()}
-function drawFigure(c,L,now,limp){
+function drawFigure(c,L,now,limp,portrait){
+  const gUp=portrait&&L.acc==='goggles';
  const O=OUTFITS[L.outfit],sk=SKIN[L.skin],hc=HAIR[L.hairCol],sw=limp?0:Math.sin(now*6)*2.5,glove=O.glove||sk;
  // hair behind the head
  const headOn=()=>{c.save();c.translate(0,-37);c.scale(.84,.84);c.translate(0,33)};headOn();
@@ -641,7 +642,15 @@ function drawFigure(c,L,now,limp){
  for(const ex of [-7.4,7.4]){c.fillStyle=shade(sk,-.12);c.beginPath();c.ellipse(ex,-32.5,1.7,2.6,0,0,7);c.fill()}
  c.fillStyle=hg;c.beginPath();c.moveTo(0,-42.5);c.bezierCurveTo(7.6,-42.5,8.2,-36,7.6,-31);c.bezierCurveTo(7,-26.5,3.6,-24,0,-24);c.bezierCurveTo(-3.6,-24,-7,-26.5,-7.6,-31);c.bezierCurveTo(-8.2,-36,-7.6,-42.5,0,-42.5);c.fill();
  // face
- if(L.acc!=='goggles'){for(const ex of [-3,3]){c.fillStyle='#fbfbfb';c.beginPath();c.ellipse(ex,-33,1.9,1.15,0,0,7);c.fill();c.fillStyle='#2b2320';c.beginPath();c.arc(ex+.2,-33,limp?.6:.95,0,7);c.fill()}}
+ c.fillStyle='rgba(232,110,100,.22)';for(const ex of [-4.7,4.7]){c.beginPath();c.ellipse(ex,-29.8,1.6,.95,0,0,7);c.fill()}
+ if(L.acc!=='goggles'||gUp){for(const ex of [-3,3]){
+  if(limp){c.strokeStyle='#2b2320';c.lineWidth=.8;c.beginPath();c.arc(ex,-33.6,1.7,.25,Math.PI-.25);c.stroke();continue}
+  c.save();c.fillStyle='#fdfdfd';c.beginPath();c.ellipse(ex,-33,2.15,1.5,0,0,7);c.fill();c.clip();
+  c.fillStyle='#6b4630';c.beginPath();c.arc(ex+.15,-32.85,1.2,0,7);c.fill();c.fillStyle='#3e271b';c.beginPath();c.arc(ex+.15,-32.85,1.2,0,7);c.lineWidth=.35;c.strokeStyle='#3e271b';c.stroke();
+  c.fillStyle='#120d0b';c.beginPath();c.arc(ex+.15,-32.85,.6,0,7);c.fill();c.restore();
+  c.fillStyle='#fff';c.beginPath();c.arc(ex+.6,-33.4,.38,0,7);c.fill();
+  c.strokeStyle='#241a16';c.lineWidth=.75;c.beginPath();c.ellipse(ex,-33,2.15,1.5,0,Math.PI*1.05,Math.PI*1.95);c.stroke();
+  c.lineWidth=.45;c.beginPath();const o=ex<0?-1:1;c.moveTo(ex+o*2.05,-33.4);c.lineTo(ex+o*2.75,-34.1);c.stroke()}}
  c.strokeStyle=L.hair==='beanie'?'#3a3030':shade(hc,-.1);c.lineWidth=1.1;c.beginPath();c.moveTo(-5,-35.8);c.quadraticCurveTo(-3,-36.8,-1.3,-35.9);c.moveTo(5,-35.8);c.quadraticCurveTo(3,-36.8,1.3,-35.9);c.stroke();
  c.strokeStyle=shade(sk,-.3);c.lineWidth=.9;c.beginPath();c.moveTo(.2,-32.6);c.lineTo(-.7,-29.6);c.lineTo(.7,-29.3);c.stroke();
  c.strokeStyle='#9a5a4a';c.lineWidth=1.1;c.beginPath();if(limp)c.arc(0,-25.4,2,Math.PI*1.2,Math.PI*1.8);else c.arc(0,-28.4,2,.35,Math.PI-.35);c.stroke();
@@ -654,7 +663,7 @@ function drawFigure(c,L,now,limp){
   else{c.quadraticCurveTo(7.4,-37,3,-38.8);c.quadraticCurveTo(-3.5,-38.6,-6.5,-36);c.quadraticCurveTo(-7.6,-34,-8,-30.5)}
   c.fill();c.strokeStyle=shade(hc,.35);c.lineWidth=1;c.beginPath();c.arc(-1.5,-38.5,4.5,Math.PI*1.15,Math.PI*1.6);c.stroke()}
  // accessories
- if(L.acc==='goggles'){c.fillStyle='#24282f';c.fillRect(-8,-35,16,3.2);c.save();c.shadowColor='#7dff9a';c.shadowBlur=6;for(const ex of [-3.2,3.2]){c.fillStyle='#1a1d22';c.beginPath();c.arc(ex,-33.4,3.1,0,7);c.fill();c.fillStyle='#64e48a';c.beginPath();c.arc(ex,-33.4,2.1,0,7);c.fill()}c.restore();c.fillStyle='rgba(255,255,255,.8)';for(const ex of [-4,2.4]){c.beginPath();c.arc(ex,-34.2,.6,0,7);c.fill()}}
+ if(L.acc==='goggles'){if(gUp){c.save();c.translate(0,-6.6)}c.fillStyle='#24282f';c.fillRect(-8,-35,16,3.2);c.save();c.shadowColor='#7dff9a';c.shadowBlur=6;for(const ex of [-3.2,3.2]){c.fillStyle='#1a1d22';c.beginPath();c.arc(ex,-33.4,3.1,0,7);c.fill();c.fillStyle='#64e48a';c.beginPath();c.arc(ex,-33.4,2.1,0,7);c.fill()}c.restore();c.fillStyle='rgba(255,255,255,.8)';for(const ex of [-4,2.4]){c.beginPath();c.arc(ex,-34.2,.6,0,7);c.fill()}if(gUp)c.restore()}
  if(L.acc==='shades'){c.fillStyle='#111317';for(const ex of [-3.2,3.2]){c.beginPath();c.ellipse(ex,-33,2.8,1.9,0,0,7);c.fill()}c.fillRect(-1,-33.8,2,.9);c.strokeStyle='#111317';c.lineWidth=.9;c.beginPath();c.moveTo(-6,-33.6);c.lineTo(-7.6,-33.2);c.moveTo(6,-33.6);c.lineTo(7.6,-33.2);c.stroke();c.fillStyle='rgba(255,255,255,.35)';for(const ex of [-4.2,2.2]){c.fillRect(ex,-34,1.4,.6)}}
  c.restore()
 }
@@ -669,13 +678,13 @@ function drawLook(){const cv2=el('lookCv');if(!cv2)return;const c=cv2.getContext
  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#24406a');g.addColorStop(1,'#0f1724');c.fillStyle=g;c.fillRect(0,0,W,H);
  c.fillStyle='rgba(255,255,255,.05)';for(let x=0;x<W;x+=34)c.fillRect(x,0,1,H);c.fillStyle='#9fb0c2';c.fillRect(0,18,W,6);
  c.strokeStyle='#e8edf2';c.lineWidth=2;c.beginPath();c.moveTo(W/2,24);c.lineTo(W/2,150);c.stroke();
- c.save();c.translate(W/2,262);c.scale(3.5,3.5);drawFigure(c,look,0,false);c.restore();
+ c.save();c.translate(W/2,262);c.scale(3.5,3.5);drawFigure(c,look,0,false,true);c.restore();
  c.fillStyle='rgba(240,168,58,.25)';c.beginPath();c.ellipse(W/2,H-22,70,8,0,0,7);c.fill();drawCast()}
 const MIA={outfit:'suit',hair:'bob',hairCol:'brown',skin:'s1',acc:'none'};
 function castBg(c,W,H,top,bot){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bot);c.fillStyle=g;c.fillRect(0,0,W,H)}
 function drawCast(){const cvs=document.querySelectorAll('#cast canvas');if(cvs.length<3)return;
- {const c=cvs[0].getContext('2d'),W=cvs[0].width,H=cvs[0].height;castBg(c,W,H,'#24406a','#0f1724');c.fillStyle='rgba(255,255,255,.05)';for(let x=0;x<W;x+=30)c.fillRect(x,0,1,H);c.fillStyle='#9fb0c2';c.fillRect(0,14,W,5);c.strokeStyle='#e8edf2';c.lineWidth=2;c.beginPath();c.moveTo(W/2,19);c.lineTo(W/2,90);c.stroke();c.save();c.translate(W/2,H*.62);c.scale(2.6,2.6);drawFigure(c,look,0,false);c.restore()}
- {const c=cvs[1].getContext('2d'),W=cvs[1].width,H=cvs[1].height;castBg(c,W,H,'#f6efe2','#e7d6b8');c.fillStyle='#fff';rr(c,W*.6,H*.18,W*.3,H*.42,8);c.fill();c.strokeStyle='#c9b48e';c.lineWidth=3;c.stroke();c.strokeStyle='#2e8b67';c.lineWidth=5;c.beginPath();c.moveTo(W*.64,H*.5);c.lineTo(W*.71,H*.42);c.lineTo(W*.77,H*.46);c.lineTo(W*.86,H*.28);c.stroke();c.fillStyle='#f0a83a';c.fillRect(W*.64,H*.24,W*.12,6);c.save();c.translate(W*.34,H*.6);c.scale(2.6,2.6);drawFigure(c,MIA,0,false);c.restore();c.fillStyle='#d9c6a3';c.fillRect(0,H*.9,W,H*.1)}
+ {const c=cvs[0].getContext('2d'),W=cvs[0].width,H=cvs[0].height;castBg(c,W,H,'#24406a','#0f1724');c.fillStyle='rgba(255,255,255,.05)';for(let x=0;x<W;x+=30)c.fillRect(x,0,1,H);c.fillStyle='#9fb0c2';c.fillRect(0,14,W,5);c.strokeStyle='#e8edf2';c.lineWidth=2;c.beginPath();c.moveTo(W/2,19);c.lineTo(W/2,90);c.stroke();c.save();c.translate(W/2,H*.62);c.scale(2.6,2.6);drawFigure(c,look,0,false,true);c.restore()}
+ {const c=cvs[1].getContext('2d'),W=cvs[1].width,H=cvs[1].height;castBg(c,W,H,'#f6efe2','#e7d6b8');c.fillStyle='#fff';rr(c,W*.6,H*.18,W*.3,H*.42,8);c.fill();c.strokeStyle='#c9b48e';c.lineWidth=3;c.stroke();c.strokeStyle='#2e8b67';c.lineWidth=5;c.beginPath();c.moveTo(W*.64,H*.5);c.lineTo(W*.71,H*.42);c.lineTo(W*.77,H*.46);c.lineTo(W*.86,H*.28);c.stroke();c.fillStyle='#f0a83a';c.fillRect(W*.64,H*.24,W*.12,6);c.save();c.translate(W*.34,H*.6);c.scale(2.6,2.6);drawFigure(c,MIA,0,false,true);c.restore();c.fillStyle='#d9c6a3';c.fillRect(0,H*.9,W,H*.1)}
  {const c=cvs[2].getContext('2d'),W=cvs[2].width,H=cvs[2].height;castBg(c,W,H,'#18253f','#0b111d');const g=c.createLinearGradient(0,H*.35,0,H);g.addColorStop(0,'rgba(255,240,170,.5)');g.addColorStop(1,'rgba(255,240,170,0)');c.fillStyle=g;c.beginPath();c.moveTo(W/2-6,H*.42);c.lineTo(W/2+6,H*.42);c.lineTo(W/2+90,H);c.lineTo(W/2-90,H);c.closePath();c.fill();c.save();c.translate(W/2,H*.34);c.scale(2.4,2.4);drawDrone(c,{x:0,y:0,a:0,stun:0},0);c.restore()}}
 function buildCast(){const box=el('cast');if(!box)return;box.replaceChildren();
  for(const ch of T('cast')){const card=document.createElement('div');card.className='castCard';const cv=document.createElement('canvas');cv.width=360;cv.height=240;cv.setAttribute('role','img');cv.setAttribute('aria-label',ch.name);
