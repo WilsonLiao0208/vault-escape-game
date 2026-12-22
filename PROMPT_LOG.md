@@ -40,6 +40,8 @@
 | 30 | 然後PPT要好看一點 | Redesigned the slides: dark theme, photo cover and closing slide, the five agents on the features slide. |
 | 31 | 然後遊戲要推波到GITHUB上面PPT也要加連結 | Pushed this folder to a public GitHub repository and added its link to the slides and the PDF. |
 | 32 | 這中英文切換要改上面可以放在左上角然後小點不燃太醜了,然後第二個截圖能不能改號看一點圖也太醜了 | Moved the EN / 中文 switch to the top-left of the header and made it smaller. Replaced the cartoon figure in the logo with a vault-dial icon. Fixed a rare error in the moving title background. |
+| 33 | 好，重拍截圖更新簡報跟PDF然後結局會有對話嗎 | Retook the screenshots with the new header and rebuilt the slides and the PDF. Explained what the ending screen shows. |
+| 34 | (an API key pasted into the chat; removed from this log) | Did not use or store the key. Asked the user to revoke it and enter a new one only in `.env` through the setup file. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
