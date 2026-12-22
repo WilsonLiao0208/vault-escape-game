@@ -35,6 +35,10 @@ The five rooms and the character cards use real photos from [Pexels](https://www
 
 The room photo moves slightly with the agent, the mouse and the phone's tilt (parallax), so the room feels like a real space. With reduced motion turned on, the photo stays still.
 
+## Agent name
+
+Type an agent name on the Missions page before you play. In class, use your group and seat number (for example **G3-07** for group 3, seat 7) so the teacher can tell whose records are whose, or use a nickname. Use the same name every time: progress, unlocked missions and records are kept under that name (capital letters do not matter). Do not use your real name, student ID or phone number, because everyone can see the names on the Records page and the records are saved to Google Sheet. Up to 40 characters.
+
 ## Choose your agent
 
 The agent is a real person cut out of a photo. Pick one of five agents in 選擇特務 / Choose your agent; each wears different clothes: A black suit, B climbing harness, C protective suit, D safety vest and helmet, E sportswear. The choice is saved in the browser. (Older versions used a drawn agent with outfit options; that drawing is now only a fallback.)

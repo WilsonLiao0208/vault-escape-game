@@ -44,6 +44,8 @@
 | 34 | (an API key pasted into the chat; removed from this log) | Did not use or store the key. Asked the user to revoke it and enter a new one only in `.env` through the setup file. |
 | 35 | 好，結局改成真人對話場景 | Replaced the drawn NovaCup shop on the ending screen with a talk scene: the mission room photo, the chosen agent and Coach Mia (photo cut-out), three lines that change with the result, Next and Replay buttons, typing effect (off with reduced motion). Retook the screenshots and updated the slides and the PDF. |
 | 36 | 這框框也要小一點太大也不耗看因為你看文字然後又有一大一小這樣不好看,能不能統一 | Made the header controls one size: the language switch, the history pill and the three navigation buttons are all 30 px pills with 13 px text. |
+| 37 | 金鑰怎麼從新部屬了 | Explained how to delete the exposed key, create a new one, put it in `.env` and restart the server. No code change. |
+| 38 | 然後特務代號也要跟大家和老師講一下要填什麼?要寫在說明李 | Added guidance for the agent name under the name box and as a highlighted section at the top of How to play: group and seat number (such as G3-07) or a nickname, the same one every time, no real name, student ID or phone number. Also added to the slides, the PDF, the speaker script and the README. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
