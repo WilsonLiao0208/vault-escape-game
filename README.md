@@ -21,6 +21,9 @@ Track B (AI Educational Game) final project. NovaCup, a fictional drink startup,
 
 On a phone, use the on-screen joystick and the Action button.
 
+## Agent look
+On the home page, choose Agent Nova's outfit (stealth suit, classic suit, lab coat, leather jacket or neon tech suit), hair style, hair colour, skin tone and accessory, or press **Random look**. The preview updates at once, the choice is saved in the browser, and it does not change the score or the cloud record.
+
 ## AR mode
 Press **AR: off** under the game to switch it on. The game asks for camera access and shows the live camera view as the background of the vault, so the lasers, drones and terminals float over your real room. The rules and scoring do not change, and the camera image is not saved or sent anywhere. Press the button again, or leave the mission, to turn the camera off.
 

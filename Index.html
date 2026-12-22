@@ -10,6 +10,7 @@ nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:transparent;color:
 button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 20px;background:var(--ink);color:#fff;transition:transform .12s,background .2s}button:active:not(:disabled){transform:scale(.97)}button:disabled{opacity:.45;cursor:default}
 button.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}button.accent{background:var(--accent);color:#22180a;font-weight:600}
 input,textarea,select{font:inherit;color:inherit;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:#fff;max-width:100%}input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.look{display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:start}#lookCv{width:170px;height:215px;border-radius:var(--r);display:block}.lookRow{margin:0 0 10px}.lookRow>b{display:block;font-size:13px;color:var(--ink2);margin-bottom:5px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}.chips button.sw{width:30px;height:30px;padding:0;border-width:2px}.chips button.sw[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:1px}@media (max-width:600px){.look{grid-template-columns:1fr}#lookCv{margin:auto}}
 .card{background:var(--card);border-radius:var(--r);padding:24px;margin:16px 0;border:1px solid var(--line)}
 h2{margin:0 0 10px;font:700 26px Georgia,"Microsoft JhengHei",serif}h3{margin:0 0 6px;font-size:19px}.hint{color:var(--ink2);font-size:14px}
 #msg{min-height:22px;font-weight:600;color:var(--ink2);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -82,6 +83,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   <div class="meter" style="margin-top:14px" aria-hidden="true"><i id="progressBar" style="width:0"></i></div>
   <p class="hint" id="progressText" style="margin:8px 0 0"></p>
  </div></div>
+ <div class="card" id="lookCard"><h3 data-t="lookTitle"></h3><p class="hint" data-t="lookHint" style="margin:0 0 12px"></p>
+  <div class="look"><canvas id="lookCv" width="340" height="430" role="img"></canvas><div id="lookOpts"></div></div></div>
  <div class="card complete" id="campaign" hidden><h3 id="cTitle"></h3><p id="cText" style="margin:0"></p></div>
  <div class="map" id="levels"></div>
 </section>
@@ -164,7 +167,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 const UI={
 en:{tagline:'BUSINESS INNOVATION STEALTH GAME',navPlay:'Play',navRecords:'Records',navHow:'How to play',
  heroTitle:'Mission: unlock the Innovation Vault',heroText:'NovaCup\'s Innovation Vault has gone into lockdown, and its five strategy files are sealed behind security systems. As Agent Nova, you hang from a ceiling cable, dodge lasers and drones, and answer business innovation questions to unlock every terminal before time runs out. Score at least 50% on a mission to unlock the next one.',
- founderName:'Agent name',namePh:'Your name or team',kCleared:'MISSIONS CLEARED',kStars:'STARS OUT OF 15',kBest:'AVERAGE BEST',
+ founderName:'Agent name',lookTitle:'Agent look',lookHint:'Choose an outfit and a look for Agent Nova. Your choice is saved in this browser and does not change the score.',lookRandom:'Random look',lookParts:{outfit:'Outfit',hair:'Hair',hairCol:'Hair colour',skin:'Skin tone',acc:'Accessory'},lookNames:{stealth:'Stealth suit',suit:'Classic suit',lab:'Lab coat',red:'Leather jacket',tech:'Neon tech suit',short:'Short',pony:'Ponytail',bob:'Bob',beanie:'Beanie',black:'Black',brown:'Brown',blonde:'Blonde',silver:'Silver',none:'None',goggles:'Night-vision goggles',shades:'Sunglasses',s1:'Skin tone 1',s2:'Skin tone 2',s3:'Skin tone 3',s4:'Skin tone 4'},namePh:'Your name or team',kCleared:'MISSIONS CLEARED',kStars:'STARS OUT OF 15',kBest:'AVERAGE BEST',
  needName:'Enter an agent name to start and track your progress.',nextGoal:n=>'Next goal: clear mission '+n+'.',allDone:'All missions complete!',
  campaign:(t,a,s)=>['All missions complete · '+t,'You unlocked all five vaults with an average best score of '+a+'% and '+s+' of 15 stars. Replay missions to earn every star.'],
  titles:['Master Strategist','Elite Innovator','Resilient Agent'],
@@ -199,7 +202,7 @@ en:{tagline:'BUSINESS INNOVATION STEALTH GAME',navPlay:'Play',navRecords:'Record
  levelsTitle:'Missions and frameworks',starsTitle:'Stars',starsText:'100% = 3 stars · 75% = 2 stars · 50% = 1 star',fiction:'NovaCup, Agent Nova and all scenarios are fictional teaching examples.'},
 zh:{tagline:'商務創新潛行遊戲',navPlay:'開始遊戲',navRecords:'紀錄',navHow:'遊戲說明',
  heroTitle:'任務：解鎖創新金庫',heroText:'NovaCup 的創新金庫進入封鎖狀態，五份策略檔案被鎖在保全系統後面。你是特務 Nova，要吊在天花板的鋼索上，閃過雷射和無人機，在時間內回答商務創新題目，解鎖每一台終端機。每個任務得分達 50% 以上，就能解鎖下一個任務。',
- founderName:'特務代號',namePh:'你的名字或組名',kCleared:'已完成任務',kStars:'星星（滿分 15）',kBest:'平均最佳分數',
+ founderName:'特務代號',lookTitle:'特務造型',lookHint:'幫特務 Nova 選服裝和造型。選擇會存在這個瀏覽器，不影響分數。',lookRandom:'隨機搭配',lookParts:{outfit:'服裝',hair:'髮型',hairCol:'髮色',skin:'膚色',acc:'配件'},lookNames:{stealth:'潛行戰術服',suit:'經典西裝',lab:'白色實驗袍',red:'紅色皮夾克',tech:'霓虹科技服',short:'短髮',pony:'馬尾',bob:'鮑伯頭',beanie:'毛帽',black:'黑色',brown:'棕色',blonde:'金色',silver:'銀灰',none:'無',goggles:'夜視鏡',shades:'墨鏡',s1:'膚色 1',s2:'膚色 2',s3:'膚色 3',s4:'膚色 4'},namePh:'你的名字或組名',kCleared:'已完成任務',kStars:'星星（滿分 15）',kBest:'平均最佳分數',
  needName:'輸入特務代號就能開始，並記錄你的進度。',nextGoal:n=>'下一個目標：完成任務 '+n+'。',allDone:'全部任務完成！',
  campaign:(t,a,s)=>['全部任務完成 · '+t,'你解鎖了全部五座金庫，平均最佳分數 '+a+'%，獲得 '+s+' / 15 顆星。重玩任務，挑戰拿滿所有星星吧！'],
  titles:['策略大師','菁英創新家','堅毅特務'],
@@ -307,7 +310,7 @@ function applyLang(){
  el('warnList').replaceChildren(...T('warns').map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
  el('levelsList').textContent=LEVELS.map(l=>l.id+' '+L(l).framework).join(' · ');
  el('mute').textContent=T(muted?'soundOff':'soundOn');el('arBtn').textContent=T(arStream?'arOn':'arOff');
- modePill();drawLevels();if(!el('records').hidden)drawRecords();
+ modePill();drawLevels();buildLook();if(!el('records').hidden)drawRecords();
  if(game&&!el('quiz').hidden)ask(true);if(game&&!el('introBox').hidden)drawIntro();if(!el('end').hidden&&lastGame)drawEnding();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem('ventureQuestLang',lang);applyLang()});
@@ -574,26 +577,107 @@ function drawDrone(c,d,now){const st=d.stun>0,y=d.y+Math.sin(now*3+d.a)*4+(st?6:
  c.save();if(!st){c.shadowColor='#ff3b2f';c.shadowBlur=12}c.fillStyle=st?'#5a6270':'#ff4d3d';c.beginPath();c.arc(0,1,4,0,7);c.fill();c.restore();
  if(st){c.strokeStyle='#7ee0ff';c.lineWidth=2;for(let i=0;i<3;i++){const a=now*6+i*2.1;c.beginPath();c.moveTo(Math.cos(a)*10,-18+Math.sin(a)*3);c.lineTo(Math.cos(a)*16,-22+Math.sin(a)*3);c.stroke()}}
  c.restore()}
+/* ---------- agent look (outfits) ---------- */
+const OUTFITS={
+ stealth:{main:'#2a3240',dark:'#12161d',light:'#435064',limb:'#232b37',legs:'#202733',boot:'#0b0e13',glove:'#181d25',strap:'#8d99a8'},
+ suit:{main:'#263652',dark:'#141d2e',light:'#3a5074',limb:'#22304a',legs:'#1c2740',boot:'#0d0f14',glove:null},
+ lab:{main:'#eef1f4',dark:'#aab4c0',light:'#ffffff',limb:'#e2e7ed',legs:'#3b4350',boot:'#2a2f38',glove:'#8fcbe0'},
+ red:{main:'#a3322d',dark:'#5c1916',light:'#cf4c43',limb:'#932c28',legs:'#22262e',boot:'#1c1510',glove:'#2b1d18'},
+ tech:{main:'#1d4a57',dark:'#0e2830',light:'#2e6c7d',limb:'#1a404c',legs:'#173a45',boot:'#0c191e',glove:'#11272e',glow:'#5ff0ff'}};
+const LOOK_OPTS={outfit:Object.keys(OUTFITS),hair:['short','pony','bob','beanie'],hairCol:['black','brown','blonde','silver'],skin:['s1','s2','s3','s4'],acc:['none','goggles','shades']};
+const SKIN={s1:'#f5d6bf',s2:'#e6b892',s3:'#c48a60',s4:'#8a573a'},HAIR={black:'#1f1c1d',brown:'#5b3b25',blonde:'#caa25e',silver:'#b9bec6'};
+let look=(()=>{const d={outfit:'stealth',hair:'short',hairCol:'black',skin:'s2',acc:'goggles'};try{const v=JSON.parse(localStorage.getItem('vqLook')||'{}');for(const k in d)if(LOOK_OPTS[k].includes(v[k]))d[k]=v[k]}catch{}return d})();
+function shade(hex,k){const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return '#'+[n>>16,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')}
+function limb(c,pts,w,col){c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1]);
+ c.strokeStyle=shade(col,-.55);c.lineWidth=w+2;c.stroke();c.strokeStyle=col;c.lineWidth=w;c.stroke();c.strokeStyle=shade(col,.22);c.lineWidth=Math.max(1,w*.28);c.beginPath();c.moveTo(pts[0]-w*.18,pts[1]);for(let i=2;i<pts.length;i+=2)c.lineTo(pts[i]-w*.18,pts[i+1]);c.stroke()}
+function drawFigure(c,L,now,limp){
+ const O=OUTFITS[L.outfit],sk=SKIN[L.skin],hc=HAIR[L.hairCol],sw=limp?0:Math.sin(now*6)*2.5,glove=O.glove||sk;
+ // hair behind the head
+ const headOn=()=>{c.save();c.translate(0,-37);c.scale(.84,.84);c.translate(0,33)};headOn();
+ if(L.hair==='pony'){const t=limp?0:Math.sin(now*4)*2;c.fillStyle=shade(hc,-.15);c.beginPath();c.moveTo(4,-41);c.quadraticCurveTo(14+t,-38,12+t,-26);c.quadraticCurveTo(11+t,-17,8+t,-14);c.quadraticCurveTo(8,-24,5,-31);c.closePath();c.fill()}
+ if(L.hair==='bob'){c.fillStyle=shade(hc,-.15);c.beginPath();c.moveTo(-9.5,-36);c.quadraticCurveTo(-11,-28,-9,-23.5);c.lineTo(9,-23.5);c.quadraticCurveTo(11,-28,9.5,-36);c.closePath();c.fill()}
+ c.restore();
+ // arms (behind torso)
+ const arm=(sx)=>{const s=sx>0?-sw:sw,sh=[sx*10.5,-20],el=limp?[sx*12.5,-5]:[sx*19.5,-10+s],ha=limp?[sx*12.5,9]:[sx*26,0+s];
+  limb(c,[sh[0],sh[1],el[0],el[1]],5.4,O.limb);limb(c,[el[0],el[1],ha[0],ha[1]],4.6,O.limb);
+  if(L.outfit==='lab'){c.fillStyle=O.dark;c.beginPath();c.arc(ha[0]-sx*(limp?0:1.6),ha[1]-(limp?2.4:1.4),2.9,0,7);c.fill()}
+  c.fillStyle=shade(glove,-.45);c.beginPath();c.arc(ha[0],ha[1]+.6,3.6,0,7);c.fill();c.fillStyle=glove;c.beginPath();c.arc(ha[0]-.4,ha[1]+.2,3,0,7);c.fill();
+  if(O.glow){c.strokeStyle=O.glow;c.lineWidth=1;c.shadowColor=O.glow;c.shadowBlur=5;c.beginPath();c.moveTo(sh[0],sh[1]+1);c.lineTo(el[0],el[1]+1);c.lineTo(ha[0],ha[1]-2);c.stroke();c.shadowBlur=0}};
+ arm(-1);arm(1);
+ // legs and boots
+ const leg=(hx,kx,ky,ax,ay)=>{limb(c,[hx,3,kx,ky],7,O.legs);limb(c,[kx,ky,ax,ay],6,O.legs);
+  c.fillStyle=O.boot;c.beginPath();c.moveTo(ax-3.6,ay-3);c.lineTo(ax+3.6,ay-3);c.quadraticCurveTo(ax+8,ay+1,ax+6,ay+4);c.lineTo(ax-3.8,ay+4);c.closePath();c.fill();
+  c.fillStyle=shade(O.boot,.25);c.fillRect(ax-3.8,ay+2.6,10,1.4);
+  if(L.outfit==='stealth'){c.fillStyle='#3b4554';c.beginPath();c.ellipse(kx,ky,3.4,2.6,0,0,7);c.fill()}
+  if(O.glow){c.strokeStyle=O.glow;c.lineWidth=1;c.shadowColor=O.glow;c.shadowBlur=5;c.beginPath();c.moveTo(hx+1.5,6);c.lineTo(kx+1.8,ky);c.lineTo(ax+1.6,ay-3);c.stroke();c.shadowBlur=0}};
+ if(limp){leg(-4.3,-5,17,-5,29);leg(4.3,5,17,5,29)}else{leg(-4.3,-7.5,16.5,-6,29);leg(4.3,8,15.5,10,27)}
+ // torso (stretched for adult proportions)
+ c.save();c.translate(0,-1.5);c.scale(1,1.125);
+ const torso=()=>{c.beginPath();c.moveTo(-10,-20);c.quadraticCurveTo(-13,-19,-12.5,-14);c.quadraticCurveTo(-11.5,-5,-9,4);c.lineTo(9,4);c.quadraticCurveTo(11.5,-5,12.5,-14);c.quadraticCurveTo(13,-19,10,-20);c.quadraticCurveTo(0,-22.5,-10,-20);c.closePath()};
+ const tg=c.createLinearGradient(-12,0,12,0);tg.addColorStop(0,O.light);tg.addColorStop(.55,O.main);tg.addColorStop(1,O.dark);
+ if(L.outfit==='lab'){c.fillStyle='#bcd4ea';torso();c.fill();
+  c.fillStyle=tg;c.beginPath();c.moveTo(-10,-20);c.quadraticCurveTo(-13,-19,-12.5,-14);c.quadraticCurveTo(-12,0,-13,15);c.lineTo(-1,15);c.lineTo(-1,-6);c.lineTo(-4.5,-19.5);c.closePath();c.fill();
+  c.beginPath();c.moveTo(10,-20);c.quadraticCurveTo(13,-19,12.5,-14);c.quadraticCurveTo(12,0,13,15);c.lineTo(1,15);c.lineTo(1,-6);c.lineTo(4.5,-19.5);c.closePath();c.fill();
+  c.strokeStyle=O.dark;c.lineWidth=.9;c.beginPath();c.moveTo(-1,-6);c.lineTo(-1,15);c.moveTo(1,-6);c.lineTo(1,15);c.moveTo(-9,4);c.lineTo(-4,4);c.lineTo(-4,8);c.stroke();
+  c.fillStyle='#2e6fb0';c.fillRect(4,-12,4.5,5.5);c.fillStyle='#fff';c.fillRect(4.8,-11.2,2.9,1.2)}
+ else{c.fillStyle=tg;torso();c.fill();c.strokeStyle=shade(O.dark,-.4);c.lineWidth=1;c.stroke()}
+ if(L.outfit==='suit'){c.fillStyle='#f4f6f8';c.beginPath();c.moveTo(-4.5,-20);c.lineTo(4.5,-20);c.lineTo(0,-7);c.closePath();c.fill();
+  c.fillStyle='#8e1f2a';c.beginPath();c.moveTo(-1.2,-18.5);c.lineTo(1.2,-18.5);c.lineTo(1.8,-9);c.lineTo(0,-7.2);c.lineTo(-1.8,-9);c.closePath();c.fill();
+  c.strokeStyle=O.dark;c.lineWidth=1.4;c.beginPath();c.moveTo(-4.5,-20);c.lineTo(-1,-6);c.lineTo(-1,4);c.moveTo(4.5,-20);c.lineTo(0,-7);c.stroke();
+  c.fillStyle=O.dark;for(const y of [-3,1.5]){c.beginPath();c.arc(1.6,y,.9,0,7);c.fill()}c.fillStyle='#e8ecf0';c.fillRect(-9.5,-14,3.2,1.2)}
+ if(L.outfit==='red'){c.strokeStyle='#c9ccd1';c.lineWidth=1;c.beginPath();c.moveTo(2,-19);c.lineTo(-1,4);c.stroke();
+  c.fillStyle=O.dark;c.beginPath();c.moveTo(-7,-20.5);c.lineTo(-2,-15);c.lineTo(-4,-20.5);c.closePath();c.fill();c.beginPath();c.moveTo(7,-20.5);c.lineTo(4,-15);c.lineTo(5,-20.5);c.closePath();c.fill();
+  c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=1.3;c.beginPath();c.moveTo(-9,-15);c.quadraticCurveTo(-10,-6,-8,1);c.stroke()}
+ if(L.outfit==='stealth'||L.outfit==='tech'){c.strokeStyle=L.outfit==='tech'?'#7f97a0':O.strap;c.lineWidth=2;c.beginPath();c.moveTo(-8,-19.5);c.lineTo(5,2);c.moveTo(8,-19.5);c.lineTo(-5,2);c.stroke()}
+ if(O.glow){c.save();c.shadowColor=O.glow;c.shadowBlur=8;c.fillStyle=O.glow;c.beginPath();c.arc(0,-11,2.2,0,7);c.fill();c.strokeStyle=O.glow;c.lineWidth=1;c.beginPath();c.moveTo(-11.6,-13);c.quadraticCurveTo(-10.5,-4,-8.6,3);c.moveTo(11.6,-13);c.quadraticCurveTo(10.5,-4,8.6,3);c.stroke();c.restore()}
+ if(L.outfit!=='lab'&&L.outfit!=='suit'){c.fillStyle='#3a3f47';c.fillRect(-9.2,0,18.4,4);c.fillStyle='#c9ced6';c.fillRect(-2,.6,4,2.8)}
+ c.strokeStyle='#d7dde4';c.lineWidth=1.6;c.beginPath();c.arc(0,L.outfit==='lab'||L.outfit==='suit'?-21:-9,2.4,0,7);c.stroke();
+ c.restore();
+ // neck and head
+ c.fillStyle=shade(sk,-.22);c.fillRect(-2.6,-31,5.2,8);headOn();
+ const hg=c.createRadialGradient(-2.6,-36,1,0,-33,11);hg.addColorStop(0,shade(sk,.18));hg.addColorStop(.7,sk);hg.addColorStop(1,shade(sk,-.18));
+ for(const ex of [-7.4,7.4]){c.fillStyle=shade(sk,-.12);c.beginPath();c.ellipse(ex,-32.5,1.7,2.6,0,0,7);c.fill()}
+ c.fillStyle=hg;c.beginPath();c.moveTo(0,-42.5);c.bezierCurveTo(7.6,-42.5,8.2,-36,7.6,-31);c.bezierCurveTo(7,-26.5,3.6,-24,0,-24);c.bezierCurveTo(-3.6,-24,-7,-26.5,-7.6,-31);c.bezierCurveTo(-8.2,-36,-7.6,-42.5,0,-42.5);c.fill();
+ // face
+ if(L.acc!=='goggles'){for(const ex of [-3,3]){c.fillStyle='#fbfbfb';c.beginPath();c.ellipse(ex,-33,1.9,1.15,0,0,7);c.fill();c.fillStyle='#2b2320';c.beginPath();c.arc(ex+.2,-33,limp?.6:.95,0,7);c.fill()}}
+ c.strokeStyle=L.hair==='beanie'?'#3a3030':shade(hc,-.1);c.lineWidth=1.1;c.beginPath();c.moveTo(-5,-35.8);c.quadraticCurveTo(-3,-36.8,-1.3,-35.9);c.moveTo(5,-35.8);c.quadraticCurveTo(3,-36.8,1.3,-35.9);c.stroke();
+ c.strokeStyle=shade(sk,-.3);c.lineWidth=.9;c.beginPath();c.moveTo(.2,-32.6);c.lineTo(-.7,-29.6);c.lineTo(.7,-29.3);c.stroke();
+ c.strokeStyle='#9a5a4a';c.lineWidth=1.1;c.beginPath();if(limp)c.arc(0,-25.4,2,Math.PI*1.2,Math.PI*1.8);else c.arc(0,-28.4,2,.35,Math.PI-.35);c.stroke();
+ // hair front
+ c.fillStyle=hc;
+ if(L.hair==='beanie'){c.fillStyle='#2c3038';c.beginPath();c.moveTo(-8.3,-35);c.bezierCurveTo(-9,-46,9,-46,8.3,-35);c.closePath();c.fill();c.fillStyle='#3b414b';c.fillRect(-8.6,-37.4,17.2,3.2);c.strokeStyle='#4a515c';c.lineWidth=.8;c.beginPath();for(let x=-6;x<=6;x+=3){c.moveTo(x,-37.2);c.lineTo(x,-34.4)}c.stroke();c.fillStyle=hc;c.beginPath();c.moveTo(-8.1,-34.3);c.lineTo(-7.7,-30);c.lineTo(-6.8,-34.3);c.fill();c.beginPath();c.moveTo(8.1,-34.3);c.lineTo(7.7,-30);c.lineTo(6.8,-34.3);c.fill()}
+ else{c.beginPath();c.moveTo(-8,-30.5);c.bezierCurveTo(-9.8,-41,-6,-45,0,-44.3);c.bezierCurveTo(6.4,-45,9.8,-41,8,-30.5);
+  if(L.hair==='bob'){c.quadraticCurveTo(7.6,-36,4,-37.4);c.lineTo(-4,-37.4);c.quadraticCurveTo(-7.6,-36,-8,-30.5)}
+  else if(L.hair==='pony'){c.quadraticCurveTo(6.5,-38,1,-38.6);c.quadraticCurveTo(-5,-38.5,-7,-35);c.quadraticCurveTo(-7.8,-33,-8,-30.5)}
+  else{c.quadraticCurveTo(7.4,-37,3,-38.8);c.quadraticCurveTo(-3.5,-38.6,-6.5,-36);c.quadraticCurveTo(-7.6,-34,-8,-30.5)}
+  c.fill();c.strokeStyle=shade(hc,.35);c.lineWidth=1;c.beginPath();c.arc(-1.5,-38.5,4.5,Math.PI*1.15,Math.PI*1.6);c.stroke()}
+ // accessories
+ if(L.acc==='goggles'){c.fillStyle='#24282f';c.fillRect(-8,-35,16,3.2);c.save();c.shadowColor='#7dff9a';c.shadowBlur=6;for(const ex of [-3.2,3.2]){c.fillStyle='#1a1d22';c.beginPath();c.arc(ex,-33.4,3.1,0,7);c.fill();c.fillStyle='#64e48a';c.beginPath();c.arc(ex,-33.4,2.1,0,7);c.fill()}c.restore();c.fillStyle='rgba(255,255,255,.8)';for(const ex of [-4,2.4]){c.beginPath();c.arc(ex,-34.2,.6,0,7);c.fill()}}
+ if(L.acc==='shades'){c.fillStyle='#111317';for(const ex of [-3.2,3.2]){c.beginPath();c.ellipse(ex,-33,2.8,1.9,0,0,7);c.fill()}c.fillRect(-1,-33.8,2,.9);c.strokeStyle='#111317';c.lineWidth=.9;c.beginPath();c.moveTo(-6,-33.6);c.lineTo(-7.6,-33.2);c.moveTo(6,-33.6);c.lineTo(7.6,-33.2);c.stroke();c.fillStyle='rgba(255,255,255,.35)';for(const ex of [-4.2,2.2]){c.fillRect(ex,-34,1.4,.6)}}
+ c.restore()
+}
 function drawAgent(c,a,now){
  const w=world;if(a.inv>0&&Math.floor(a.inv*14)%2&&w.phase==='play')c.globalAlpha=.4;
  c.fillStyle='#c9d2dc';rr(c,a.x-13,CEIL-20,26,10,3);c.fill();c.fillStyle='#3a4352';for(const s of [-8,8]){c.beginPath();c.arc(a.x+s,CEIL-12,3,0,7);c.fill()}
  c.strokeStyle='#e8edf2';c.lineWidth=2;c.beginPath();c.moveTo(a.x,CEIL-10);c.lineTo(a.x,a.y-22);c.stroke();
  c.save();c.translate(a.x,a.y-22);c.rotate(a.ang+(w.phase==='play'?Math.sin(now*2)*.03:Math.sin(now*9)*.1));c.translate(0,22);if(w.id!==1&&w.id!==3){c.shadowColor='rgba(220,235,255,.6)';c.shadowBlur=7}
- const sw=Math.sin(now*6)*2.5,limp=w.phase==='fail';
- c.lineCap='round';c.strokeStyle='#1a212c';c.lineWidth=7;
- c.beginPath();c.moveTo(-5,7);c.lineTo(-9,17);c.lineTo(-7,27);c.moveTo(5,7);c.lineTo(10,16);c.lineTo(8,25);c.stroke();
- c.fillStyle='#0d1118';c.beginPath();c.ellipse(-7,28,5,3,0,0,7);c.ellipse(9,26,5,3,0,0,7);c.fill();
- c.lineWidth=6;c.beginPath();c.moveTo(-9,-14);c.lineTo(limp?-12:-19,limp?0:-5+sw);c.lineTo(limp?-12:-24,limp?12:5+sw);c.moveTo(9,-14);c.lineTo(limp?12:19,limp?0:-5-sw);c.lineTo(limp?12:24,limp?12:5-sw);c.stroke();
- c.fillStyle='#2d3646';for(const [hx,hy] of limp?[[-12,13],[12,13]]:[[-24,6+sw],[24,6-sw]]){c.beginPath();c.arc(hx,hy,3.8,0,7);c.fill()}
- const g=c.createLinearGradient(-11,0,11,0);g.addColorStop(0,'#141a24');g.addColorStop(.5,'#262f3f');g.addColorStop(1,'#141a24');c.fillStyle=g;rr(c,-11,-21,22,30,8);c.fill();
- c.strokeStyle='#9aa6b5';c.lineWidth=2.5;c.beginPath();c.moveTo(-8,-20);c.lineTo(6,6);c.moveTo(8,-20);c.lineTo(-6,6);c.stroke();
- c.fillStyle='#f0a83a';rr(c,-11,0,22,4,2);c.fill();c.strokeStyle='#dfe6ee';c.lineWidth=2;c.beginPath();c.arc(0,-7,3,0,7);c.stroke();
- c.fillStyle='#f2d0b3';c.beginPath();c.arc(0,-31,10.5,0,7);c.fill();
- c.fillStyle='#22262f';c.beginPath();c.arc(0,-33,11,Math.PI*1.02,Math.PI*1.98);c.lineTo(9,-34);c.quadraticCurveTo(0,-37,-9,-34);c.fill();
- c.fillStyle='#2a2f38';rr(c,-11,-34,22,6,3);c.fill();c.save();c.shadowColor='#f0a83a';c.shadowBlur=6;c.fillStyle='#f0a83a';for(const s of [-4.6,4.6]){c.beginPath();c.arc(s,-31,3.8,0,7);c.fill()}c.restore();
- c.fillStyle='#fff';for(const s of [-5.6,3.6]){c.beginPath();c.arc(s,-32.2,1.1,0,7);c.fill()}
- c.strokeStyle='#b0705a';c.lineWidth=1.5;c.beginPath();if(limp)c.arc(0,-23,2.5,Math.PI*1.15,Math.PI*1.85);else c.arc(0,-26,2.5,.2,Math.PI-.2);c.stroke();
+ drawFigure(c,look,now,w.phase==='fail');
  c.restore();c.globalAlpha=1}
+function drawLook(){const cv2=el('lookCv');if(!cv2)return;const c=cv2.getContext('2d'),W=cv2.width,H=cv2.height;
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#24406a');g.addColorStop(1,'#0f1724');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='rgba(255,255,255,.05)';for(let x=0;x<W;x+=34)c.fillRect(x,0,1,H);c.fillStyle='#9fb0c2';c.fillRect(0,18,W,6);
+ c.strokeStyle='#e8edf2';c.lineWidth=2;c.beginPath();c.moveTo(W/2,24);c.lineTo(W/2,150);c.stroke();
+ c.save();c.translate(W/2,262);c.scale(3.5,3.5);drawFigure(c,look,0,false);c.restore();
+ c.fillStyle='rgba(240,168,58,.25)';c.beginPath();c.ellipse(W/2,H-22,70,8,0,0,7);c.fill()}
+function buildLook(){const box=el('lookOpts');if(!box)return;box.replaceChildren();
+ for(const part of Object.keys(LOOK_OPTS)){const row=document.createElement('div');row.className='lookRow';const lab=document.createElement('b');lab.textContent=T('lookParts')[part];const chips=document.createElement('div');chips.className='chips';chips.setAttribute('role','group');chips.setAttribute('aria-label',T('lookParts')[part]);
+  for(const v of LOOK_OPTS[part]){const b=document.createElement('button');b.type='button';const name=T('lookNames')[v];b.setAttribute('aria-pressed',String(look[part]===v));
+   if(part==='skin'){b.className='sw';b.style.background=SKIN[v];b.setAttribute('aria-label',name);b.title=name}else b.textContent=name;
+   b.onclick=()=>{look[part]=v;localStorage.setItem('vqLook',JSON.stringify(look));buildLook()};chips.append(b)}
+  row.append(lab,chips);box.append(row)}
+ const r=document.createElement('button');r.type='button';r.className='ghost';r.textContent=T('lookRandom');r.style.marginTop='4px';
+ r.onclick=()=>{for(const k in LOOK_OPTS){const o=LOOK_OPTS[k];look[k]=o[Math.floor(Math.random()*o.length)]}localStorage.setItem('vqLook',JSON.stringify(look));buildLook()};box.append(r);
+ el('lookCv').setAttribute('aria-label',T('lookTitle')+': '+Object.keys(LOOK_OPTS).map(k=>T('lookNames')[look[k]]).join(', '));drawLook()}
 function drawHud(c,w){
  const s=Math.ceil(w.time),txt=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),low=s<=20&&w.phase==='play';
  c.fillStyle='rgba(8,12,20,.75)';rr(c,404,8,152,38,10);c.fill();c.strokeStyle=low?'#ff5a4a':'#3a4558';c.lineWidth=1.5;c.stroke();
