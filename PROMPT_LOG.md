@@ -27,6 +27,9 @@
 | 17 | 遊戲名字可以改白話一點嗎（選了「金庫大逃脫」） | Renamed the game from 懸空密令 to 金庫大逃脫 in the game, Apps Script, server, README, slides, PDF and speaker script. |
 | 18 | 等等人物有好看嗎?然後有腳色介紹嗎 | Added a Characters section on the home page: Agent Nova (follows the chosen look), Coach Mia and the security drone, each with a portrait, role and key facts in both languages. |
 | 19 | 然後臉跟眼睛那些都有喔 | Gave every face irises, pupils, highlights, eyelids, lashes and cheeks. In the portraits Nova wears the goggles on the forehead so the face shows. |
+| 20 | 人物跟街景那些可以像真的嗎?不要那麼像遊戲 | Asked where realistic images should come from; the student chose AI-generated images. Canva ran out of AI credits after a few images, so real photos from Pexels (free licence) were used instead. |
+| 21 | 就是有點像VR/AR | Added a parallax camera: the photo background shifts with the agent, the mouse and phone tilt, like looking into a real room. Agent and drones cast shadows on the room. |
+| 22 | 然後做完開起來給我玩玩看 | Started the local server and opened the game. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
@@ -50,5 +53,6 @@
 | v8 | Renamed the game to 金庫大逃脫 (a plainer, more game-like name). Nothing else changed. |
 | v9 | Characters section on the home page with portraits of Agent Nova, Coach Mia and the security drone, drawn with the in-game art. |
 | v10 | More detailed faces (eyes with iris, pupil, highlight and eyelid; cheeks). Goggles sit on the forehead in portraits. |
+| v11 | Real photos (Pexels) for the five rooms and the three character cards, a parallax camera that follows the agent, mouse and phone tilt, and shadows for the agent and drones. Without the photos the game falls back to the drawn rooms. |
 
 The git history of this folder (`git log`) records the committed versions.
