@@ -22,6 +22,9 @@
 | 12 | 45714幫我讀取桌面上的這個然後要報告5~10分鐘然後我希望有12頁可以放操作手冊 | Read the photo of the suggested 12-slide outline and made a 12-slide presentation with an operating manual and a page-by-page speaker script. |
 | 13 | 看遊戲能不能做成ar模式 | Added an AR mode: a button that puts the live camera view behind the game (camera passthrough), with a message when the camera is blocked or missing. |
 | 14 | 可以選服裝那些然後人物可以真實一點嗎?然後已經連到google sheet了嗎 | Added an Agent look card (outfit, hair, hair colour, skin tone, accessory, random) and redrew the agent with adult proportions, shading, a detailed face and outfit details. Checked the Google Sheet link: no `.env` is set up yet, so local plays are saved to `data/attempts.json`. |
+| 15 | 那能不能幫我從我一開始問的幫我對話截圖然後建一個WORD給我 | Built a Word file with the conversation as chat-style screenshots and a table of all prompts, rendered from the Claude Code transcript (text unchanged). |
+| 16 | 我每問一句幫我更新一次截圖 | The Word file of the conversation is now rebuilt after every question. |
+| 17 | 遊戲名字可以改白話一點嗎（選了「金庫大逃脫」） | Renamed the game from 懸空密令 to 金庫大逃脫 in the game, Apps Script, server, README, slides, PDF and speaker script. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
@@ -42,5 +45,6 @@
 | v5 | Turned the quiz into an action stealth game named 懸空密令. The agent hangs from a ceiling cable (W A S D), uses a stun pulse (J / Space), unlocks terminals (E) and escapes through an exit hatch. Added HP, a time limit per mission, lasers, security drones, a floor sensor, warnings and hints, five illustrated rooms, sound effects, touch controls and two failure endings ("Caught by Security" and "Out of Time"). The cloud record format did not change. |
 | v6 | AR mode: the live camera view replaces the room background while the game rules stay the same. The camera turns off when the player leaves the mission. |
 | v7 | Agent look: five outfits, four hair styles, four hair colours, four skin tones and three accessories, saved in the browser. The agent is redrawn with longer limbs, a smaller head, shading and outfit details. |
+| v8 | Renamed the game to 金庫大逃脫 (a plainer, more game-like name). Nothing else changed. |
 
 The git history of this folder (`git log`) records the committed versions.

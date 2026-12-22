@@ -1,4 +1,4 @@
-# 懸空密令 – Business Innovation Stealth Game
+# 金庫大逃脫 – Business Innovation Stealth Game
 
 Track B (AI Educational Game) final project. NovaCup, a fictional drink startup, has an Innovation Vault in lockdown. The player is **Agent Nova**. Agent Nova hangs from a ceiling cable, dodges lasers and security drones, and unlocks four terminals in each room. Each terminal asks a business-innovation question. The interface works in English and Traditional Chinese.
 
