@@ -106,7 +106,7 @@ Opening `Index.html` directly in a browser also works. In that case it runs in p
 
 ## Share with classmates (local server + link)
 1. Start the game with `啟動.bat` and keep that window open.
-2. Double-click `分享給同學.bat`. It runs a Cloudflare quick tunnel (`cloudflared`) and prints a link like `https://xxxx.trycloudflare.com`.
+2. Close the slides, then double-click `分享給同學.bat`. It runs a Cloudflare quick tunnel (`cloudflared`) and gets a link like `https://xxxx.trycloudflare.com`. `share_qr.py` then makes a QR code, writes the link and QR code into the cover and last slide of `金庫大逃脫_期末報告.pptx` (in the folder above), and opens a page with a large QR code.
 3. Send that link to classmates. They play in the browser; the API key stays in `.env` on this computer and never goes to their browsers.
 4. Keep both windows open while they play. The link changes each time you run the .bat.
 - The AI Coach is capped at `AI_DAILY_LIMIT` calls per day (default 300) so a shared link cannot use up your credits.
