@@ -36,6 +36,9 @@
 | 26 | 好然後這個可不可改成真的人,不要卡通 | Renamed the top button to 關卡 / Missions. Replaced the drawn agent with two real people cut out of Pexels photos (background removed with rembg): Agent A (black suit, rope climber) and Agent B (climbing harness). The player picks one in 選擇特務; the agent is used in the missions, the title screen and the preview. |
 | 27 | 為甚麼我換新的不能選衣服那些 | Explained that a photo cannot be re-dressed and gave four options. |
 | 28 | A | Added three more real agents in different clothes (protective suit on a zip line, safety vest and helmet, sportswear), so choosing an agent also chooses the clothes. Five agents in total. |
+| 29 | 好，簡報跟PDF也換成真人版然後要更新GOOGLE那些八 | Updated the slides, the PDF and the speaker script to the real-person version with new screenshots. Added a light outline around the agent so the black suit shows on dark rooms. Apps Script must be re-pasted by hand (Code.gs and Index.html) and redeployed. |
+| 30 | 然後PPT要好看一點 | Redesigned the slides: dark theme, photo cover and closing slide, the five agents on the features slide. |
+| 31 | 然後遊戲要推波到GITHUB上面PPT也要加連結 | Pushed this folder to a public GitHub repository and added its link to the slides and the PDF. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 

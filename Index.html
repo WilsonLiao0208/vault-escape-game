@@ -713,7 +713,8 @@ let agentPick=Object.keys(AGENTS).includes(localStorage.getItem('vqAgent'))?loca
 function agentSprite(){const im=PH['ag_'+agentPick];return im?{im,...AGENTS[agentPick]}:null}
 function agentAnchor(){const sp=agentSprite();return sp?sp.top+sp.ay*sp.h:-22}
 function paintAgent(c,t,limp,portrait){const sp=agentSprite();if(!sp){drawFigure(c,look,t,limp,portrait);return}
- const w=sp.h*sp.im.width/sp.im.height;if(limp)c.filter='grayscale(.7) brightness(.8)';c.drawImage(sp.im,-sp.ax*w,sp.top,w,sp.h);c.filter='none'}
+ const w=sp.h*sp.im.width/sp.im.height;if(limp)c.filter='grayscale(.7) brightness(.8)';c.drawImage(sp.im,-sp.ax*w,sp.top,w,sp.h);
+ c.save();c.shadowColor='rgba(200,225,255,.9)';c.shadowBlur=6;c.shadowOffsetX=0;c.shadowOffsetY=0;c.drawImage(sp.im,-sp.ax*w,sp.top,w,sp.h);c.restore();c.filter='none'}
 function drawAgent(c,a,now){
  const w=world;if(a.inv>0&&Math.floor(a.inv*14)%2&&w.phase==='play')c.globalAlpha=.4;
  c.fillStyle='#c9d2dc';rr(c,a.x-13,CEIL-20,26,10,3);c.fill();c.fillStyle='#3a4352';for(const s of [-8,8]){c.beginPath();c.arc(a.x+s,CEIL-12,3,0,7);c.fill()}
