@@ -1,0 +1,13 @@
+{
+  "name": "venture-quest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Venture Quest – a business innovation educational game (Google Apps Script + local server with Claude AI coach)",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0"
+  }
+}

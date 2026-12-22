@@ -1,0 +1,425 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Venture Quest</title><link rel="icon" href="data:,">
+<style>
+:root{--ink:#1d3550;--ink2:#53687c;--accent:#f0a83a;--accent2:#fbe3b8;--ok:#2e8b67;--okbg:#e6f4ed;--bad:#b9542d;--badbg:#fbebe3;--bg:#f6f2ea;--card:#fff;--line:#e2dbcd;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.6 system-ui,"Segoe UI","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1080px;margin:auto;padding:20px}
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:12px}.brand h1{margin:0;font:700 26px Georgia,serif}.brand small{display:block;font-size:11px;letter-spacing:2px;opacity:.7}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:transparent;color:#fff;border:1px solid #ffffff44;padding:8px 14px}nav button[aria-current=true]{background:#fff;color:var(--ink)}
+.lang{display:flex;border:1px solid #ffffff66;border-radius:10px;overflow:hidden}.lang button{border-radius:0;background:transparent;color:#fff;padding:6px 12px;font-size:14px}.lang button[aria-pressed=true]{background:var(--accent);color:#22180a;font-weight:700}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 20px;background:var(--ink);color:#fff;transition:transform .12s,background .2s}button:active:not(:disabled){transform:scale(.97)}button:disabled{opacity:.45;cursor:default}
+button.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}button.accent{background:var(--accent);color:#22180a;font-weight:600}
+input,textarea,select{font:inherit;color:inherit;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:#fff;max-width:100%}input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card{background:var(--card);border-radius:var(--r);padding:24px;margin:16px 0;border:1px solid var(--line)}
+h2{margin:0 0 10px;font:700 26px Georgia,"Microsoft JhengHei",serif}h3{margin:0 0 6px;font-size:19px}.hint{color:var(--ink2);font-size:14px}
+#msg{min-height:22px;font-weight:600;color:var(--bad);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px;font-size:13px;background:#ffffff1f}.pill.on{background:var(--accent);color:#22180a}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;background:var(--ink);color:#fff;border:0}
+.hero .hint{color:#c9d4de}.hero input{border-color:transparent;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi{background:#ffffff14;border-radius:12px;padding:12px;text-align:center}.kpi b{display:block;font:700 28px Georgia,serif;color:var(--accent)}.kpi span{font-size:12px;letter-spacing:1px;opacity:.8}
+.meter{height:10px;background:#00000014;border-radius:5px;overflow:hidden}.hero .meter{background:#ffffff22}.meter i{display:block;height:100%;background:var(--accent);transition:width .5s}
+.map{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:8px}
+.map::before{content:"";position:absolute;left:10%;right:10%;top:44px;border-top:3px dashed #cbbfa8;z-index:0}
+.lv{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 12px}
+.badge{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:700 24px Georgia,serif;background:var(--accent2);color:var(--ink);border:3px solid #fff;box-shadow:0 0 0 2px var(--accent2)}
+.lv.cleared .badge{background:var(--accent);box-shadow:0 0 0 2px var(--accent)}.lv.locked{opacity:.55}.lv.locked .badge{background:#e4e0d8;box-shadow:0 0 0 2px #e4e0d8}
+.lv .fw{font-size:11px;letter-spacing:1.2px;color:var(--ink2)}.lv h3{font-size:16px;margin:0}.lv p{margin:0;font-size:13px;color:var(--ink2)}.lv button{margin-top:auto;width:100%}
+.stars{color:var(--accent);letter-spacing:3px;font-size:18px}.stars .off{color:#d9d1c2}
+.complete{border:2px solid var(--accent);background:#fffaf0}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.hudItem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;position:relative}
+.hudItem span{font-size:12px;letter-spacing:1px;color:var(--ink2)}.hudItem b{display:block;font:700 22px Georgia,serif}
+.delta{position:absolute;right:10px;top:8px;font-weight:700;font-size:14px;font-style:normal;opacity:0}.delta.up{color:var(--ok)}.delta.down{color:var(--bad)}
+.delta.show{animation:pop 1.1s ease-out}@keyframes pop{0%{opacity:0;transform:translateY(6px)}20%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.scenario{font-size:20px;line-height:1.55;margin:10px 0 4px;font-weight:500}
+.opts{display:grid;gap:10px;margin:16px 0}.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);padding:13px 16px}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:700;font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--ink);transform:translateY(-1px)}.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .k{background:var(--ok);color:#fff}
+.opt:disabled{opacity:1}.opt:disabled:not(.right):not(.wrong){opacity:.55}.opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.wrong .k{background:var(--bad);color:#fff}.opt.right{animation:glow .6s}@keyframes glow{50%{box-shadow:0 0 0 6px #2e8b6733}}
+.coach{display:flex;gap:12px;align-items:flex-start;margin-top:4px}.avatar{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font:700 18px Georgia,serif;color:var(--ink)}
+.bubble{background:#fdf6e9;border:1px solid var(--accent2);border-radius:4px 14px 14px 14px;padding:12px 16px}.bubble b{display:block;margin-bottom:2px}
+.streak{color:var(--accent);font-weight:700}
+.endGrid{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:center}.big{font:700 52px Georgia,serif;margin:0;line-height:1.1}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stats3 div{background:var(--bg);border-radius:10px;padding:10px;text-align:center}.stats3 b{display:block;font:700 20px Georgia,serif}.stats3 span{font-size:12px;color:var(--ink2)}
+.review{padding-left:20px}.review li{margin:6px 0}.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+.aiBox{border:1.5px dashed var(--accent);border-radius:var(--r);padding:16px;margin-top:14px;background:#fffdf8}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600;white-space:nowrap}.tableWrap{overflow-x:auto}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px}.charts .card{margin:0}svg text{font:12px system-ui,"Microsoft JhengHei",sans-serif;fill:var(--ink2)}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding:6px 0 6px 44px}.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:50%;background:var(--accent2);display:grid;place-items:center;font-weight:700}
+[hidden]{display:none!important}
+@media (max-width:820px){.hero,.endGrid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}.map::before{display:none}.hud{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap"><div class="brand">
+ <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 12h22l-3 22a3 3 0 0 1-3 2.6H15A3 3 0 0 1 12 34z" fill="#f0a83a"/><path d="M8 10h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M22 4l-2 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M15 20h10" stroke="#1d3550" stroke-width="2.5" stroke-linecap="round"/></svg>
+ <div><small data-t="tagline"></small><h1>Venture Quest</h1></div></div>
+ <div class="row"><span class="pill on" id="modePill">…</span><span class="pill on" id="aiPill" hidden>AI Coach</span></div>
+ <div class="row"><nav><button type="button" data-view="home" aria-current="true" data-t="navPlay"></button><button type="button" data-view="records" data-t="navRecords"></button><button type="button" data-view="about" data-t="navHow"></button></nav>
+ <div class="lang" role="group" aria-label="Language / 語言"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中文</button></div></div></div></header>
+<div class="wrap">
+<div id="msg" role="status" aria-live="polite"></div>
+
+<section id="home">
+ <div class="card hero"><div>
+  <h2 data-t="heroTitle"></h2><p class="hint" data-t="heroText"></p>
+  <div class="row" style="margin-top:14px"><label for="player"><strong data-t="founderName"></strong></label><input id="player" maxlength="40" autocomplete="off"></div>
+ </div><div>
+  <div class="kpis"><div class="kpi"><b id="kCleared">0/5</b><span data-t="kCleared"></span></div><div class="kpi"><b id="kStars">0</b><span data-t="kStars"></span></div><div class="kpi"><b id="kBest">–</b><span data-t="kBest"></span></div></div>
+  <div class="meter" style="margin-top:14px" aria-hidden="true"><i id="progressBar" style="width:0"></i></div>
+  <p class="hint" id="progressText" style="margin:8px 0 0"></p>
+ </div></div>
+ <div class="card complete" id="campaign" hidden><h3 id="cTitle"></h3><p id="cText" style="margin:0"></p></div>
+ <div class="map" id="levels"></div>
+</section>
+
+<section id="play" hidden>
+ <div class="hud" style="margin-top:16px">
+  <div class="hudItem"><span data-t="cash"></span><b id="hCash"></b><em class="delta" id="dCash"></em></div>
+  <div class="hudItem"><span data-t="customers"></span><b id="hCust"></b><em class="delta" id="dCust"></em></div>
+  <div class="hudItem"><span data-t="reputation"></span><b id="hRep"></b><em class="delta" id="dRep"></em></div>
+  <div class="hudItem"><span data-t="question"></span><b id="qCount"></b></div>
+ </div>
+ <div class="card">
+  <div class="row" style="justify-content:space-between"><span class="hint" id="qLevel"></span><span class="streak" id="streak"></span></div>
+  <div class="meter" style="margin-top:8px"><i id="qBar" style="width:0"></i></div>
+  <p class="scenario" id="qText"></p>
+  <div class="opts" id="opts"></div>
+  <div class="coach" id="feedback" hidden><div class="avatar" aria-hidden="true">M</div><div class="bubble"><b id="fbHead"></b><span id="fbText"></span></div></div>
+  <div class="row" style="margin-top:16px"><button type="button" class="accent" id="next" hidden></button><button type="button" class="ghost" id="quit" data-t="quit"></button></div>
+ </div>
+</section>
+
+<section id="end" hidden>
+ <div class="card"><div class="endGrid"><div id="scene"></div><div>
+  <span class="hint" id="eLevel"></span><h2 id="eTitle" style="margin:4px 0"></h2><div class="stars" id="eStars"></div>
+  <p class="big" id="eScore"></p><p id="eStory"></p>
+  <div class="stats3"><div><b id="eCash"></b><span data-t="cash"></span></div><div><b id="eCust"></b><span data-t="customers"></span></div><div><b id="eRep"></b><span data-t="reputation"></span></div></div>
+  <p class="hint" id="eSaved"></p>
+ </div></div>
+ <h3 style="margin-top:14px" data-t="yourAnswers"></h3><ol class="review" id="eReview"></ol>
+ <div class="aiBox" id="aiBox" hidden><div class="coach"><div class="avatar" aria-hidden="true">M</div><div style="flex:1">
+  <b data-t="aiTitle"></b><p class="hint" style="margin:2px 0 10px" data-t="aiHint"></p>
+  <div class="row"><button type="button" id="aiCoach" data-t="aiCoach"></button><button type="button" class="ghost" id="aiBonus" data-t="aiBonus"></button></div>
+  <div class="bubble" id="aiText" hidden style="margin-top:12px"></div>
+  <div id="bonusBox" hidden style="margin-top:12px"><p class="scenario" id="bText" style="font-size:17px"></p><div class="opts" id="bOpts"></div><div class="bubble" id="bFb" hidden></div></div>
+ </div></div></div>
+ <label for="eReflection" style="display:block;margin-top:16px"><strong data-t="reflection"></strong> <span class="hint" data-t="reflectionHint"></span></label>
+ <textarea id="eReflection" rows="3" style="width:100%;margin-top:6px" maxlength="1000"></textarea>
+ <div class="row" style="margin-top:12px"><button type="button" id="saveReflection" data-t="saveReflection"></button><button type="button" class="accent" id="nextLevel" hidden data-t="nextLevel"></button><button type="button" class="ghost" id="again" data-t="again"></button><button type="button" class="ghost" id="toLevels" data-t="levelMap"></button></div>
+ </div>
+</section>
+
+<section id="records" hidden>
+ <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0" data-t="records"></h2>
+  <div class="row"><select id="who"></select><button type="button" class="ghost" id="reload" data-t="reload"></button></div></div>
+  <p class="hint" id="recSummary" style="margin-bottom:0"></p></div>
+ <div class="charts">
+  <div class="card"><h3 data-t="chart1"></h3><p class="hint" data-t="chart1Hint"></p><div id="chartLevels"></div></div>
+  <div class="card"><h3 data-t="chart2"></h3><p class="hint" data-t="chart2Hint"></p><div id="chartTrend"></div></div>
+ </div>
+ <div class="card"><div class="tableWrap"><table><thead><tr><th data-t="thDate"></th><th data-t="thPlayer"></th><th data-t="thLevel"></th><th data-t="thScore"></th><th data-t="thEnding"></th><th data-t="thAnswers"></th><th data-t="reflection"></th><th></th></tr></thead><tbody id="recRows"></tbody></table></div></div>
+</section>
+
+<section id="about" hidden><div class="card"><h2 data-t="navHow"></h2>
+ <ol class="steps" id="steps"></ol>
+ <h3 data-t="levelsTitle"></h3><p id="levelsList"></p>
+ <h3 data-t="starsTitle"></h3><p data-t="starsText"></p>
+ <p class="hint" data-t="fiction"></p></div></section>
+</div>
+
+<script>
+/* ---------- interface text (English / 繁體中文) ---------- */
+const UI={
+en:{tagline:'BUSINESS INNOVATION GAME',navPlay:'Play',navRecords:'Records',navHow:'How to play',
+ heroTitle:'You are the founder of NovaCup',heroText:'NovaCup is a tiny drink startup with big dreams. Lead it through five innovation challenges. Every decision changes your cash, customers and reputation. Score at least 50% to unlock the next level.',
+ founderName:'Founder name',namePh:'Your name or team',kCleared:'LEVELS CLEARED',kStars:'STARS OUT OF 15',kBest:'AVERAGE BEST',
+ needName:'Enter a founder name to start and track your progress.',nextGoal:n=>'Next goal: clear level '+n+'.',allDone:'Campaign complete!',
+ campaign:(t,a,s)=>['Campaign complete · '+t,'You led NovaCup through all five frameworks with an average best score of '+a+'% and '+s+' of 15 stars. Replay levels to earn every star.'],
+ titles:['Visionary Founder','Serial Innovator','Resilient Entrepreneur'],
+ best:b=>'Best: '+b+'%',ready:'Ready',lockedNeed:n=>'Score 50% in level '+n+' to unlock',start:'Start',replay:'Replay',
+ cash:'CASH',customers:'CUSTOMERS',reputation:'REPUTATION',question:'QUESTION',levelWord:'Level',quit:'Quit level',
+ streak:n=>'Streak ×'+n,great:'Great call!',brilliant:'Brilliant – three in a row!',notQuite:k=>'Not quite – the best answer is '+k+'.',nextQ:'Next scenario',seeEnding:'See the ending',
+ leave:'Leave this level? Your answers will not be saved.',quitAsk:'Quit this level? Your answers will not be saved.',enterNameFirst:'Enter a founder name first.',
+ correctOf:(c,t)=>c+' of '+t+' correct',yourAnswers:'Your answers',correct:'Correct',missed:'Missed',
+ saving:'Saving your result…',savedBrowser:'Saved in this browser',saved:'Saved',record:'record',notSaved:'Not saved: ',resultSaved:'Result saved.',
+ aiTitle:'Coach Mia (AI)',aiHint:'Personal feedback and an extra practice question written by Claude. Bonus questions are not scored.',aiCoach:'Get AI feedback',aiBonus:'AI bonus question',
+ thinking:'Coach Mia is thinking…',aiReady:'AI feedback is ready.',writingBonus:'Writing a bonus question…',bonusReady:'The AI bonus question is ready (not scored).',bonus:'Bonus: ',bonusRight:'Correct! ',bonusBest:k=>'The best answer is '+k+'. ',
+ reflection:'Reflection',reflectionHint:'– what did you learn? You can edit it later in Records.',saveReflection:'Save reflection',nextLevel:'Next level',again:'Play again',levelMap:'Level map',
+ noSaveNoReflect:'This result was not saved, so the reflection cannot be saved.',reflSaved:'Reflection saved.',reflUpdated:'Reflection updated.',reflAsk:(l,p)=>'Reflection for level '+l+' ('+p+')',
+ records:'Records',reload:'Reload',allPlayers:'All players',loading:'Loading…',loaded:n=>n+' records loaded.',
+ summary:(n,a,p)=>n+' attempts · average score '+a+'% · '+p+(p===1?' player':' players'),noAttempts:'No attempts yet. Play a level to create the first record.',
+ chart1:'Accuracy by level',chart1Hint:'Bars show average accuracy; the orange line shows the best score.',chart2:'Score trend',chart2Hint:'The last 12 attempts, from oldest to newest',tries:n=>n+(n===1?' try':' tries'),noData:'No attempts yet.',
+ thDate:'Date',thPlayer:'Player',thLevel:'Level',thScore:'Score',thEnding:'Ending',thAnswers:'Answers',edit:'Edit',
+ modeCloud:'History: Google Sheet',modeServerGas:'History: Google Sheet (via local server)',modeServerFile:'History: local file',modePractice:'History: this browser',
+ lbCloud:'Cloud',lbServer:'Local server',lbPractice:'Practice',
+ steps:['Type your founder name on the Play page. Your progress and records are kept under this name.','Pick an open level on the map. Level 1 is open, and each later level unlocks when you score at least 50% on the level before it.','Read each business scenario and choose one of four answers. Coach Mia explains the best answer straight away.','Good decisions raise NovaCup\'s cash, customers and reputation; poor ones cost you. Several correct answers in a row build a streak.','After four questions you see your ending, your stars and a review of your answers. The result is saved automatically.','Optional: ask the AI Coach for personal feedback or try an AI bonus question. This needs an API key on the local server.','Write a reflection and save it. Open Records to edit reflections and to see the accuracy and score charts.'],
+ levelsTitle:'Levels and frameworks',starsTitle:'Stars',starsText:'100% = 3 stars · 75% = 2 stars · 50% = 1 star',fiction:'NovaCup and all scenarios are fictional teaching examples.'},
+zh:{tagline:'商務創新教育遊戲',navPlay:'開始遊戲',navRecords:'紀錄',navHow:'遊戲說明',
+ heroTitle:'你是 NovaCup 的創辦人',heroText:'NovaCup 是一家懷抱大夢想的小型飲料新創。帶領它通過五個創新挑戰，每個決策都會影響公司的現金、顧客和聲譽。每一關得分達 50% 以上，就能解鎖下一關。',
+ founderName:'創辦人名稱',namePh:'你的名字或組名',kCleared:'已過關數',kStars:'星星（滿分 15）',kBest:'平均最佳分數',
+ needName:'輸入創辦人名稱就能開始，並記錄你的進度。',nextGoal:n=>'下一個目標：通過第 '+n+' 關。',allDone:'全部關卡完成！',
+ campaign:(t,a,s)=>['全破關 · '+t,'你帶領 NovaCup 走完五個創新架構，平均最佳分數 '+a+'%，獲得 '+s+' / 15 顆星。重玩關卡，挑戰拿滿所有星星吧！'],
+ titles:['遠見創辦人','連續創新家','堅毅創業家'],
+ best:b=>'最佳：'+b+'%',ready:'可挑戰',lockedNeed:n=>'第 '+n+' 關達 50% 才能解鎖',start:'開始',replay:'再玩一次',
+ cash:'現金',customers:'顧客數',reputation:'聲譽',question:'題目',levelWord:'第',quit:'放棄本關',
+ streak:n=>'連續答對 ×'+n,great:'答得好！',brilliant:'太厲害了，連續答對三題！',notQuite:k=>'差一點！最佳答案是 '+k+'。',nextQ:'下一題',seeEnding:'看結局',
+ leave:'要離開這一關嗎？目前的作答不會被儲存。',quitAsk:'要放棄這一關嗎？目前的作答不會被儲存。',enterNameFirst:'請先輸入創辦人名稱。',
+ correctOf:(c,t)=>'答對 '+c+' / '+t+' 題',yourAnswers:'你的作答',correct:'答對',missed:'答錯',
+ saving:'正在儲存結果…',savedBrowser:'已存在這個瀏覽器',saved:'已儲存',record:'紀錄',notSaved:'未儲存：',resultSaved:'結果已儲存。',
+ aiTitle:'Mia 教練（AI）',aiHint:'由 Claude 給你個人化的回饋，並出一題額外的練習題。加分題不計分。',aiCoach:'取得 AI 回饋',aiBonus:'AI 加分題',
+ thinking:'Mia 教練思考中…',aiReady:'AI 回饋完成。',writingBonus:'正在出加分題…',bonusReady:'AI 加分題完成（不計分）。',bonus:'加分題：',bonusRight:'答對了！',bonusBest:k=>'最佳答案是 '+k+'。',
+ reflection:'心得',reflectionHint:'－ 你學到了什麼？之後也可以在「紀錄」頁修改。',saveReflection:'儲存心得',nextLevel:'下一關',again:'再玩一次',levelMap:'關卡地圖',
+ noSaveNoReflect:'這次結果沒有儲存成功，所以無法儲存心得。',reflSaved:'心得已儲存。',reflUpdated:'心得已更新。',reflAsk:(l,p)=>'第 '+l+' 關的心得（'+p+'）',
+ records:'遊玩紀錄',reload:'重新載入',allPlayers:'所有玩家',loading:'載入中…',loaded:n=>'已載入 '+n+' 筆紀錄。',
+ summary:(n,a,p)=>'共 '+n+' 次遊玩 · 平均分數 '+a+'% · '+p+' 位玩家',noAttempts:'還沒有紀錄，玩一關就會產生第一筆紀錄。',
+ chart1:'各關正確率',chart1Hint:'長條是平均正確率，橘色線是最佳分數。',chart2:'分數趨勢',chart2Hint:'最近 12 次遊玩，由舊到新',tries:n=>n+' 次',noData:'還沒有紀錄。',
+ thDate:'日期',thPlayer:'玩家',thLevel:'關卡',thScore:'分數',thEnding:'結局',thAnswers:'作答',edit:'修改',
+ modeCloud:'紀錄：Google Sheet',modeServerGas:'紀錄：Google Sheet（經本機伺服器）',modeServerFile:'紀錄：本機檔案',modePractice:'紀錄：這個瀏覽器',
+ lbCloud:'雲端',lbServer:'本機伺服器',lbPractice:'練習模式',
+ steps:['在「開始遊戲」頁輸入創辦人名稱，你的進度和紀錄都會記在這個名字下。','在關卡地圖選一個已開放的關卡。第 1 關一開始就開放，之後每一關在前一關得分達 50% 後解鎖。','閱讀每個商業情境，從四個選項中選一個。Mia 教練會馬上說明最佳答案。','好的決策會增加 NovaCup 的現金、顧客和聲譽，錯誤的決策會讓公司受損。連續答對會累積連擊。','答完四題就會看到結局、星星數和作答回顧，結果會自動儲存。','選用：請 AI 教練給你個人化回饋，或挑戰 AI 加分題（本機伺服器需設定 API 金鑰）。','寫下心得並儲存。到「紀錄」頁可以修改心得，也能看各關正確率和分數趨勢圖。'],
+ levelsTitle:'關卡與創新架構',starsTitle:'星星',starsText:'100% = 3 顆星 · 75% = 2 顆星 · 50% = 1 顆星',fiction:'NovaCup 和所有情境都是虛構的教學範例。'}};
+
+/* ---------- question bank (English / 繁體中文) ---------- */
+const LEVELS=[
+{id:1,en:{title:'Customer Discovery',framework:'Design Thinking',intro:'Understand your customers before you build anything.'},zh:{title:'顧客探索',framework:'設計思考',intro:'動手做之前，先了解你的顧客。'},q:[
+ {a:1,en:{s:'NovaCup wants to create a new drink for office workers. What should the team do first?',o:['Build the full product and launch it quickly','Interview and observe office workers to understand their problems','Copy a competitor\'s best-selling drink','Set a price lower than every competitor\'s'],e:'Design Thinking starts with empathy: learn what users really need before deciding on a solution.'},
+  zh:{s:'NovaCup 想為上班族推出一款新飲品，團隊第一步該做什麼？',o:['先把完整產品做出來並盡快上市','訪談並觀察上班族，了解他們遇到的問題','照抄競爭對手最暢銷的飲品','把價格訂得比所有競爭對手都低'],e:'設計思考從同理心開始：先了解使用者真正的需求，再決定解決方案。'}},
+ {a:2,en:{s:'Interviews show that many workers skip breakfast because they have no time. Which is the best problem statement?',o:['We need a cheaper drink.','Our sales are too low.','Busy office workers need a quick, filling breakfast they can take with them.','Competitors use better cups.'],e:'A good problem statement focuses on users and their needs, not on the company or a solution.'},
+  zh:{s:'訪談發現許多上班族因為沒時間而不吃早餐。哪一個是最好的問題陳述？',o:['我們需要更便宜的飲品。','我們的銷售量太低。','忙碌的上班族需要一份能快速帶著走、又能吃飽的早餐。','競爭對手用的杯子比較好。'],e:'好的問題陳述以使用者和他們的需求為中心，而不是以公司或解決方案為中心。'}},
+ {a:0,en:{s:'The team has only one idea in its ideation session. What is the best next step?',o:['Generate many ideas before judging any of them','Choose the CEO\'s idea','Vote right away','End the session to save time'],e:'Ideation separates generating ideas from judging them, so the team can explore more options.'},
+  zh:{s:'發想會議上，團隊只有一個點子。下一步最好怎麼做？',o:['先盡量想出很多點子，再進行評估','直接採用執行長的點子','馬上投票表決','為了省時間直接結束會議'],e:'發想階段要把「產生點子」和「評估點子」分開，才能探索更多可能。'}},
+ {a:3,en:{s:'What is the cheapest way to find out whether customers want a breakfast smoothie?',o:['Build a factory','Run a national TV advertisement','Wait a year for a market report','Make a simple prototype and let a few customers try it'],e:'Prototype and test: a quick, cheap version gives you real feedback early.'},
+  zh:{s:'想知道顧客要不要早餐果昔，最省錢的方法是什麼？',o:['蓋一座工廠','在全國電視台打廣告','等一年的市場調查報告','做一個簡單的原型，讓幾位顧客試用'],e:'做原型並測試：用快速又便宜的版本，及早得到真實回饋。'}}]},
+{id:2,en:{title:'Business Model Design',framework:'Business Model Canvas',intro:'Show how NovaCup creates, delivers and captures value.'},zh:{title:'商業模式設計',framework:'商業模式圖',intro:'說明 NovaCup 如何創造、傳遞並獲取價值。'},q:[
+ {a:1,en:{s:'Which block of the Business Model Canvas explains why customers choose NovaCup over its rivals?',o:['Key Resources','Value Propositions','Cost Structure','Channels'],e:'The Value Proposition is the bundle of benefits that solves a customer\'s problem or meets a need.'},
+  zh:{s:'商業模式圖中，哪一個區塊說明顧客為什麼選擇 NovaCup 而不是對手？',o:['關鍵資源','價值主張','成本結構','通路'],e:'價值主張是能解決顧客問題或滿足需求的一組效益。'}},
+ {a:0,en:{s:'NovaCup sells through a food delivery app and its own shop. Which block is this?',o:['Channels','Customer Segments','Key Activities','Revenue Streams'],e:'Channels describe how a company reaches its customers and delivers its value proposition.'},
+  zh:{s:'NovaCup 透過外送平台和自己的門市銷售。這屬於哪個區塊？',o:['通路','目標客層','關鍵活動','收益流'],e:'通路說明公司如何接觸顧客並傳遞價值主張。'}},
+ {a:2,en:{s:'NovaCup launches a monthly subscription for ten smoothies. Which block changes most directly?',o:['Key Partnerships','Customer Relationships','Revenue Streams','Key Resources'],e:'Revenue Streams describe how a business earns money, for example through a subscription fee.'},
+  zh:{s:'NovaCup 推出每月 10 杯果昔的訂閱方案。最直接改變的是哪個區塊？',o:['關鍵合作夥伴','顧客關係','收益流','關鍵資源'],e:'收益流說明企業如何賺錢，例如訂閱費。'}},
+ {a:3,en:{s:'NovaCup signs a long-term contract with local farms for fresh fruit. Which block is this?',o:['Customer Segments','Value Propositions','Cost Structure','Key Partnerships'],e:'Key Partnerships are the suppliers and partners that make the business model work.'},
+  zh:{s:'NovaCup 與在地農場簽訂長期的新鮮水果供應合約。這屬於哪個區塊？',o:['目標客層','價值主張','成本結構','關鍵合作夥伴'],e:'關鍵合作夥伴是讓商業模式運作的供應商與合作對象。'}}]},
+{id:3,en:{title:'Test and Learn',framework:'Lean Startup',intro:'Turn assumptions into quick experiments.'},zh:{title:'測試與學習',framework:'精實創業',intro:'把假設變成快速的實驗。'},q:[
+ {a:1,en:{s:'What is a minimum viable product (MVP)?',o:['The cheapest product on the market','The smallest version of a product that lets the team start learning from real customers','A finished product with every feature','A product sold only to investors'],e:'An MVP is built to learn with the least effort, not to be perfect.'},
+  zh:{s:'什麼是最小可行產品（MVP）？',o:['市場上最便宜的產品','能讓團隊開始向真實顧客學習的最小版本產品','功能齊全的完成品','只賣給投資人的產品'],e:'MVP 的目的是用最少的力氣學習，而不是追求完美。'}},
+ {a:0,en:{s:'NovaCup has given its MVP to 100 customers. In the Build–Measure–Learn loop, what should the team do next?',o:['Measure what customers actually do, such as repeat purchases','Add ten new flavors immediately','Ignore the results and keep building','Celebrate the launch and stop testing'],e:'After you build, you measure real behavior and then learn whether your assumption was right.'},
+  zh:{s:'NovaCup 已把 MVP 給 100 位顧客試用。在「開發－測量－學習」循環中，下一步該做什麼？',o:['測量顧客實際的行為，例如是否回購','立刻再加十種新口味','忽略結果，繼續開發','慶祝上市並停止測試'],e:'開發之後要測量真實行為，再從中學習當初的假設是否正確。'}},
+ {a:3,en:{s:'Which of these is an actionable metric rather than a vanity metric?',o:['Total page views','Number of social media likes','Number of app downloads','Repeat-purchase rate among customers who tried the smoothie'],e:'Actionable metrics show cause and effect and guide decisions; vanity metrics only look good.'},
+  zh:{s:'下列哪一個是可行動指標，而不是虛榮指標？',o:['網頁總瀏覽量','社群按讚數','App 下載次數','試喝過果昔的顧客回購率'],e:'可行動指標能呈現因果關係並引導決策；虛榮指標只是看起來漂亮。'}},
+ {a:2,en:{s:'The data show that few office workers buy again, but gym members love the smoothie. What is the Lean Startup response?',o:['Persevere and ignore the data','Spend more on advertising to office workers','Pivot to gym members as the customer segment and test again','Close the company'],e:'A pivot changes one part of the strategy (here, the customer segment) based on what the team has learned.'},
+  zh:{s:'數據顯示上班族很少回購，但健身房會員非常喜歡這款果昔。精實創業的做法是什麼？',o:['堅持原計畫並忽略數據','花更多錢對上班族打廣告','轉向以健身房會員為目標客層，再測試一次','關閉公司'],e:'轉向（pivot）是根據學到的結果，調整策略中的一部分（這裡是目標客層）。'}}]},
+{id:4,en:{title:'Find a Blue Ocean',framework:'Blue Ocean Strategy',intro:'Escape crowded competition by creating new market space.'},zh:{title:'尋找藍海',framework:'藍海策略',intro:'創造新的市場空間，跳脫激烈競爭。'},q:[
+ {a:1,en:{s:'What is a "blue ocean"?',o:['A market with very strong competition','An uncontested market space where new demand is created','A strategy of pricing below rivals','A market only for seafood companies'],e:'Blue oceans are uncontested market spaces; red oceans are existing industries with fierce competition.'},
+  zh:{s:'什麼是「藍海」？',o:['競爭非常激烈的市場','尚未有競爭、由企業創造新需求的市場空間','把價格壓得比對手低的策略','只屬於海鮮業者的市場'],e:'藍海是沒有競爭的市場空間；紅海則是競爭激烈的既有產業。'}},
+ {a:2,en:{s:'Which four actions make up the ERRC grid?',o:['Plan, Do, Check, Act','Strengths, Weaknesses, Opportunities, Threats','Eliminate, Reduce, Raise, Create','Product, Price, Place, Promotion'],e:'The ERRC grid asks which factors to eliminate, reduce, raise and create.'},
+  zh:{s:'ERRC 方格由哪四個行動組成？',o:['計畫、執行、檢核、行動','優勢、劣勢、機會、威脅','消除、減少、提升、創造','產品、價格、通路、推廣'],e:'ERRC 方格要思考哪些因素該消除、減少、提升和創造。'}},
+ {a:0,en:{s:'What does "value innovation" mean in Blue Ocean Strategy?',o:['Pursuing differentiation and low cost at the same time','Raising prices to signal higher value','Copying the market leader','Focusing only on technology'],e:'Value innovation breaks the trade-off between differentiation and low cost.'},
+  zh:{s:'藍海策略中的「價值創新」是什麼意思？',o:['同時追求差異化與低成本','提高價格來彰顯價值','模仿市場領導者','只專注在技術上'],e:'價值創新打破了差異化與低成本只能二選一的取捨。'}},
+ {a:3,en:{s:'NovaCup removes in-store seating and adds a 60-second pickup locker. What is this an example of?',o:['A price war','Vertical integration','A SWOT analysis','Using the ERRC grid to build a new value curve'],e:'Removing seating and adding lockers changes the value curve and offers something rivals do not.'},
+  zh:{s:'NovaCup 取消店內座位，並新增 60 秒取餐櫃。這是什麼的例子？',o:['價格戰','垂直整合','SWOT 分析','運用 ERRC 方格打造新的價值曲線'],e:'取消座位、新增取餐櫃改變了價值曲線，提供對手沒有的價值。'}}]},
+{id:5,en:{title:'Disrupt the Market',framework:'Disruptive Innovation',intro:'See how small entrants challenge large incumbents.'},zh:{title:'顛覆市場',framework:'破壞式創新',intro:'看小型新進者如何挑戰大型既有企業。'},q:[
+ {a:1,en:{s:'According to disruptive innovation theory, how does disruption usually begin?',o:['With the most expensive premium product','By serving overlooked low-end or new-market customers with a simpler, cheaper offering','By buying the market leader','With a large advertising campaign'],e:'Disruptors first gain a foothold in low-end or new markets that incumbents overlook.'},
+  zh:{s:'根據破壞式創新理論，破壞通常從哪裡開始？',o:['從最昂貴的高階產品開始','以更簡單、更便宜的產品，服務被忽略的低階或新市場顧客','收購市場領導者','大規模廣告活動'],e:'破壞者先在既有企業忽略的低階市場或新市場站穩腳步。'}},
+ {a:2,en:{s:'A large drink chain ignores NovaCup\'s low-cost vending machines because their profit margins are small. What does this show?',o:['The chain made a random mistake','Vending machines are illegal','Incumbents tend to focus on their most profitable customers','NovaCup has no customers'],e:'Incumbents rationally focus on their best customers, which leaves room for disruptors.'},
+  zh:{s:'一家大型飲料連鎖店因為利潤太低，而忽視 NovaCup 的平價自動販賣機。這說明了什麼？',o:['連鎖店犯了一個偶然的錯誤','自動販賣機是違法的','既有企業傾向專注在最有利潤的顧客','NovaCup 沒有顧客'],e:'既有企業理性地專注在最好的顧客，因此留下空間給破壞者。'}},
+ {a:0,en:{s:'Which of these is an example of sustaining innovation?',o:['The large chain adds premium flavors for its existing best customers','A new low-cost vending service for students','A simple product for people who have never bought drinks before','A cheaper product for an overlooked market'],e:'Sustaining innovations improve products for existing mainstream customers.'},
+  zh:{s:'下列哪一個是延續性創新的例子？',o:['大型連鎖店為既有的主要顧客推出高級口味','為學生推出新的平價販賣服務','為從沒買過飲料的人推出簡單產品','為被忽略的市場推出更便宜的產品'],e:'延續性創新是為既有的主流顧客改良產品。'}},
+ {a:3,en:{s:'NovaCup\'s vending-machine smoothies keep improving until they are good enough for mainstream customers. According to the theory, what happens next?',o:['Nothing changes in the market','NovaCup has to stop growing','Incumbents always win in the end','Mainstream customers start to adopt NovaCup, and disruption occurs'],e:'Disruption occurs when mainstream customers adopt the entrant\'s offering in large numbers.'},
+  zh:{s:'NovaCup 的販賣機果昔不斷改良，直到主流顧客也覺得夠好。根據理論，接下來會發生什麼事？',o:['市場不會有任何改變','NovaCup 必須停止成長','既有企業最後一定會贏','主流顧客開始採用 NovaCup，破壞就此發生'],e:'當主流顧客大量採用新進者的產品時，破壞就發生了。'}}]}
+];
+const ENDINGS=[
+ {min:100,en:{title:'Market Leader',story:'Every decision was backed by the right framework. NovaCup becomes the brand that others try to copy.'},zh:{title:'市場領導者',story:'每個決策都有正確的架構支撐，NovaCup 成為別人爭相模仿的品牌。'}},
+ {min:75,en:{title:'Growing Venture',story:'Most of your decisions were sound. NovaCup grows steadily and learns a few lessons along the way.'},zh:{title:'穩健成長',story:'大部分的決策都很正確，NovaCup 穩定成長，過程中也學到一些教訓。'}},
+ {min:50,en:{title:'Pivot Needed',story:'NovaCup survives, but some choices cost time and money. Review the feedback and adjust your strategy.'},zh:{title:'需要轉向',story:'NovaCup 撐了下來，但有些選擇浪費了時間和金錢。看看回饋，調整策略吧。'}},
+ {min:0,en:{title:'Back to the Drawing Board',story:'The market did not respond. Review the framework and try the level again.'},zh:{title:'回到原點',story:'市場沒有反應。重新複習這個架構，再挑戰一次。'}}];
+const endingFor=p=>ENDINGS.find(e=>p>=e.min),starsFor=p=>p>=100?3:p>=75?2:p>=50?1:0;
+const START={cash:10000,cust:100,rep:50},GAIN={cash:2500,cust:150,rep:10},LOSS={cash:-2000,cust:-40,rep:-10};
+
+/* ---------- language ---------- */
+const el=id=>document.getElementById(id);
+let lang=localStorage.getItem('ventureQuestLang')||'en';
+const T=k=>UI[lang][k],L=x=>x[lang];
+const endingText=title=>{const e=ENDINGS.find(x=>x.en.title===title);return e?e[lang].title:title};
+function applyLang(){
+ document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
+ document.querySelectorAll('[data-t]').forEach(n=>{const v=T(n.dataset.t);if(typeof v==='string')n.textContent=v});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+ el('player').placeholder=T('namePh');el('who').setAttribute('aria-label',T('allPlayers'));
+ el('steps').replaceChildren(...T('steps').map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+ el('levelsList').textContent=LEVELS.map(l=>l.id+' '+L(l).framework).join(' · ');
+ modePill();drawLevels();if(!el('records').hidden)drawRecords();
+ if(game)ask(true);if(!el('end').hidden&&lastGame)drawEnding();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem('ventureQuestLang',lang);applyLang()});
+
+/* ---------- storage: Google Apps Script, local server, or browser practice ---------- */
+const KEY='ventureQuestPractice1',gasRun=!!window.google?.script?.run;
+let mode=gasRun?'cloud':'practice',aiOn=false,storage='';
+const note=t=>el('msg').textContent=T(mode==='cloud'?'lbCloud':mode==='server'?'lbServer':'lbPractice')+' · '+t;
+function modePill(){el('modePill').textContent=T(mode==='cloud'?'modeCloud':mode==='practice'?'modePractice':storage==='Google Sheet'?'modeServerGas':'modeServerFile');el('aiPill').hidden=!aiOn}
+async function detect(){
+ if(!gasRun&&location.protocol.startsWith('http'))try{const r=await fetch('/api/status');if(r.ok){const s=await r.json();mode='server';aiOn=!!s.ai;storage=s.storage}}catch{}
+}
+async function post(path,data){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data||{})});let j;try{j=await r.json()}catch{throw Error('Server error (HTTP '+r.status+').')}if(!r.ok)throw Error(j.error||'HTTP '+r.status);return j}
+function call(fn,arg){
+ if(mode==='cloud')return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](arg));
+ if(mode==='server')return post('/api/'+fn,arg);
+ const rows=JSON.parse(localStorage.getItem(KEY)||'[]'),now=new Date().toISOString();
+ if(fn==='listAttempts')return Promise.resolve(rows);
+ if(fn==='saveAttempt'){const r={...arg,ID:crypto.randomUUID(),Score:Math.round(100*arg.Correct/arg.Total),Accuracy:Math.round(100*arg.Correct/arg.Total)+'%',CreatedAt:now,UpdatedAt:now};
+  Object.keys(r).forEach(k=>r[k]=String(r[k]));localStorage.setItem(KEY,JSON.stringify([r,...rows]));return Promise.resolve(r)}
+ if(fn==='updateReflection'){const r=rows.find(x=>x.ID===arg.ID);if(!r)return Promise.reject(Error('Record not found. Reload.'));
+  if(r.UpdatedAt!==arg.UpdatedAt)return Promise.reject(Error('Record changed. Reload before editing.'));
+  r.Reflection=String(arg.Reflection).trim();r.UpdatedAt=now;localStorage.setItem(KEY,JSON.stringify(rows));return Promise.resolve({ID:r.ID,Reflection:r.Reflection,UpdatedAt:now})}
+}
+
+/* ---------- state + navigation ---------- */
+let all=[],game=null,last=null,lastGame=null,busy=false;
+el('player').value=localStorage.getItem('ventureQuestPlayer')||'';
+el('player').oninput=()=>{localStorage.setItem('ventureQuestPlayer',el('player').value.trim());drawLevels()};
+function show(v){for(const s of ['home','play','end','records','about'])el(s).hidden=s!==v;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.view===v||(v==='play'||v==='end')&&b.dataset.view==='home')));
+ if(v==='records')drawRecords();if(v==='home')drawLevels();window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(game&&!confirm(T('leave')))return;game=null;show(b.dataset.view)});
+function setBusy(v){busy=v;document.querySelectorAll('button:not(.opt)').forEach(b=>b.disabled=v);if(!v)drawLevels()}
+const money=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US');
+const lvName=l=>lang==='zh'?'第 '+l.id+' 關 · '+L(l).title:'Level '+l.id+' · '+L(l).title;
+
+/* ---------- level map ---------- */
+const mine=()=>{const p=el('player').value.trim().toLowerCase();return p?all.filter(r=>r.Player.toLowerCase()===p):[]};
+const best=lv=>Math.max(-1,...mine().filter(r=>+r.Level===lv).map(r=>+r.Score));
+const unlocked=lv=>lv===1||best(lv-1)>=50;
+const starHtml=n=>'★'.repeat(n)+'<span class="off">'+'★'.repeat(3-n)+'</span>';
+function drawLevels(){
+ const named=!!el('player').value.trim(),bests=LEVELS.map(l=>best(l.id)),cleared=bests.filter(b=>b>=50).length,stars=bests.reduce((s,b)=>s+(b>=0?starsFor(b):0),0),played=bests.filter(b=>b>=0);
+ el('kCleared').textContent=cleared+'/5';el('kStars').textContent=stars;el('kBest').textContent=played.length?Math.round(played.reduce((a,b)=>a+b,0)/played.length)+'%':'–';
+ el('progressBar').style.width=(100*cleared/LEVELS.length)+'%';
+ el('progressText').textContent=named?(cleared===5?T('allDone'):T('nextGoal')(cleared+1)):T('needName');
+ el('campaign').hidden=cleared<5;
+ if(cleared===5){const avg=Math.round(played.reduce((a,b)=>a+b,0)/played.length),t=T('titles')[avg>=95?0:avg>=80?1:2],[h,p]=T('campaign')(t,avg,stars);el('cTitle').textContent=h;el('cText').textContent=p}
+ el('levels').replaceChildren(...LEVELS.map(l=>{
+  const b=best(l.id),open=unlocked(l.id),c=document.createElement('div');c.className='lv'+(b>=50?' cleared':'')+(open?'':' locked');
+  c.innerHTML='<div class="badge">'+(open?l.id:'🔒')+'</div><span class="fw"></span><h3></h3><p></p><div class="stars">'+starHtml(b>=0?starsFor(b):0)+'</div><p class="st"></p>';
+  c.querySelector('.fw').textContent=L(l).framework.toUpperCase();c.querySelector('h3').textContent=L(l).title;c.querySelector('p').textContent=L(l).intro;
+  c.querySelector('.st').textContent=b>=0?T('best')(b):open?T('ready'):T('lockedNeed')(l.id-1);
+  const btn=document.createElement('button');btn.type='button';btn.className=open&&b<0?'accent':'ghost';btn.textContent=T(b>=0?'replay':'start');btn.disabled=!open||busy;btn.onclick=()=>start(l.id);c.append(btn);return c}));
+}
+
+/* ---------- play ---------- */
+function start(id){
+ if(!el('player').value.trim()){show('home');note(T('enterNameFirst'));el('player').focus();return}
+ game={level:LEVELS[id-1],i:0,correct:0,answers:[],streak:0,answered:false,...START};el('msg').textContent='';show('play');hud();ask()}
+function hud(){el('hCash').textContent=money(game.cash);el('hCust').textContent=game.cust.toLocaleString('en-US');el('hRep').textContent=game.rep}
+function flash(id,v,fmt){const d=el(id);d.textContent=(v>0?'+':'-')+fmt(Math.abs(v));d.className='delta '+(v>0?'up':'down');void d.offsetWidth;d.classList.add('show')}
+function ask(redraw){
+ const {level,i}=game,q=L(level.q[i]);
+ el('qLevel').textContent=lvName(level)+' · '+L(level).framework;el('qCount').textContent=(i+1)+' / '+level.q.length;
+ el('qBar').style.width=(100*(i+(game.answered?1:0))/level.q.length)+'%';el('qText').textContent=q.s;
+ el('streak').textContent=game.streak>=2?T('streak')(game.streak):'';
+ el('opts').replaceChildren(...q.o.map((t,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML='<span class="k">'+String.fromCharCode(65+k)+'</span><span></span>';b.lastChild.textContent=t;b.onclick=()=>answer(k);return b}));
+ if(redraw&&game.answered)return markAnswer(game.lastPick);
+ el('feedback').hidden=true;el('next').hidden=true;el('opts').firstChild.focus()}
+function markAnswer(k){
+ const qq=game.level.q[game.i],q=L(qq),ok=k===qq.a;
+ [...el('opts').children].forEach((b,j)=>{b.disabled=true;if(j===qq.a)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
+ el('fbHead').textContent=ok?(game.streak>=3?T('brilliant'):T('great')):T('notQuite')(String.fromCharCode(65+qq.a));
+ el('fbText').textContent=' '+q.e;el('feedback').hidden=false;
+ el('next').textContent=T(game.i+1<game.level.q.length?'nextQ':'seeEnding');el('next').hidden=false}
+function answer(k){
+ if(game.answered)return;const ok=k===game.level.q[game.i].a,d=ok?GAIN:LOSS;
+ game.answered=true;game.lastPick=k;game.streak=ok?game.streak+1:0;if(ok)game.correct++;game.answers.push((game.i+1)+':'+String.fromCharCode(65+k)+(ok?'✓':'✗'));
+ game.cash+=d.cash;game.cust=Math.max(0,game.cust+d.cust);game.rep=Math.max(0,Math.min(100,game.rep+d.rep));hud();
+ flash('dCash',d.cash,money);flash('dCust',d.cust,v=>v.toLocaleString('en-US'));flash('dRep',d.rep,v=>v);
+ el('streak').textContent=game.streak>=2?T('streak')(game.streak)+'!':'';el('qBar').style.width=(100*(game.i+1)/game.level.q.length)+'%';
+ markAnswer(k);el('next').focus()}
+el('next').onclick=()=>{game.i++;game.answered=false;if(game.i<game.level.q.length)ask();else finish()};
+el('quit').onclick=()=>{if(confirm(T('quitAsk'))){game=null;show('home')}};
+
+/* ---------- ending ---------- */
+function scene(stars){
+ const people=[0,1,3,6][stars],queue=[...Array(people)].map((_,i)=>'<g transform="translate('+(196+i*24)+',150)"><circle r="8" cy="-26" fill="#1d3550"/><rect x="-8" y="-16" width="16" height="26" rx="6" fill="'+(i%2?'#53687c':'#1d3550')+'"/></g>').join('');
+ const sign=['CLOSED FOR REDESIGN','OPEN','OPEN','NOW HIRING'][stars];
+ return '<svg viewBox="0 0 360 200" width="100%" role="img" aria-label="NovaCup shop with '+people+' customers waiting"><rect width="360" height="200" rx="14" fill="#fbe3b8"/><rect y="160" width="360" height="40" fill="#e2d3b3"/>'+
+ '<rect x="30" y="56" width="150" height="104" fill="#fff" stroke="#1d3550" stroke-width="3"/><path d="M22 56h166l-10-26H32z" fill="#f0a83a" stroke="#1d3550" stroke-width="3"/>'+
+ '<text x="105" y="49" text-anchor="middle" style="font:700 15px Georgia,serif;fill:#1d3550">NovaCup</text><rect x="48" y="78" width="48" height="40" fill="#e6f4ed" stroke="#1d3550" stroke-width="2"/><rect x="112" y="96" width="50" height="64" fill="#1d3550"/>'+
+ '<rect x="40" y="128" width="64" height="18" rx="4" fill="#1d3550"/><text x="72" y="141" text-anchor="middle" style="font:700 8px system-ui;fill:#fff">'+sign+'</text>'+
+ (stars===3?'<path d="M300 30l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#f0a83a" stroke="#1d3550" stroke-width="2"/>':'')+queue+'</svg>'}
+function drawEnding(){
+ const g=lastGame,total=g.level.q.length,p=g.p,end=L(endingFor(p)),st=starsFor(p);
+ el('scene').innerHTML=scene(st);el('eLevel').textContent=lvName(g.level);el('eTitle').textContent=end.title;el('eStars').innerHTML=starHtml(st);
+ el('eScore').textContent=p+'%';el('eStory').textContent=end.story+(lang==='zh'?'（'+T('correctOf')(g.correct,total)+'）':' ('+T('correctOf')(g.correct,total)+')');
+ el('eCash').textContent=money(g.cash);el('eCust').textContent=g.cust.toLocaleString('en-US');el('eRep').textContent=g.rep;
+ el('eReview').replaceChildren(...g.level.q.map((q,i)=>{const li=document.createElement('li'),ok=g.answers[i].endsWith('✓'),s=document.createElement('span');s.className=ok?'ok':'no';s.textContent=T(ok?'correct':'missed');li.append(s,' – '+L(q).s);return li}));
+}
+async function finish(){
+ const g=game,total=g.level.q.length,p=Math.round(100*g.correct/total),end=endingFor(p);game=null;lastGame={...g,p};
+ drawEnding();el('eReflection').value='';el('aiText').hidden=true;el('bonusBox').hidden=true;el('aiBox').hidden=!aiOn;el('nextLevel').hidden=true;
+ el('eSaved').textContent=T('saving');show('end');setBusy(true);last=null;
+ try{last=await call('saveAttempt',{Player:el('player').value.trim(),Level:g.level.id,LevelTitle:g.level.en.title,Answers:g.answers.join(';'),Correct:g.correct,Total:total,Ending:end.en.title,Reflection:''});
+  el('eSaved').textContent=T(mode==='practice'?'savedBrowser':'saved')+' · '+T('record')+' '+String(last.ID).slice(0,8);await load(true);note(T('resultSaved'))}
+ catch(e){el('eSaved').textContent=T('notSaved')+(e.message||e);note(e.message||String(e))}
+ setBusy(false);el('nextLevel').hidden=!(p>=50&&g.level.id<LEVELS.length)}
+el('saveReflection').onclick=async()=>{
+ if(!last)return note(T('noSaveNoReflect'));
+ setBusy(true);try{const r=await call('updateReflection',{ID:last.ID,Reflection:el('eReflection').value,UpdatedAt:last.UpdatedAt});last={...last,...r};await load(true);note(T('reflSaved'))}catch(e){note(e.message||String(e))}setBusy(false)};
+el('again').onclick=()=>lastGame&&start(lastGame.level.id);el('nextLevel').onclick=()=>lastGame&&start(lastGame.level.id+1);el('toLevels').onclick=()=>show('home');
+
+/* ---------- AI Coach (local server only; the API key stays on the server) ---------- */
+el('aiCoach').onclick=async()=>{
+ const g=lastGame;if(!g)return;setBusy(true);note(T('thinking'));
+ try{const missed=g.level.q.map((q,i)=>({q,a:g.answers[i]})).filter(x=>x.a.endsWith('✗')).map(({q,a})=>({scenario:L(q).s,chosen:L(q).o[a.charCodeAt(a.indexOf(':')+1)-65],correct:L(q).o[q.a]}));
+  const r=await post('/api/ai/coach',{level:L(g.level).title,framework:g.level.en.framework,score:g.p,missed,lang});el('aiText').textContent=r.text;el('aiText').hidden=false;note(T('aiReady'))}
+ catch(e){note(e.message||String(e))}setBusy(false)};
+el('aiBonus').onclick=async()=>{
+ const g=lastGame;if(!g)return;setBusy(true);note(T('writingBonus'));
+ try{const q=await post('/api/ai/bonus',{level:g.level.en.title,framework:g.level.en.framework,avoid:g.level.q.map(x=>x.en.s),lang});
+  el('bText').textContent=T('bonus')+q.scenario;el('bFb').hidden=true;el('bonusBox').hidden=false;
+  el('bOpts').replaceChildren(...q.options.map((t,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML='<span class="k">'+String.fromCharCode(65+k)+'</span><span></span>';b.lastChild.textContent=t;
+   b.onclick=()=>{[...el('bOpts').children].forEach((x,j)=>{x.disabled=true;if(j===q.answer)x.classList.add('right');else if(j===k)x.classList.add('wrong')});el('bFb').textContent=(k===q.answer?T('bonusRight'):T('bonusBest')(String.fromCharCode(65+q.answer)))+q.explanation;el('bFb').hidden=false};return b}));
+  note(T('bonusReady'))}
+ catch(e){note(e.message||String(e))}setBusy(false)};
+
+/* ---------- records + charts ---------- */
+async function load(quiet){
+ if(!quiet){setBusy(true);note(T('loading'))}
+ try{all=await call('listAttempts');drawLevels();if(!el('records').hidden)drawRecords();if(!quiet)note(T('loaded')(all.length))}catch(e){note(e.message||String(e))}
+ if(!quiet)setBusy(false)}
+el('reload').onclick=()=>load();el('who').onchange=drawRecords;
+function shown(){const w=el('who').value;return all.filter(r=>!w||r.Player===w)}
+function drawRecords(){
+ const players=[...new Set(all.map(r=>r.Player))].sort(),w=el('who').value;
+ el('who').replaceChildren(new Option(T('allPlayers'),''),...players.map(p=>new Option(p,p)));el('who').value=players.includes(w)?w:'';
+ const rows=shown(),avg=rows.length?Math.round(rows.reduce((s,r)=>s+ +r.Score,0)/rows.length):0;
+ el('recSummary').textContent=rows.length?T('summary')(rows.length,avg,new Set(rows.map(r=>r.Player)).size):T('noAttempts');
+ el('chartLevels').innerHTML=barChart(rows);el('chartTrend').innerHTML=lineChart(rows.slice(0,12).reverse());
+ el('recRows').replaceChildren(...rows.map(r=>{
+  const tr=document.createElement('tr'),td=t=>{const c=document.createElement('td');c.textContent=t;tr.append(c);return c},lv=LEVELS[+r.Level-1];
+  td(new Date(r.CreatedAt).toLocaleString(lang==='zh'?'zh-TW':'en-US'));td(r.Player);td(lv?lvName(lv):r.Level);td(r.Score+'% ('+r.Correct+'/'+r.Total+')');td(endingText(r.Ending));td(r.Answers.replace(/;/g,' '));
+  td(r.Reflection||'—');const c=document.createElement('td'),b=document.createElement('button');b.type='button';b.className='ghost';b.textContent=T('edit');b.style.padding='4px 12px';
+  b.onclick=async()=>{const t=prompt(T('reflAsk')(r.Level,r.Player),r.Reflection);if(t===null)return;setBusy(true);
+   try{await call('updateReflection',{ID:r.ID,Reflection:t,UpdatedAt:r.UpdatedAt});await load(true);note(T('reflUpdated'))}catch(e){note(e.message||String(e))}setBusy(false)};
+  c.append(b);tr.append(c);return tr}));
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function barChart(rows){
+ const W=460,H=230,L0=38,B=42,Tp=16,bw=(W-L0-10)/LEVELS.length,y=v=>Tp+(H-Tp-B)*(1-v/100);
+ let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(T('chart1'))+'">';
+ for(const v of [0,50,100])s+='<line x1="'+L0+'" x2="'+(W-6)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e2dbcd"/><text x="'+(L0-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>';
+ LEVELS.forEach((l,i)=>{const sc=rows.filter(r=>+r.Level===l.id).map(r=>+r.Score),x=L0+i*bw+bw*.2,w=bw*.6;
+  if(sc.length){const a=Math.round(sc.reduce((p,c)=>p+c,0)/sc.length),m=Math.max(...sc);
+   s+='<rect x="'+x+'" y="'+y(a)+'" width="'+w+'" height="'+Math.max(1,y(0)-y(a))+'" fill="#1d3550" rx="4"><title>L'+l.id+': '+a+'%</title></rect>';
+   s+='<line x1="'+(x-4)+'" x2="'+(x+w+4)+'" y1="'+y(m)+'" y2="'+y(m)+'" stroke="#f0a83a" stroke-width="4" stroke-linecap="round"><title>'+m+'%</title></line>';
+   s+='<text x="'+(x+w/2)+'" y="'+(y(Math.max(a,m))-8)+'" text-anchor="middle" style="fill:#1d3550;font-weight:700">'+a+'%</text>'}
+  else s+='<text x="'+(x+w/2)+'" y="'+(y(0)-6)+'" text-anchor="middle">–</text>';
+  s+='<text x="'+(x+w/2)+'" y="'+(H-24)+'" text-anchor="middle" style="font-weight:600">L'+l.id+'</text><text x="'+(x+w/2)+'" y="'+(H-8)+'" text-anchor="middle">'+(sc.length?esc(T('tries')(sc.length)):'')+'</text>'});
+ return s+'</svg>'}
+function lineChart(rows){
+ if(!rows.length)return '<p class="hint">'+esc(T('noData'))+'</p>';
+ const W=460,H=230,L0=38,R=14,B=30,Tp=16,n=rows.length,x=i=>L0+(n===1?(W-L0-R)/2:i*(W-L0-R)/(n-1)),y=v=>Tp+(H-Tp-B)*(1-v/100);
+ let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(T('chart2'))+'">';
+ for(const v of [0,50,100])s+='<line x1="'+L0+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e2dbcd"/><text x="'+(L0-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>';
+ s+='<polyline fill="none" stroke="#1d3550" stroke-width="2.5" points="'+rows.map((r,i)=>x(i)+','+y(+r.Score)).join(' ')+'"/>';
+ rows.forEach((r,i)=>{s+='<circle cx="'+x(i)+'" cy="'+y(+r.Score)+'" r="6" fill="#f0a83a" stroke="#1d3550" stroke-width="2"><title>'+esc(r.Player)+' · L'+r.Level+' · '+r.Score+'%</title></circle><text x="'+x(i)+'" y="'+(H-10)+'" text-anchor="middle">L'+r.Level+'</text>'});
+ return s+'</svg>'}
+
+detect().then(()=>{applyLang();load()});
+</script></body></html>
