@@ -34,6 +34,8 @@
 | 24 | 然後一開始能不能用動態畫面更像遊戲 | Added an animated title screen: the agent drops in on the cable, lasers sweep, a drone patrols with its searchlight, and the title appears. Any key or tap starts. |
 | 25 | 就是背景會動 | The title screen and the mission card on the home page show the five room photos, slowly zooming, panning and fading into each other, with sweeping lasers and a patrolling drone. |
 | 26 | 好然後這個可不可改成真的人,不要卡通 | Renamed the top button to 關卡 / Missions. Replaced the drawn agent with two real people cut out of Pexels photos (background removed with rembg): Agent A (black suit, rope climber) and Agent B (climbing harness). The player picks one in 選擇特務; the agent is used in the missions, the title screen and the preview. |
+| 27 | 為甚麼我換新的不能選衣服那些 | Explained that a photo cannot be re-dressed and gave four options. |
+| 28 | A | Added three more real agents in different clothes (protective suit on a zip line, safety vest and helmet, sportswear), so choosing an agent also chooses the clothes. Five agents in total. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
@@ -60,5 +62,6 @@
 | v11 | Real photos (Pexels) for the five rooms and the three character cards, a parallax camera that follows the agent, mouse and phone tilt, and shadows for the agent and drones. Without the photos the game falls back to the drawn rooms. |
 | v12 | Animated title screen and a moving background on the home page mission card (room photos pan, zoom and fade; lasers and a drone move). Reduced motion shows a still frame. |
 | v13 | Real-person agents (two cut-out photos to choose from) instead of the drawn agent and outfit options. Top button renamed to 關卡 / Missions. The drawn agent stays only as a fallback if the photos cannot load. |
+| v14 | Five real agents to choose from: black suit, climbing harness, protective suit, safety vest and helmet, sportswear. |
 
 The git history of this folder (`git log`) records the committed versions.
