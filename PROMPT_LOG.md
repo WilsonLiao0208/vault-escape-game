@@ -30,6 +30,9 @@
 | 20 | 人物跟街景那些可以像真的嗎?不要那麼像遊戲 | Asked where realistic images should come from; the student chose AI-generated images. Canva ran out of AI credits after a few images, so real photos from Pexels (free licence) were used instead. |
 | 21 | 就是有點像VR/AR | Added a parallax camera: the photo background shifts with the agent, the mouse and phone tilt, like looking into a real room. Agent and drones cast shadows on the room. |
 | 22 | 然後做完開起來給我玩玩看 | Started the local server and opened the game. |
+| 23 | 這上面跟下面的開始遊戲依樣嗎 | Explained that the top button opens the mission page and the card button starts a mission. Nothing changed. |
+| 24 | 然後一開始能不能用動態畫面更像遊戲 | Added an animated title screen: the agent drops in on the cable, lasers sweep, a drone patrols with its searchlight, and the title appears. Any key or tap starts. |
+| 25 | 就是背景會動 | The title screen and the mission card on the home page show the five room photos, slowly zooming, panning and fading into each other, with sweeping lasers and a patrolling drone. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
@@ -54,5 +57,6 @@
 | v9 | Characters section on the home page with portraits of Agent Nova, Coach Mia and the security drone, drawn with the in-game art. |
 | v10 | More detailed faces (eyes with iris, pupil, highlight and eyelid; cheeks). Goggles sit on the forehead in portraits. |
 | v11 | Real photos (Pexels) for the five rooms and the three character cards, a parallax camera that follows the agent, mouse and phone tilt, and shadows for the agent and drones. Without the photos the game falls back to the drawn rooms. |
+| v12 | Animated title screen and a moving background on the home page mission card (room photos pan, zoom and fade; lasers and a drone move). Reduced motion shows a still frame. |
 
 The git history of this folder (`git log`) records the committed versions.

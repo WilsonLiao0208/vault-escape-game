@@ -25,6 +25,10 @@ On a phone, use the on-screen joystick and the Action button.
 
 The home page introduces the three characters: **Agent Nova** (the player, drawn in the chosen look), **Coach Mia** (explains every answer; gives AI feedback when a Claude API key is set) and the **security drone** (its light beam costs 5 seconds, touching it costs 12 HP, a stun pulse stops it for 4 seconds).
 
+## Title screen
+
+The game opens with an animated title screen: the room photos pan, zoom and fade into each other, lasers sweep, a drone patrols and the agent drops in on the cable. Press any key or tap to continue. The mission card on the home page keeps the same moving background.
+
 ## Photos and 3D view
 
 The five rooms and the character cards use real photos from [Pexels](https://www.pexels.com/license/) (free to use, no attribution required). Pexels photo IDs: rooms 20540999, 4508751, 3735741, 28501318, 19699979; Agent Nova 9944901; Coach Mia 9304682; drone 529598. The photos are embedded in `Index.html` (WebP), so the game still runs offline and on Apps Script.
