@@ -21,6 +21,10 @@ Track B (AI Educational Game) final project. NovaCup, a fictional drink startup,
 
 On a phone, use the on-screen joystick and the Action button.
 
+## Characters
+
+The home page introduces the three characters: **Agent Nova** (the player, drawn in the chosen look), **Coach Mia** (explains every answer; gives AI feedback when a Claude API key is set) and the **security drone** (its light beam costs 5 seconds, touching it costs 12 HP, a stun pulse stops it for 4 seconds).
+
 ## Agent look
 On the home page, choose Agent Nova's outfit (stealth suit, classic suit, lab coat, leather jacket or neon tech suit), hair style, hair colour, skin tone and accessory, or press **Random look**. The preview updates at once, the choice is saved in the browser, and it does not change the score or the cloud record.
 
