@@ -59,6 +59,7 @@
 | 49 | 然後google sheet確定全不都連好了對八裡面還有一個index還要複製程式碼過去嗎 | Confirmed the local server reads and writes the Google Sheet; explained that pasting Index.html into Apps Script only updates the online /exec copy. |
 | 50 | Index貼好了也部署了 …/exec 這是新的 | Checked the new web app: it serves the v16 game and reads the sheet with the same token. Pointed the local server at the new deployment. The browser tab still showed the old title because the Code.gs in Apps Script was older, so I copied the current Code.gs for pasting. |
 | 51 | Code.gs貼好了也部署了 …/exec 這是新的 | Checked the web app again: the game and the sheet work, but the tab title is still the old name, so the deployment is not yet serving the new Code.gs. Listed what to check in Apps Script. |
+| 52 | 改好了，我直接給你一個新的 …/exec | Checked the new web app: the tab title is 金庫大逃脫, the page is the v16 game, and it reads the sheet with the same token. Pointed the local server at it. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
