@@ -99,6 +99,15 @@ async function ask({ system, user, schema, effort = "low" }) {
   const text = response.content.filter((b) => b.type === "text").map((b) => b.text).join("").trim();
   return schema ? JSON.parse(text) : text;
 }
+// Daily cap on AI calls, so a shared link cannot run up the bill. Change with AI_DAILY_LIMIT in .env.
+const AI_LIMIT = Number(process.env.AI_DAILY_LIMIT) || 300;
+let aiDay = "", aiCount = 0;
+function aiQuota() {
+  const d = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
+  if (d !== aiDay) { aiDay = d; aiCount = 0; }
+  if (aiCount >= AI_LIMIT) throw Error("今天的 AI 次數已用完（每天 " + AI_LIMIT + " 次），明天再試。Daily AI limit reached; try again tomorrow.");
+  aiCount++;
+}
 const clip = (s, n) => String(s ?? "").slice(0, n);
 const langName = (x) => x?.lang === "zh" ? "Traditional Chinese as used in Taiwan (繁體中文)" : "simple, correct English";
 
@@ -149,13 +158,14 @@ const routes = {
   "POST /api/saveAttempt": async (req) => store("saveAttempt", await body(req)),
   "POST /api/updateReflection": async (req) => store("updateReflection", await body(req)),
   "POST /api/ai/test": async () => { try { const m = await claude().models.retrieve(MODEL); return { ok: true, model: m.id }; } catch (e) { throw Error(aiError(e)); } },
-  "POST /api/ai/coach": async (req) => { try { return await coach(await body(req)); } catch (e) { throw Error(aiError(e)); } },
-  "POST /api/ai/bonus": async (req) => { try { return await bonus(await body(req)); } catch (e) { throw Error(aiError(e)); } },
+  "POST /api/ai/coach": async (req) => { aiQuota(); try { return await coach(await body(req)); } catch (e) { throw Error(aiError(e)); } },
+  "POST /api/ai/bonus": async (req) => { aiQuota(); try { return await bonus(await body(req)); } catch (e) { throw Error(aiError(e)); } },
 };
 http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost"), route = routes[req.method + " " + url.pathname];
   if (route) {
-    if (req.method === "POST" && req.headers.origin && req.headers.origin !== "http://" + req.headers.host) return send(res, 403, { error: "Forbidden" });
+    // Same-site check. "https" is allowed too, for the share link made by 分享給同學.bat (Cloudflare Tunnel).
+    if (req.method === "POST" && req.headers.origin && !["http://", "https://"].some((p) => req.headers.origin === p + req.headers.host)) return send(res, 403, { error: "Forbidden" });
     try { send(res, 200, await route(req)); } catch (e) { send(res, 400, { error: e.message || String(e) }); }
     return;
   }

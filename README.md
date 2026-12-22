@@ -94,6 +94,15 @@ Browsers only allow the camera on a secure page: `http://localhost` on the same 
 
 Opening `Index.html` directly in a browser also works. In that case it runs in practice mode, and records stay in that browser only.
 
+## Share with classmates (local server + link)
+1. Start the game with `啟動.bat` and keep that window open.
+2. Double-click `分享給同學.bat`. It runs a Cloudflare quick tunnel (`cloudflared`) and prints a link like `https://xxxx.trycloudflare.com`.
+3. Send that link to classmates. They play in the browser; the API key stays in `.env` on this computer and never goes to their browsers.
+4. Keep both windows open while they play. The link changes each time you run the .bat.
+- The AI Coach is capped at `AI_DAILY_LIMIT` calls per day (default 300) so a shared link cannot use up your credits.
+- If the link shows Cloudflare "Error 1016", the quick-tunnel service has not set up the link yet. Close the window and run the .bat again, or wait a few minutes.
+- A GitHub Pages copy (static) runs in practice mode only: no AI Coach and no Google Sheet, because a public page cannot hold the API key.
+
 ## Deploy to Google Apps Script (cloud history)
 1. Create a Google Sheet. Open **Extensions → Apps Script**.
 2. Paste `Code.gs`. Add an HTML file named `Index` and paste `Index.html` into it.

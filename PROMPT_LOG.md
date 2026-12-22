@@ -48,6 +48,10 @@
 | 38 | 然後特務代號也要跟大家和老師講一下要填什麼?要寫在說明李 | Added guidance for the agent name under the name box and as a highlighted section at the top of How to play: group and seat number (such as G3-07) or a nickname, the same one every time, no real name, student ID or phone number. Also added to the slides, the PDF, the speaker script and the README. |
 | 39 | 不是每組要每一個人這個班上有16個仁 | Changed the agent name guidance from group and seat number to one name per person: an English name or a nickname that no classmate uses, the same one every time. Updated the game, the slides, the PDF, the speaker script and the README. |
 | 40 | 存好了,然後代號這些幫我獨立一夜 | Restarted the local server with the new key and checked the AI Coach with one short test call. Gave the agent name its own slide (slide 10) and its own page in the PDF (section 6, with examples and common questions). |
+| 41 | 所以填他們的英文名字GOOGLE sheet就能辨識嗎 | Explained that the agent name is saved in the Player column, so each classmate's rows can be found by name, and that the local server saves to the sheet only after GAS_TOKEN is set. |
+| 42 | 那可以放在雲端嗎 / 還是我可以用本地端然後用github網址也有這個教練 | Explained that a GitHub Pages copy cannot hold the API key safely, so the AI Coach needs a server. |
+| 43 | 所以我用本地端開往只給他們連就好了 | Added `分享給同學.bat` (Cloudflare quick tunnel link), allowed https same-site requests through the link, and added a daily AI call limit (`AI_DAILY_LIMIT`, default 300). |
+| 44 | 那app script部屬還要放進來嗎 / 然後github我開了 / 然後遊戲有背景音樂嗎 | Explained that Apps Script is still the Google Sheet database, checked GitHub Pages, and checked sound: the game has synthesized sound effects but no background music. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
