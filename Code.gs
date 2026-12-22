@@ -1,4 +1,4 @@
-// Venture Quest – Business Innovation Challenge (Google Apps Script back end)
+// 懸空密令 – Business Innovation Stealth Game (Google Apps Script back end)
 // Every finished level is saved as one row in the "Attempts" sheet (create),
 // the page lists all attempts (read), and players can edit their reflection later (update).
 const FIELDS = ['ID','Player','Level','LevelTitle','Answers','Correct','Total','Score','Accuracy','Ending','Reflection','CreatedAt','UpdatedAt'];
@@ -46,7 +46,7 @@ function sheet_() {
 function clean_(v) { v = String(v == null ? '' : v).trim(); return /^[=+@'-]/.test(v) ? "'" + v : v; }
 
 function doGet() {
-  return HtmlService.createHtmlOutputFromFile('Index').setTitle('Venture Quest')
+  return HtmlService.createHtmlOutputFromFile('Index').setTitle('懸空密令')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 

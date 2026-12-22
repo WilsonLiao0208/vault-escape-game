@@ -1,4 +1,4 @@
-// Venture Quest – local server.
+// 懸空密令 – local server.
 // Serves Index.html at http://localhost:3220 and offers the same three functions as Code.gs
 // (listAttempts, saveAttempt, updateReflection).
 //  - With GAS_URL + GAS_TOKEN in .env, the history is saved to Google Apps Script (Google Sheet).
@@ -163,7 +163,7 @@ http.createServer(async (req, res) => {
     return fs.readFile(path.join(here, "Index.html"), (err, buf) => err ? send(res, 500, "Index.html missing", "text/plain") : send(res, 200, buf, "text/html; charset=utf-8"));
   send(res, 404, "Not found", "text/plain");
 }).listen(PORT, "127.0.0.1", () => {
-  console.log("Venture Quest → http://localhost:" + PORT);
+  console.log("懸空密令 → http://localhost:" + PORT);
   console.log("History: " + (useGas ? "Google Apps Script (Google Sheet)" : "local file data/attempts.json"));
   console.log("Claude AI: " + (hasKey() ? "API key loaded" : "no API key – AI Coach is off until you add ANTHROPIC_API_KEY to .env"));
 });

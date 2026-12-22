@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Venture Quest</title><link rel="icon" href="data:,">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>懸空密令</title><link rel="icon" href="data:,">
 <style>
 :root{--ink:#1d3550;--ink2:#53687c;--accent:#f0a83a;--accent2:#fbe3b8;--ok:#2e8b67;--okbg:#e6f4ed;--bad:#b9542d;--badbg:#fbebe3;--bg:#f6f2ea;--card:#fff;--line:#e2dbcd;--r:16px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.6 system-ui,"Segoe UI","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink)}
 .wrap{max-width:1080px;margin:auto;padding:20px}
 header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;padding:12px 20px}
-.brand{display:flex;align-items:center;gap:12px}.brand h1{margin:0;font:700 26px Georgia,serif}.brand small{display:block;font-size:11px;letter-spacing:2px;opacity:.7}
+.brand{display:flex;align-items:center;gap:12px}.brand h1{margin:0;font:800 27px "Microsoft JhengHei","Noto Sans TC",serif;letter-spacing:4px}.brand small{display:block;font-size:11px;letter-spacing:2px;opacity:.7}
 nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:transparent;color:#fff;border:1px solid #ffffff44;padding:8px 14px}nav button[aria-current=true]{background:#fff;color:var(--ink)}
 .lang{display:flex;border:1px solid #ffffff66;border-radius:10px;overflow:hidden}.lang button{border-radius:0;background:transparent;color:#fff;padding:6px 12px;font-size:14px}.lang button[aria-pressed=true]{background:var(--accent);color:#22180a;font-weight:700}
 button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 20px;background:var(--ink);color:#fff;transition:transform .12s,background .2s}button:active:not(:disabled){transform:scale(.97)}button:disabled{opacity:.45;cursor:default}
@@ -14,7 +14,7 @@ input,textarea,select{font:inherit;color:inherit;border:1.5px solid var(--line);
 h2{margin:0 0 10px;font:700 26px Georgia,"Microsoft JhengHei",serif}h3{margin:0 0 6px;font-size:19px}.hint{color:var(--ink2);font-size:14px}
 #msg{min-height:22px;font-weight:600;color:var(--ink2);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px;font-size:13px;background:#ffffff1f}.pill.on{background:var(--accent);color:#22180a}
-.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;background:var(--ink);color:#fff;border:0}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;background:linear-gradient(135deg,#1d3550,#14243a);color:#fff;border:0;position:relative;overflow:hidden}
 .hero .hint{color:#c9d4de}.hero input{border-color:transparent;color:var(--ink)}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi{background:#ffffff14;border-radius:12px;padding:12px;text-align:center}.kpi b{display:block;font:700 28px Georgia,serif;color:var(--accent)}.kpi span{font-size:12px;letter-spacing:1px;opacity:.8}
 .meter{height:10px;background:#00000014;border-radius:5px;overflow:hidden}.hero .meter{background:#ffffff22}.meter i{display:block;height:100%;background:var(--accent);transition:width .5s}
@@ -26,10 +26,25 @@ h2{margin:0 0 10px;font:700 26px Georgia,"Microsoft JhengHei",serif}h3{margin:0 
 .lv .fw{font-size:11px;letter-spacing:1.2px;color:var(--ink2)}.lv h3{font-size:16px;margin:0}.lv p{margin:0;font-size:13px;color:var(--ink2)}.lv button{margin-top:auto;width:100%}
 .stars{color:var(--accent);letter-spacing:3px;font-size:18px}.stars .off{color:#d9d1c2}
 .complete{border:2px solid var(--accent);background:#fffaf0}
-.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.hudItem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;position:relative}
-.hudItem span{font-size:12px;letter-spacing:1px;color:var(--ink2)}.hudItem b{display:block;font:700 22px Georgia,serif}
-.delta{position:absolute;right:10px;top:8px;font-weight:700;font-size:14px;font-style:normal;opacity:0}.delta.up{color:var(--ok)}.delta.down{color:var(--bad)}
+.hud{display:grid;grid-template-columns:1.5fr repeat(5,1fr);gap:10px}.hudItem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;position:relative}
+.hudItem span{font-size:12px;letter-spacing:1px;color:var(--ink2)}.hudItem b{display:block;font:700 21px Georgia,serif}
+.hpbar{height:9px;background:#00000014;border-radius:5px;overflow:hidden;margin-top:3px}.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#d9534f,#f0a83a);transition:width .3s}.hpbar i.low{background:#d9534f;animation:blink .8s infinite}
+#hTime.low{color:var(--bad);animation:blink .8s infinite}@keyframes blink{50%{opacity:.45}}
+.delta{position:absolute;right:10px;top:6px;font-weight:700;font-size:14px;font-style:normal;opacity:0}.delta.up{color:var(--ok)}.delta.down{color:var(--bad)}
 .delta.show{animation:pop 1.1s ease-out}@keyframes pop{0%{opacity:0;transform:translateY(6px)}20%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.stage{position:relative;margin-top:12px;border-radius:var(--r);overflow:hidden;background:#0f1724;aspect-ratio:16/9;box-shadow:0 12px 34px #1d355033}
+#stage{display:block;width:100%;height:100%;outline:none}#stage:focus-visible{box-shadow:inset 0 0 0 3px var(--accent)}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#0b1422c4;padding:14px;overflow:auto;z-index:3}
+.panel{background:var(--card);border-radius:var(--r);padding:18px 22px;max-width:660px;width:100%;box-shadow:0 20px 50px #0008;animation:rise .25s ease-out;outline:none}@keyframes rise{from{transform:translateY(14px);opacity:0}}
+.panel h2{margin:2px 0 6px}.tag{display:inline-block;background:var(--accent2);color:#6b4510;border-radius:999px;padding:2px 12px;font-weight:700;font-size:13px}
+#quiz .scenario{font-size:18px;margin:8px 0 2px}#quiz .opts{gap:8px;margin:12px 0}#quiz .opt{padding:9px 14px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px}
+kbd{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 8px;margin-right:4px;border-radius:8px;background:var(--bg);border:1.5px solid var(--line);border-bottom-width:4px;font:700 13px system-ui;color:var(--ink)}
+.controlsRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}.controlsRow button{padding:7px 14px;font-size:14px}
+.touch{position:absolute;inset:auto 0 0 0;display:none;justify-content:space-between;align-items:flex-end;padding:12px;pointer-events:none;z-index:2}
+.joy{pointer-events:auto;width:110px;height:110px;border-radius:50%;background:#ffffff26;border:2px solid #ffffff66;position:relative;touch-action:none}.joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#ffffffcc}
+.act{pointer-events:auto;width:80px;height:80px;border-radius:50%;padding:0;font-weight:700;touch-action:none}
+@media (pointer:coarse){.touch{display:flex}}
 .scenario{font-size:20px;line-height:1.55;margin:10px 0 4px;font-weight:500}
 .opts{display:grid;gap:10px;margin:16px 0}.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);padding:13px 16px}
 .opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:700;font-size:14px}
@@ -46,12 +61,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px}.charts .card{margin:0}svg text{font:12px system-ui,"Microsoft JhengHei",sans-serif;fill:var(--ink2)}
 .steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding:6px 0 6px 44px}.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:50%;background:var(--accent2);display:grid;place-items:center;font-weight:700}
 [hidden]{display:none!important}
-@media (max-width:820px){.hero,.endGrid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}.map::before{display:none}.hud{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){.hero,.endGrid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}.map::before{display:none}.hud{grid-template-columns:repeat(3,1fr)}.overlay{position:fixed;z-index:20}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><div class="wrap"><div class="brand">
- <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 12h22l-3 22a3 3 0 0 1-3 2.6H15A3 3 0 0 1 12 34z" fill="#f0a83a"/><path d="M8 10h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M22 4l-2 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M15 20h10" stroke="#1d3550" stroke-width="2.5" stroke-linecap="round"/></svg>
- <div><small data-t="tagline"></small><h1>Venture Quest</h1></div></div>
+ <svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true"><path d="M4 3h32" stroke="#9fb0c2" stroke-width="3" stroke-linecap="round"/><path d="M20 3v14" stroke="#fff" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#f2d0b3"/><rect x="14" y="18" width="12" height="4" rx="2" fill="#f0a83a"/><rect x="13.5" y="26" width="13" height="12" rx="4" fill="#fff"/><path d="M14 30l-6 6M26 30l6 6M17 38l-2 5M23 38l2 5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+ <div><small data-t="tagline"></small><h1>懸空密令</h1></div></div>
  <div class="row"><span class="pill on" id="modePill">…</span><span class="pill on" id="aiPill" hidden>AI Coach</span></div>
  <div class="row"><nav><button type="button" data-view="home" aria-current="true" data-t="navPlay"></button><button type="button" data-view="records" data-t="navRecords"></button><button type="button" data-view="about" data-t="navHow"></button></nav>
  <div class="lang" role="group" aria-label="Language / 語言"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中文</button></div></div></div></header>
@@ -72,20 +87,36 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 </section>
 
 <section id="play" hidden>
- <div class="hud" style="margin-top:16px">
+ <div class="hud" style="margin-top:14px">
+  <div class="hudItem"><span data-t="hp"></span><b id="hHp"></b><div class="hpbar"><i id="hpBar"></i></div><em class="delta" id="dHp"></em></div>
+  <div class="hudItem"><span data-t="time"></span><b id="hTime"></b><em class="delta" id="dTime"></em></div>
+  <div class="hudItem"><span data-t="files"></span><b id="qCount"></b></div>
   <div class="hudItem"><span data-t="cash"></span><b id="hCash"></b><em class="delta" id="dCash"></em></div>
   <div class="hudItem"><span data-t="customers"></span><b id="hCust"></b><em class="delta" id="dCust"></em></div>
   <div class="hudItem"><span data-t="reputation"></span><b id="hRep"></b><em class="delta" id="dRep"></em></div>
-  <div class="hudItem"><span data-t="question"></span><b id="qCount"></b></div>
  </div>
- <div class="card">
-  <div class="row" style="justify-content:space-between"><span class="hint" id="qLevel"></span><span class="streak" id="streak"></span></div>
-  <div class="meter" style="margin-top:8px"><i id="qBar" style="width:0"></i></div>
-  <p class="scenario" id="qText"></p>
-  <div class="opts" id="opts"></div>
-  <div class="coach" id="feedback" hidden><div class="avatar" aria-hidden="true">M</div><div class="bubble"><b id="fbHead"></b><span id="fbText"></span></div></div>
-  <div class="row" style="margin-top:16px"><button type="button" class="accent" id="next" hidden></button><button type="button" class="ghost" id="quit" data-t="quit"></button></div>
+ <div class="stage">
+  <canvas id="stage" width="960" height="540" tabindex="0" role="img"></canvas>
+  <div class="overlay" id="introBox" hidden><div class="panel">
+   <span class="tag" id="iLevel"></span><h2 id="iTitle"></h2><p id="iText" style="margin:0 0 6px"></p><p class="hint" data-t="introHelp" style="margin:0"></p>
+   <div class="keys"><div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><span data-t="kMove"></span>
+    <div><kbd>J</kbd><kbd>Space</kbd></div><span data-t="kPulse"></span>
+    <div><kbd>E</kbd></div><span data-t="kHack"></span>
+    <div><kbd>Esc</kbd></div><span data-t="kPause"></span></div>
+   <button type="button" class="accent" id="go" data-t="go"></button>
+  </div></div>
+  <div class="overlay" id="quiz" hidden><div class="panel" id="quizPanel" tabindex="-1">
+   <div class="row" style="justify-content:space-between"><span class="tag" id="termTag"></span><span class="streak" id="streak"></span></div>
+   <p class="hint" id="qLevel" style="margin:6px 0 0"></p>
+   <p class="scenario" id="qText"></p>
+   <div class="opts" id="opts"></div>
+   <div class="coach" id="feedback" hidden><div class="avatar" aria-hidden="true">M</div><div class="bubble"><b id="fbHead"></b><span id="fbText"></span></div></div>
+   <div class="row" style="margin-top:12px"><button type="button" class="accent" id="next" hidden></button></div>
+  </div></div>
+  <div class="overlay" id="pauseBox" hidden><div class="panel" style="max-width:440px;text-align:center"><h2 data-t="paused"></h2><p class="hint" data-t="controls"></p><button type="button" class="accent" id="resume" data-t="resume"></button></div></div>
+  <div class="touch"><div class="joy" id="joy"><i></i></div><button type="button" class="act accent" id="actBtn" data-t="attackBtn"></button></div>
  </div>
+ <div class="controlsRow"><span class="hint" data-t="controls"></span><div class="row"><button type="button" class="ghost" id="pause" data-t="pause"></button><button type="button" class="ghost" id="mute"></button><button type="button" class="ghost" id="quit" data-t="quit"></button></div></div>
 </section>
 
 <section id="end" hidden>
@@ -122,6 +153,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <section id="about" hidden><div class="card"><h2 data-t="navHow"></h2>
  <ol class="steps" id="steps"></ol>
  <h3 data-t="levelsTitle"></h3><p id="levelsList"></p>
+ <h3 data-t="warnTitle"></h3><ul id="warnList"></ul>
  <h3 data-t="starsTitle"></h3><p data-t="starsText"></p>
  <p class="hint" data-t="fiction"></p></div></section>
 </div>
@@ -129,54 +161,76 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <script>
 /* ---------- interface text (English / 繁體中文) ---------- */
 const UI={
-en:{tagline:'BUSINESS INNOVATION GAME',navPlay:'Play',navRecords:'Records',navHow:'How to play',
- heroTitle:'You are the founder of NovaCup',heroText:'NovaCup is a tiny drink startup with big dreams. Lead it through five innovation challenges. Every decision changes your cash, customers and reputation. Score at least 50% to unlock the next level.',
- founderName:'Founder name',namePh:'Your name or team',kCleared:'LEVELS CLEARED',kStars:'STARS OUT OF 15',kBest:'AVERAGE BEST',
- needName:'Enter a founder name to start and track your progress.',nextGoal:n=>'Next goal: clear level '+n+'.',allDone:'Campaign complete!',
- campaign:(t,a,s)=>['Campaign complete · '+t,'You led NovaCup through all five frameworks with an average best score of '+a+'% and '+s+' of 15 stars. Replay levels to earn every star.'],
- titles:['Visionary Founder','Serial Innovator','Resilient Entrepreneur'],
- best:b=>'Best: '+b+'%',ready:'Ready',lockedNeed:n=>'Score 50% in level '+n+' to unlock',start:'Start',replay:'Replay',
- cash:'CASH',customers:'CUSTOMERS',reputation:'REPUTATION',question:'QUESTION',levelWord:'Level',quit:'Quit level',
- streak:n=>'Streak ×'+n,great:'Great call!',brilliant:'Brilliant – three in a row!',notQuite:k=>'Not quite – the best answer is '+k+'.',nextQ:'Next scenario',seeEnding:'See the ending',
- leave:'Leave this level? Your answers will not be saved.',quitAsk:'Quit this level? Your answers will not be saved.',enterNameFirst:'Enter a founder name first.',
- correctOf:(c,t)=>c+' of '+t+' correct',yourAnswers:'Your answers',correct:'Correct',missed:'Missed',
+en:{tagline:'BUSINESS INNOVATION STEALTH GAME',navPlay:'Play',navRecords:'Records',navHow:'How to play',
+ heroTitle:'Mission: unlock the Innovation Vault',heroText:'NovaCup\'s Innovation Vault has gone into lockdown, and its five strategy files are sealed behind security systems. As Agent Nova, you hang from a ceiling cable, dodge lasers and drones, and answer business innovation questions to unlock every terminal before time runs out. Score at least 50% on a mission to unlock the next one.',
+ founderName:'Agent name',namePh:'Your name or team',kCleared:'MISSIONS CLEARED',kStars:'STARS OUT OF 15',kBest:'AVERAGE BEST',
+ needName:'Enter an agent name to start and track your progress.',nextGoal:n=>'Next goal: clear mission '+n+'.',allDone:'All missions complete!',
+ campaign:(t,a,s)=>['All missions complete · '+t,'You unlocked all five vaults with an average best score of '+a+'% and '+s+' of 15 stars. Replay missions to earn every star.'],
+ titles:['Master Strategist','Elite Innovator','Resilient Agent'],
+ best:b=>'Best: '+b+'%',ready:'Ready',lockedNeed:n=>'Score 50% in mission '+n+' to unlock',start:'Start',replay:'Replay',
+ hp:'HP',time:'TIME',files:'TERMINALS',cash:'CASH',customers:'CUSTOMERS',reputation:'REPUTATION',quit:'Abort mission',
+ streak:n=>'Streak ×'+n,great:'Great call!',brilliant:'Brilliant – three in a row!',notQuite:k=>'Not quite – the best answer is '+k+'.',seeEnding:'See the ending',continue:'Continue the mission',
+ leave:'Leave this mission? Your answers will not be saved.',quitAsk:'Abort this mission? Your answers will not be saved.',enterNameFirst:'Enter an agent name first.',
+ correctOf:(c,t)=>c+' of '+t+' correct',yourAnswers:'Your answers',correct:'Correct',missed:'Missed',notReached:'Not reached',
  saving:'Saving your result…',savedBrowser:'Saved in this browser',saved:'Saved',record:'record',notSaved:'Not saved: ',resultSaved:'Result saved.',
  aiTitle:'Coach Mia (AI)',aiHint:'Personal feedback and an extra practice question written by Claude. Bonus questions are not scored.',aiCoach:'Get AI feedback',aiBonus:'AI bonus question',
  thinking:'Coach Mia is thinking…',aiReady:'AI feedback is ready.',writingBonus:'Writing a bonus question…',bonusReady:'The AI bonus question is ready (not scored).',bonus:'Bonus: ',bonusRight:'Correct! ',bonusBest:k=>'The best answer is '+k+'. ',
- reflection:'Reflection',reflectionHint:'– what did you learn? You can edit it later in Records.',saveReflection:'Save reflection',nextLevel:'Next level',again:'Play again',levelMap:'Level map',
- noSaveNoReflect:'This result was not saved, so the reflection cannot be saved.',reflSaved:'Reflection saved.',reflUpdated:'Reflection updated.',reflAsk:(l,p)=>'Reflection for level '+l+' ('+p+')',
+ reflection:'Reflection',reflectionHint:'– what did you learn? You can edit it later in Records.',saveReflection:'Save reflection',nextLevel:'Next mission',again:'Play again',levelMap:'Mission map',
+ noSaveNoReflect:'This result was not saved, so the reflection cannot be saved.',reflSaved:'Reflection saved.',reflUpdated:'Reflection updated.',reflAsk:(l,p)=>'Reflection for mission '+l+' ('+p+')',
  records:'Records',reload:'Reload',allPlayers:'All players',loading:'Loading…',loaded:n=>n+' records loaded.',
- summary:(n,a,p)=>n+' attempts · average score '+a+'% · '+p+(p===1?' player':' players'),noAttempts:'No attempts yet. Play a level to create the first record.',
- chart1:'Accuracy by level',chart1Hint:'Bars show average accuracy; the orange line shows the best score.',chart2:'Score trend',chart2Hint:'The last 12 attempts, from oldest to newest',tries:n=>n+(n===1?' try':' tries'),noData:'No attempts yet.',
- thDate:'Date',thPlayer:'Player',thLevel:'Level',thScore:'Score',thEnding:'Ending',thAnswers:'Answers',edit:'Edit',
+ summary:(n,a,p)=>n+' attempts · average score '+a+'% · '+p+(p===1?' player':' players'),noAttempts:'No attempts yet. Play a mission to create the first record.',
+ chart1:'Accuracy by mission',chart1Hint:'Bars show average accuracy; the orange line shows the best score.',chart2:'Score trend',chart2Hint:'The last 12 attempts, from oldest to newest',tries:n=>n+(n===1?' try':' tries'),noData:'No attempts yet.',
+ thDate:'Date',thPlayer:'Player',thLevel:'Mission',thScore:'Score',thEnding:'Ending',thAnswers:'Answers',edit:'Edit',
  modeCloud:'History: Google Sheet',modeServerGas:'History: Google Sheet (via local server)',modeServerFile:'History: local file',modePractice:'History: this browser',
  lbCloud:'Cloud',lbServer:'Local server',lbPractice:'Practice',
- steps:['Type your founder name on the Play page. Your progress and records are kept under this name.','Pick an open level on the map. Level 1 is open, and each later level unlocks when you score at least 50% on the level before it.','Read each business scenario and choose one of four answers. Coach Mia explains the best answer straight away.','Good decisions raise NovaCup\'s cash, customers and reputation; poor ones cost you. Several correct answers in a row build a streak.','After four questions you see your ending, your stars and a review of your answers. The result is saved automatically.','Optional: ask the AI Coach for personal feedback or try an AI bonus question. This needs an API key on the local server.','Write a reflection and save it. Open Records to edit reflections and to see the accuracy and score charts.'],
- levelsTitle:'Levels and frameworks',starsTitle:'Stars',starsText:'100% = 3 stars · 75% = 2 stars · 50% = 1 star',fiction:'NovaCup and all scenarios are fictional teaching examples.'},
-zh:{tagline:'商務創新教育遊戲',navPlay:'開始遊戲',navRecords:'紀錄',navHow:'遊戲說明',
- heroTitle:'你是 NovaCup 的創辦人',heroText:'NovaCup 是一家懷抱大夢想的小型飲料新創。帶領它通過五個創新挑戰，每個決策都會影響公司的現金、顧客和聲譽。每一關得分達 50% 以上，就能解鎖下一關。',
- founderName:'創辦人名稱',namePh:'你的名字或組名',kCleared:'已過關數',kStars:'星星（滿分 15）',kBest:'平均最佳分數',
- needName:'輸入創辦人名稱就能開始，並記錄你的進度。',nextGoal:n=>'下一個目標：通過第 '+n+' 關。',allDone:'全部關卡完成！',
- campaign:(t,a,s)=>['全破關 · '+t,'你帶領 NovaCup 走完五個創新架構，平均最佳分數 '+a+'%，獲得 '+s+' / 15 顆星。重玩關卡，挑戰拿滿所有星星吧！'],
- titles:['遠見創辦人','連續創新家','堅毅創業家'],
- best:b=>'最佳：'+b+'%',ready:'可挑戰',lockedNeed:n=>'第 '+n+' 關達 50% 才能解鎖',start:'開始',replay:'再玩一次',
- cash:'現金',customers:'顧客數',reputation:'聲譽',question:'題目',levelWord:'第',quit:'放棄本關',
- streak:n=>'連續答對 ×'+n,great:'答得好！',brilliant:'太厲害了，連續答對三題！',notQuite:k=>'差一點！最佳答案是 '+k+'。',nextQ:'下一題',seeEnding:'看結局',
- leave:'要離開這一關嗎？目前的作答不會被儲存。',quitAsk:'要放棄這一關嗎？目前的作答不會被儲存。',enterNameFirst:'請先輸入創辦人名稱。',
- correctOf:(c,t)=>'答對 '+c+' / '+t+' 題',yourAnswers:'你的作答',correct:'答對',missed:'答錯',
+ mission:n=>'Mission '+n,timeLimit:s=>'Time limit: '+s+' seconds.',go:'Start mission',pause:'Pause',resume:'Resume',paused:'Paused',soundOn:'Sound: on',soundOff:'Sound: off',attackBtn:'Action',
+ introHelp:'Hang from the ceiling cable, unlock all four terminals, then escape through the exit hatch. Lasers, security drones and the floor sensor cost HP. If your HP or time runs out, the mission fails.',
+ kMove:'Move along the cable (or use the arrow keys)',kPulse:'Stun pulse – stops nearby drones for 4 seconds',kHack:'Unlock a terminal (J also works next to a terminal)',kPause:'Pause',
+ controls:'Move: W A S D or arrow keys · Stun pulse: J or Space · Unlock: E · Answer: 1–4 · Pause: Esc',
+ termOf:n=>'Terminal '+n+' of 4',unlock:'E: unlock',exitLbl:'EXIT',okBonus:' +10 HP and +10 seconds.',badPenalty:' Alarm! −15 HP and −10 seconds.',
+ hStart:'Stay in the air – the floor is pressure-sensitive.',hTerm:'Terminal in range: press E to unlock it.',hNearLaser:'Warning: laser ahead!',hLaser:'Laser alarm! −15 HP',hFloor:'Floor sensor triggered! −10 HP',
+ hDrone:'Hit by a security drone! −12 HP',hDroneNear:'Security drone nearby – press J to stun it and stay out of its light.',hSpotted:'Spotted by a drone! −5 seconds',hLowHp:'Low HP – stay away from lasers and drones!',
+ hTime:'20 seconds left – hurry!',hAllOpen:'All terminals unlocked! Escape through the exit hatch.',hStunned:'Drone stunned for 4 seconds.',exitOpen:'Exit hatch open!',
+ caught:'Caught by security!',timeUp:'Time is up!',escaped:'Mission complete!',fight:'Mission start!',leftStats:(h,s)=>'HP left: '+h+' · Time left: '+s+' s',
+ stageLabel:'Mission area. Use W A S D to move, J or Space for the stun pulse and E to unlock terminals.',
+ warnTitle:'Warnings and hints',warns:['Red laser beam – touching it costs 15 HP. Blinking dashed lines mean a beam is about to switch on.','Security drone – touching it costs 12 HP. Press J to stun it for 4 seconds.','Drone light beam – being spotted costs 5 seconds.','Floor sensor – touching the floor costs 10 HP.','Wrong answer – the alarm costs 15 HP and 10 seconds. A correct answer gives back 10 HP and 10 seconds.','The timer turns red when 20 seconds are left.'],
+ steps:['Type your agent name on the Play page. Your progress and records are kept under this name.','Pick an open mission on the map. Mission 1 is open, and each later mission unlocks when you score at least 50% on the one before it.','Read the mission briefing and press Start mission. You hang from a ceiling cable: move with W A S D or the arrow keys. On a phone, use the on-screen joystick and the Action button.','Move next to a terminal and press E to unlock it. Each terminal asks a business scenario question with four answers (click one or press 1–4). Coach Mia explains the best answer straight away.','A correct answer gives +10 HP and +10 seconds and raises cash, customers and reputation. A wrong answer sets off the alarm: −15 HP and −10 seconds.','Watch the warnings on screen: lasers, security drones (press J to stun them), drone light beams and the floor sensor.','Unlock all four terminals, then escape through the exit hatch before time runs out. If your HP or time reaches zero, the mission fails and the remaining terminals count as missed.','You then see your ending, stars and answer review. The result is saved automatically. Optional: ask the AI Coach for feedback or a bonus question (this needs an API key on the local server).','Write a reflection and save it. Open Records to edit reflections and to see the accuracy and score charts.'],
+ levelsTitle:'Missions and frameworks',starsTitle:'Stars',starsText:'100% = 3 stars · 75% = 2 stars · 50% = 1 star',fiction:'NovaCup, Agent Nova and all scenarios are fictional teaching examples.'},
+zh:{tagline:'商務創新潛行遊戲',navPlay:'開始遊戲',navRecords:'紀錄',navHow:'遊戲說明',
+ heroTitle:'任務：解鎖創新金庫',heroText:'NovaCup 的創新金庫進入封鎖狀態，五份策略檔案被鎖在保全系統後面。你是特務 Nova，要吊在天花板的鋼索上，閃過雷射和無人機，在時間內回答商務創新題目，解鎖每一台終端機。每個任務得分達 50% 以上，就能解鎖下一個任務。',
+ founderName:'特務代號',namePh:'你的名字或組名',kCleared:'已完成任務',kStars:'星星（滿分 15）',kBest:'平均最佳分數',
+ needName:'輸入特務代號就能開始，並記錄你的進度。',nextGoal:n=>'下一個目標：完成任務 '+n+'。',allDone:'全部任務完成！',
+ campaign:(t,a,s)=>['全部任務完成 · '+t,'你解鎖了全部五座金庫，平均最佳分數 '+a+'%，獲得 '+s+' / 15 顆星。重玩任務，挑戰拿滿所有星星吧！'],
+ titles:['策略大師','菁英創新家','堅毅特務'],
+ best:b=>'最佳：'+b+'%',ready:'可挑戰',lockedNeed:n=>'任務 '+n+' 達 50% 才能解鎖',start:'開始',replay:'再玩一次',
+ hp:'血量',time:'時間',files:'終端機',cash:'現金',customers:'顧客數',reputation:'聲譽',quit:'放棄任務',
+ streak:n=>'連續答對 ×'+n,great:'答得好！',brilliant:'太厲害了，連續答對三題！',notQuite:k=>'差一點！最佳答案是 '+k+'。',seeEnding:'看結局',continue:'繼續任務',
+ leave:'要離開這個任務嗎？目前的作答不會被儲存。',quitAsk:'要放棄這個任務嗎？目前的作答不會被儲存。',enterNameFirst:'請先輸入特務代號。',
+ correctOf:(c,t)=>'答對 '+c+' / '+t+' 題',yourAnswers:'你的作答',correct:'答對',missed:'答錯',notReached:'未作答',
  saving:'正在儲存結果…',savedBrowser:'已存在這個瀏覽器',saved:'已儲存',record:'紀錄',notSaved:'未儲存：',resultSaved:'結果已儲存。',
  aiTitle:'Mia 教練（AI）',aiHint:'由 Claude 給你個人化的回饋，並出一題額外的練習題。加分題不計分。',aiCoach:'取得 AI 回饋',aiBonus:'AI 加分題',
  thinking:'Mia 教練思考中…',aiReady:'AI 回饋完成。',writingBonus:'正在出加分題…',bonusReady:'AI 加分題完成（不計分）。',bonus:'加分題：',bonusRight:'答對了！',bonusBest:k=>'最佳答案是 '+k+'。',
- reflection:'心得',reflectionHint:'－ 你學到了什麼？之後也可以在「紀錄」頁修改。',saveReflection:'儲存心得',nextLevel:'下一關',again:'再玩一次',levelMap:'關卡地圖',
- noSaveNoReflect:'這次結果沒有儲存成功，所以無法儲存心得。',reflSaved:'心得已儲存。',reflUpdated:'心得已更新。',reflAsk:(l,p)=>'第 '+l+' 關的心得（'+p+'）',
+ reflection:'心得',reflectionHint:'－ 你學到了什麼？之後也可以在「紀錄」頁修改。',saveReflection:'儲存心得',nextLevel:'下一個任務',again:'再玩一次',levelMap:'任務地圖',
+ noSaveNoReflect:'這次結果沒有儲存成功，所以無法儲存心得。',reflSaved:'心得已儲存。',reflUpdated:'心得已更新。',reflAsk:(l,p)=>'任務 '+l+' 的心得（'+p+'）',
  records:'遊玩紀錄',reload:'重新載入',allPlayers:'所有玩家',loading:'載入中…',loaded:n=>'已載入 '+n+' 筆紀錄。',
- summary:(n,a,p)=>'共 '+n+' 次遊玩 · 平均分數 '+a+'% · '+p+' 位玩家',noAttempts:'還沒有紀錄，玩一關就會產生第一筆紀錄。',
- chart1:'各關正確率',chart1Hint:'長條是平均正確率，橘色線是最佳分數。',chart2:'分數趨勢',chart2Hint:'最近 12 次遊玩，由舊到新',tries:n=>n+' 次',noData:'還沒有紀錄。',
- thDate:'日期',thPlayer:'玩家',thLevel:'關卡',thScore:'分數',thEnding:'結局',thAnswers:'作答',edit:'修改',
+ summary:(n,a,p)=>'共 '+n+' 次遊玩 · 平均分數 '+a+'% · '+p+' 位玩家',noAttempts:'還沒有紀錄，玩一個任務就會產生第一筆紀錄。',
+ chart1:'各任務正確率',chart1Hint:'長條是平均正確率，橘色線是最佳分數。',chart2:'分數趨勢',chart2Hint:'最近 12 次遊玩，由舊到新',tries:n=>n+' 次',noData:'還沒有紀錄。',
+ thDate:'日期',thPlayer:'玩家',thLevel:'任務',thScore:'分數',thEnding:'結局',thAnswers:'作答',edit:'修改',
  modeCloud:'紀錄：Google Sheet',modeServerGas:'紀錄：Google Sheet（經本機伺服器）',modeServerFile:'紀錄：本機檔案',modePractice:'紀錄：這個瀏覽器',
  lbCloud:'雲端',lbServer:'本機伺服器',lbPractice:'練習模式',
- steps:['在「開始遊戲」頁輸入創辦人名稱，你的進度和紀錄都會記在這個名字下。','在關卡地圖選一個已開放的關卡。第 1 關一開始就開放，之後每一關在前一關得分達 50% 後解鎖。','閱讀每個商業情境，從四個選項中選一個。Mia 教練會馬上說明最佳答案。','好的決策會增加 NovaCup 的現金、顧客和聲譽，錯誤的決策會讓公司受損。連續答對會累積連擊。','答完四題就會看到結局、星星數和作答回顧，結果會自動儲存。','選用：請 AI 教練給你個人化回饋，或挑戰 AI 加分題（本機伺服器需設定 API 金鑰）。','寫下心得並儲存。到「紀錄」頁可以修改心得，也能看各關正確率和分數趨勢圖。'],
- levelsTitle:'關卡與創新架構',starsTitle:'星星',starsText:'100% = 3 顆星 · 75% = 2 顆星 · 50% = 1 顆星',fiction:'NovaCup 和所有情境都是虛構的教學範例。'}};
+ mission:n=>'任務 '+n,timeLimit:s=>'時間限制：'+s+' 秒。',go:'開始任務',pause:'暫停',resume:'繼續',paused:'已暫停',soundOn:'音效：開',soundOff:'音效：關',attackBtn:'行動',
+ introHelp:'吊在天花板的鋼索上，解鎖全部四台終端機，再從出口艙門逃脫。碰到雷射、保全無人機或地板感應器都會扣血。血量或時間用完，任務就失敗。',
+ kMove:'沿著鋼索移動（也可以用方向鍵）',kPulse:'電擊脈衝：讓附近的無人機停擺 4 秒',kHack:'解鎖終端機（在終端機旁按 J 也可以）',kPause:'暫停',
+ controls:'移動：W A S D 或方向鍵 · 電擊脈衝：J 或空白鍵 · 解鎖：E · 作答：1–4 · 暫停：Esc',
+ termOf:n=>'終端機 '+n+' / 4',unlock:'E：解鎖',exitLbl:'出口',okBonus:' 血量 +10、時間 +10 秒。',badPenalty:' 警報！血量 −15、時間 −10 秒。',
+ hStart:'保持懸空：地板有感壓警報。',hTerm:'終端機在範圍內：按 E 解鎖。',hNearLaser:'注意：前方有雷射！',hLaser:'觸發雷射警報！血量 −15',hFloor:'踩到地板感應器！血量 −10',
+ hDrone:'被保全無人機撞到！血量 −12',hDroneNear:'附近有保全無人機：按 J 電暈它，也別進入它的照射範圍。',hSpotted:'被無人機發現！時間 −5 秒',hLowHp:'血量偏低：遠離雷射和無人機！',
+ hTime:'只剩 20 秒，快一點！',hAllOpen:'終端機全部解鎖！從出口艙門逃脫。',hStunned:'無人機被電暈 4 秒。',exitOpen:'出口艙門已開啟！',
+ caught:'被保全逮到了！',timeUp:'時間到！',escaped:'任務完成！',fight:'任務開始！',leftStats:(h,s)=>'剩餘血量：'+h+' · 剩餘時間：'+s+' 秒',
+ stageLabel:'任務畫面。用 W A S D 移動，J 或空白鍵發出電擊脈衝，E 解鎖終端機。',
+ warnTitle:'警示與提示',warns:['紅色雷射：碰到扣 15 點血量。虛線閃爍代表雷射即將開啟。','保全無人機：碰到扣 12 點血量。按 J 可以電暈它 4 秒。','無人機照射光：被照到會扣 5 秒。','地板感應器：碰到地板扣 10 點血量。','答錯題目：觸發警報，扣 15 點血量和 10 秒。答對則回復 10 點血量並加 10 秒。','剩下 20 秒時，計時器會變成紅色。'],
+ steps:['在「開始遊戲」頁輸入特務代號，你的進度和紀錄都會記在這個名字下。','在任務地圖選一個已開放的任務。任務 1 一開始就開放，之後每個任務在前一個任務得分達 50% 後解鎖。','閱讀任務簡報後按「開始任務」。你吊在天花板的鋼索上，用 W A S D 或方向鍵移動。手機請用畫面上的搖桿和「行動」按鈕。','移到終端機旁邊按 E 解鎖。每台終端機會出一題商業情境題，有四個選項（點選或按 1–4）。Mia 教練會馬上說明最佳答案。','答對會回復 10 點血量、加 10 秒，並增加現金、顧客和聲譽；答錯會觸發警報，扣 15 點血量和 10 秒。','注意畫面上的警示：雷射、保全無人機（按 J 電暈）、無人機照射光和地板感應器。','解鎖全部四台終端機後，在時間內從出口艙門逃脫。血量或時間歸零，任務就失敗，沒解鎖的終端機都算答錯。','接著會看到結局、星星數和作答回顧，結果會自動儲存。選用：請 AI 教練給你回饋，或挑戰 AI 加分題（本機伺服器需設定 API 金鑰）。','寫下心得並儲存。到「紀錄」頁可以修改心得，也能看各任務正確率和分數趨勢圖。'],
+ levelsTitle:'任務與創新架構',starsTitle:'星星',starsText:'100% = 3 顆星 · 75% = 2 顆星 · 50% = 1 顆星',fiction:'NovaCup、特務 Nova 和所有情境都是虛構的教學範例。'}};
 
 /* ---------- question bank (English / 繁體中文) ---------- */
 const LEVELS=[
@@ -233,21 +287,26 @@ const ENDINGS=[
  {min:0,en:{title:'Back to the Drawing Board',story:'The market did not respond. Review the framework and try the level again.'},zh:{title:'回到原點',story:'市場沒有反應。重新複習這個架構，再挑戰一次。'}}];
 const endingFor=p=>ENDINGS.find(e=>p>=e.min),starsFor=p=>p>=100?3:p>=75?2:p>=50?1:0;
 const START={cash:10000,cust:100,rep:50},GAIN={cash:2500,cust:150,rep:10},LOSS={cash:-2000,cust:-40,rep:-10};
+const FAILS={
+ hp:{en:{title:'Caught by Security',story:'The alarms brought security before you finished. Terminals you did not reach count as missed. Review the feedback and try again.'},zh:{title:'被保全逮到',story:'警報引來了保全，任務沒能完成。沒解鎖的終端機都算答錯。看看回饋，再挑戰一次！'}},
+ time:{en:{title:'Out of Time',story:'The vault locked down before you escaped. Terminals you did not reach count as missed. Plan a faster route and try again.'},zh:{title:'時間到',story:'你還沒逃出，金庫就封鎖了。沒解鎖的終端機都算答錯。規劃更快的路線，再挑戰一次！'}}};
 
 /* ---------- language ---------- */
 const el=id=>document.getElementById(id);
 let lang=localStorage.getItem('ventureQuestLang')||'en';
 const T=k=>UI[lang][k],L=x=>x[lang];
-const endingText=title=>{const e=ENDINGS.find(x=>x.en.title===title);return e?e[lang].title:title};
+const endingText=title=>{const e=[...ENDINGS,...Object.values(FAILS)].find(x=>x.en.title===title);return e?e[lang].title:title};
 function applyLang(){
  document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
  document.querySelectorAll('[data-t]').forEach(n=>{const v=T(n.dataset.t);if(typeof v==='string')n.textContent=v});
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
- el('player').placeholder=T('namePh');el('who').setAttribute('aria-label',T('allPlayers'));
+ el('player').placeholder=T('namePh');el('who').setAttribute('aria-label',T('allPlayers'));el('stage').setAttribute('aria-label',T('stageLabel'));
  el('steps').replaceChildren(...T('steps').map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+ el('warnList').replaceChildren(...T('warns').map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
  el('levelsList').textContent=LEVELS.map(l=>l.id+' '+L(l).framework).join(' · ');
+ el('mute').textContent=T(muted?'soundOff':'soundOn');
  modePill();drawLevels();if(!el('records').hidden)drawRecords();
- if(game)ask(true);if(!el('end').hidden&&lastGame)drawEnding();
+ if(game&&!el('quiz').hidden)ask(true);if(game&&!el('introBox').hidden)drawIntro();if(!el('end').hidden&&lastGame)drawEnding();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem('ventureQuestLang',lang);applyLang()});
 
@@ -277,14 +336,15 @@ let all=[],game=null,last=null,lastGame=null,busy=false;
 el('player').value=localStorage.getItem('ventureQuestPlayer')||'';
 el('player').oninput=()=>{localStorage.setItem('ventureQuestPlayer',el('player').value.trim());drawLevels()};
 function show(v){for(const s of ['home','play','end','records','about'])el(s).hidden=s!==v;
+ if(v!=='play'){stopLoop();world=null}
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.view===v||(v==='play'||v==='end')&&b.dataset.view==='home')));
  if(v==='records')drawRecords();if(v==='home')drawLevels();window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(game&&!confirm(T('leave')))return;game=null;show(b.dataset.view)});
 function setBusy(v){busy=v;document.querySelectorAll('button:not(.opt)').forEach(b=>b.disabled=v);if(!v)drawLevels()}
 const money=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US');
-const lvName=l=>lang==='zh'?'第 '+l.id+' 關 · '+L(l).title:'Level '+l.id+' · '+L(l).title;
+const lvName=l=>T('mission')(l.id)+' · '+L(l).title;
 
-/* ---------- level map ---------- */
+/* ---------- mission map ---------- */
 const mine=()=>{const p=el('player').value.trim().toLowerCase();return p?all.filter(r=>r.Player.toLowerCase()===p):[]};
 const best=lv=>Math.max(-1,...mine().filter(r=>+r.Level===lv).map(r=>+r.Score));
 const unlocked=lv=>lv===1||best(lv-1)>=50;
@@ -300,38 +360,323 @@ function drawLevels(){
   const b=best(l.id),open=unlocked(l.id),c=document.createElement('div');c.className='lv'+(b>=50?' cleared':'')+(open?'':' locked');
   c.innerHTML='<div class="badge">'+(open?l.id:'🔒')+'</div><span class="fw"></span><h3></h3><p></p><div class="stars">'+starHtml(b>=0?starsFor(b):0)+'</div><p class="st"></p>';
   c.querySelector('.fw').textContent=L(l).framework.toUpperCase();c.querySelector('h3').textContent=L(l).title;c.querySelector('p').textContent=L(l).intro;
-  c.querySelector('.st').textContent=b>=0?T('best')(b):open?T('ready'):T('lockedNeed')(l.id-1);
+  c.querySelector('.st').textContent=(b>=0?T('best')(b):open?T('ready'):T('lockedNeed')(l.id-1))+' · ⏱ '+MAPS[l.id-1].time+'s';
   const btn=document.createElement('button');btn.type='button';btn.className=open&&b<0?'accent':'ghost';btn.textContent=T(b>=0?'replay':'start');btn.disabled=!open||busy;btn.onclick=()=>start(l.id);c.append(btn);return c}));
 }
 
-/* ---------- play ---------- */
+/* ======================================================================
+   Mission stage: the agent hangs from a ceiling cable (side view).
+   Lasers, drones and the floor sensor cost HP; each terminal is a question.
+   ====================================================================== */
+const SW=960,SH=540,CEIL=64,FLOOR=500,WL=34,WR=926;
+const cv=el('stage'),cx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const keys=new Set(),tv={x:0,y:0};let world=null,raf=0,lastT=0,quizAt=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+function rr(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
+
+/* Level layouts. Laser: h = horizontal, v = vertical; per/on/ph = blink cycle (per 0 = always on); sweep = [from x, to x, speed]. */
+const MAPS=[
+ {time:150,start:90,exit:870,term:[[170,420],[390,230],[610,410],[820,250]],
+  lasers:[{k:'h',y:330,x1:250,x2:470,per:3.2,on:1.8,ph:0},{k:'v',x:520,y1:CEIL,y2:300,per:3,on:1.5,ph:1.2},{k:'v',x:720,y1:330,y2:FLOOR,per:0}],
+  drones:[{y:165,a:300,b:700,s:70}]},
+ {time:140,start:90,exit:870,term:[[150,270],[330,430],[640,215],[830,420]],
+  lasers:[{k:'v',y1:200,y2:FLOOR,sweep:[230,470,60]},{k:'h',y:310,x1:520,x2:780,per:3,on:1.7,ph:.5},{k:'v',x:735,y1:CEIL,y2:250,per:2.6,on:1.2,ph:0},{k:'h',y:160,x1:200,x2:420,per:0}],
+  drones:[{y:185,a:430,b:800,s:80},{y:390,a:120,b:420,s:60}]},
+ {time:135,start:90,exit:870,term:[[140,420],[360,185],[580,430],[810,230]],
+  lasers:[{k:'v',x:250,y1:260,y2:FLOOR,per:0},{k:'h',y:300,x1:300,x2:520,per:2.4,on:1.2,ph:0},{k:'v',y1:CEIL,y2:330,sweep:[470,700,80]},{k:'v',x:700,y1:360,y2:FLOOR,per:3,on:1.6,ph:.8},{k:'h',y:330,x1:740,x2:WR,per:0}],
+  drones:[{y:205,a:150,b:450,s:90},{y:370,a:600,b:880,s:70}]},
+ {time:130,start:90,exit:870,term:[[160,245],[320,440],[610,255],[820,430]],
+  lasers:[{k:'h',y:350,x1:WL,x2:250,per:2.8,on:1.4,ph:0},{k:'v',y1:150,y2:FLOOR,sweep:[260,520,90]},{k:'h',y:175,x1:420,x2:700,per:0},{k:'v',x:720,y1:300,y2:FLOOR,per:2.2,on:1.1,ph:.4},{k:'v',x:900,y1:CEIL,y2:300,per:3,on:1.4,ph:1}],
+  drones:[{y:305,a:100,b:400,s:90},{y:125,a:500,b:860,s:100},{y:405,a:500,b:900,s:80}]},
+ {time:125,start:90,exit:870,term:[[130,300],[380,440],[560,190],[830,330]],
+  lasers:[{k:'v',y1:CEIL,y2:380,sweep:[200,330,70]},{k:'h',y:255,x1:240,x2:470,per:2.5,on:1.3,ph:0},{k:'v',x:470,y1:285,y2:FLOOR,per:2,on:1,ph:.6},{k:'v',y1:200,y2:FLOOR,sweep:[620,780,100]},{k:'h',y:120,x1:600,x2:WR,per:3,on:1.5,ph:1.5},{k:'h',y:420,x1:700,x2:WR,per:0}],
+  drones:[{y:205,a:120,b:460,s:100},{y:345,a:480,b:900,s:90},{y:465,a:150,b:450,s:70}]}];
+
+/* ---------- room backgrounds (drawn once per mission) ---------- */
+const THEMES=[
+ {wall:['#f4e7d1','#e3cfae'],pillar:['#a98c66','#d6be98'],floor:['#4a3a2e','#2b211a'],accent:'#f0a83a',decor:decorStudio},
+ {wall:['#18253f','#0c1424'],pillar:['#0b1220','#1c2a44'],floor:['#141b29','#0a0f18'],accent:'#3fa7ff',decor:decorServer},
+ {wall:['#e8f2f3','#cddfe3'],pillar:['#93abb3','#c3d4d9'],floor:['#2c3a40','#1a2428'],accent:'#2fb5a5',decor:decorLab},
+ {wall:['#0f4c75','#0a2f4d'],pillar:['#0a2238','#163a5a'],floor:['#10283c','#081624'],accent:'#4fd1e8',decor:decorOcean},
+ {wall:['#22223c','#151528'],pillar:['#3a3150','#5a4a6e'],floor:['#2a2533','#17141d'],accent:'#e8b04a',decor:decorPenthouse}];
+const BG={};
+function bg(id){if(BG[id])return BG[id];
+ const cn=document.createElement('canvas');cn.width=SW;cn.height=SH;const c=cn.getContext('2d'),R=rng(id*7919+13),th=THEMES[id-1];
+ let g=c.createLinearGradient(0,CEIL,0,FLOOR);g.addColorStop(0,th.wall[0]);g.addColorStop(1,th.wall[1]);c.fillStyle=g;c.fillRect(0,CEIL,SW,FLOOR-CEIL);
+ th.decor(c,R);
+ for(const x of [0,WR]){g=c.createLinearGradient(x,0,x+34,0);g.addColorStop(0,th.pillar[x?1:0]);g.addColorStop(1,th.pillar[x?0:1]);c.fillStyle=g;c.fillRect(x,CEIL,34,FLOOR-CEIL);c.fillStyle='rgba(0,0,0,.12)';for(let y=CEIL+40;y<FLOOR;y+=70)c.fillRect(x+4,y,26,3)}
+ g=c.createLinearGradient(0,0,0,CEIL);g.addColorStop(0,'#0e131c');g.addColorStop(1,'#262f3e');c.fillStyle=g;c.fillRect(0,0,SW,CEIL);
+ c.fillStyle='#161c27';for(let x=180;x<SW-120;x+=200){rr(c,x,12,70,22,4);c.fill();c.strokeStyle='#2f394a';c.lineWidth=2;for(let k=0;k<5;k++){c.beginPath();c.moveTo(x+10+k*12,16);c.lineTo(x+10+k*12,30);c.stroke()}}
+ c.fillStyle='#8d99a8';c.fillRect(WL,CEIL-14,WR-WL,5);c.fillStyle='#5d6876';c.fillRect(WL,CEIL-9,WR-WL,3);c.fillStyle='#c3ccd6';for(let x=WL+20;x<WR;x+=60){c.beginPath();c.arc(x,CEIL-11.5,1.6,0,7);c.fill()}
+ c.fillStyle=th.accent;c.globalAlpha=.6;c.fillRect(0,CEIL-2,SW,2);c.globalAlpha=1;
+ g=c.createLinearGradient(0,FLOOR,0,SH);g.addColorStop(0,th.floor[0]);g.addColorStop(1,th.floor[1]);c.fillStyle=g;c.fillRect(0,FLOOR,SW,SH-FLOOR);
+ c.strokeStyle='rgba(255,70,70,.28)';c.lineWidth=1;
+ for(let x=-480;x<=1440;x+=60){c.beginPath();c.moveTo(480+(x-480)*.55,FLOOR);c.lineTo(x,SH);c.stroke()}
+ for(const y of [FLOOR+9,FLOOR+20,FLOOR+34]){c.beginPath();c.moveTo(0,y);c.lineTo(SW,y);c.stroke()}
+ c.save();c.shadowColor='#ff3b3b';c.shadowBlur=10;c.fillStyle='rgba(255,80,80,.85)';c.fillRect(0,FLOOR,SW,2);c.restore();
+ g=c.createRadialGradient(480,290,240,480,290,640);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(5,10,20,.42)');c.fillStyle=g;c.fillRect(0,0,SW,SH);
+ return BG[id]=cn}
+function decorStudio(c,R){
+ c.fillStyle='#c9a77c';c.fillRect(0,400,SW,FLOOR-400);c.strokeStyle='rgba(90,60,30,.25)';for(let x=0;x<SW;x+=48){c.beginPath();c.moveTo(x,400);c.lineTo(x,FLOOR);c.stroke()}c.fillStyle='#8c6a45';c.fillRect(0,396,SW,6);
+ c.fillStyle='#7a5233';rr(c,96,110,290,190,8);c.fill();c.fillStyle='#c99d66';rr(c,106,120,270,170,4);c.fill();
+ const notes=['#ffe27a','#ffb3c1','#9fe0d6','#b9d7ff'];
+ for(let i=0;i<15;i++){const x=118+(i%5)*50+R()*8,y=132+Math.floor(i/5)*52+R()*6;c.save();c.translate(x+18,y+18);c.rotate((R()-.5)*.25);c.fillStyle='rgba(0,0,0,.15)';c.fillRect(-16,-14,36,36);c.fillStyle=notes[i%4];c.fillRect(-18,-18,36,36);c.strokeStyle='rgba(60,60,60,.45)';c.lineWidth=1.5;for(let k=0;k<3;k++){c.beginPath();c.moveTo(-12,-8+k*8);c.lineTo(6+R()*6,-8+k*8);c.stroke()}c.fillStyle='#d9534f';c.beginPath();c.arc(0,-15,2.5,0,7);c.fill();c.restore()}
+ c.fillStyle='#fff';rr(c,420,130,150,118,4);c.fill();c.strokeStyle='#5a4535';c.lineWidth=6;c.stroke();
+ c.strokeStyle='#1d3550';c.lineWidth=3;c.beginPath();c.arc(495,175,24,0,7);c.stroke();c.beginPath();c.moveTo(484,199);c.lineTo(484,214);c.lineTo(506,214);c.lineTo(506,199);c.stroke();c.beginPath();c.moveTo(487,222);c.lineTo(503,222);c.stroke();
+ c.strokeStyle='#f0a83a';for(const a of [-2.4,-1.57,-.74]){c.beginPath();c.moveTo(495+Math.cos(a)*32,175+Math.sin(a)*32);c.lineTo(495+Math.cos(a)*42,175+Math.sin(a)*42);c.stroke()}
+ let g=c.createLinearGradient(0,110,0,330);g.addColorStop(0,'#9fd3ec');g.addColorStop(1,'#fbe3b8');c.fillStyle=g;rr(c,620,110,250,220,6);c.fill();
+ c.fillStyle='#b8c6d2';for(let x=630;x<860;x+=28){const h=40+R()*90;c.fillRect(x,330-h,22,h)}c.fillStyle='#fff9';for(let i=0;i<30;i++)c.fillRect(632+R()*220,250+R()*70,3,4);
+ c.strokeStyle='#6b4a34';c.lineWidth=8;c.strokeRect(620,110,250,220);c.lineWidth=4;c.beginPath();c.moveTo(745,110);c.lineTo(745,330);c.moveTo(620,220);c.lineTo(870,220);c.stroke();
+ for(const x of [70,890]){c.fillStyle='#b5653a';rr(c,x-20,440,40,58,6);c.fill();c.fillStyle='#3f7a4a';for(let k=0;k<7;k++){c.save();c.translate(x,445);c.rotate(-1.3+k*.43);c.beginPath();c.ellipse(0,-26,9,26,0,0,7);c.fill();c.restore()}}}
+function decorServer(c,R){
+ c.strokeStyle='#22314d';c.lineWidth=6;for(let k=0;k<4;k++){c.beginPath();c.moveTo(0,86+k*5);c.bezierCurveTo(300,104+k*4,640,74+k*5,SW,92+k*4);c.stroke()}
+ for(let i=0;i<7;i++){const x=56+i*124;c.fillStyle='#0d1626';rr(c,x,112,98,FLOOR-112,6);c.fill();c.strokeStyle='#2a3b58';c.lineWidth=2;c.stroke();
+  for(let y=124;y<FLOOR-10;y+=20){c.fillStyle='#152036';c.fillRect(x+8,y,82,15);c.fillStyle='#0a101c';c.fillRect(x+44,y+4,40,7);
+   for(let k=0;k<3;k++){const r=R();c.fillStyle=r<.5?'#3ddc84':r<.8?'#3fa7ff':'#f0a83a';c.save();c.shadowColor=c.fillStyle;c.shadowBlur=6;c.fillRect(x+12+k*8,y+6,4,4);c.restore()}}}
+ const g=c.createLinearGradient(0,FLOOR-60,0,FLOOR);g.addColorStop(0,'rgba(63,167,255,0)');g.addColorStop(1,'rgba(63,167,255,.25)');c.fillStyle=g;c.fillRect(0,FLOOR-60,SW,60)}
+function decorLab(c,R){
+ for(let x=0;x<SW;x+=40){c.fillStyle='rgba(255,255,255,.35)';c.fillRect(x,CEIL,1,FLOOR-CEIL)}
+ for(const [x,y,w,h,k] of [[90,110,190,120,0],[330,96,170,104,1],[650,110,200,120,2]]){c.fillStyle='#29313c';rr(c,x-6,y-6,w+12,h+12,8);c.fill();c.fillStyle='#0f1d24';c.fillRect(x,y,w,h);
+  c.strokeStyle='rgba(47,181,165,.25)';c.lineWidth=1;for(let i=1;i<4;i++){c.beginPath();c.moveTo(x,y+i*h/4);c.lineTo(x+w,y+i*h/4);c.stroke()}
+  if(k===1){for(let i=0;i<6;i++){const bh=20+R()*60;c.fillStyle=i%2?'#2fb5a5':'#f0a83a';c.fillRect(x+14+i*26,y+h-8-bh,16,bh)}}
+  else{c.strokeStyle=k?'#f0a83a':'#2fb5a5';c.lineWidth=3;c.beginPath();let py=y+h-20;c.moveTo(x+10,py);for(let i=1;i<9;i++){py=clamp(py-(R()*30-8),y+14,y+h-10);c.lineTo(x+10+i*(w-20)/8,py)}c.stroke()}}
+ c.save();c.translate(530,330);c.lineWidth=7;const cols=['#2fb5a5','#f0a83a','#1d3550'];for(let i=0;i<3;i++){c.strokeStyle=cols[i];c.beginPath();c.arc(0,0,48,i*2.09+.25,i*2.09+1.75);c.stroke();const a=i*2.09+1.75;c.fillStyle=cols[i];c.beginPath();c.moveTo(Math.cos(a)*48+Math.cos(a+1.57)*10,Math.sin(a)*48+Math.sin(a+1.57)*10);c.lineTo(Math.cos(a)*36,Math.sin(a)*36);c.lineTo(Math.cos(a)*60,Math.sin(a)*60);c.fill()}c.restore();
+ for(const [x,col] of [[300,'#2fb5a5'],[640,'#f0a83a'],[860,'#7fc8f8']]){c.fillStyle='rgba(255,255,255,.5)';rr(c,x-20,270,40,200,18);c.fill();c.fillStyle=col;c.globalAlpha=.75;rr(c,x-16,340,32,126,14);c.fill();c.globalAlpha=1;c.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<6;i++){c.beginPath();c.arc(x-8+R()*16,350+R()*100,2+R()*3,0,7);c.fill()}c.fillStyle='#93abb3';rr(c,x-24,262,48,14,4);c.fill();rr(c,x-24,464,48,14,4);c.fill()}
+ for(let x=0;x<SW;x+=28){c.fillStyle=(x/28)%2?'#1f2a30':'#f2c14e';c.beginPath();c.moveTo(x,FLOOR-14);c.lineTo(x+14,FLOOR-14);c.lineTo(x+28,FLOOR);c.lineTo(x+14,FLOOR);c.fill()}}
+function decorOcean(c,R){
+ let g=c.createLinearGradient(0,96,0,470);g.addColorStop(0,'#2aa4d6');g.addColorStop(1,'#0a3a63');c.fillStyle=g;rr(c,70,96,820,374,22);c.fill();
+ c.save();rr(c,70,96,820,374,22);c.clip();
+ c.fillStyle='rgba(255,255,255,.08)';for(let i=0;i<6;i++){const x=120+i*140;c.beginPath();c.moveTo(x,96);c.lineTo(x+50,96);c.lineTo(x+140,470);c.lineTo(x+40,470);c.fill()}
+ for(let i=0;i<16;i++){const x=110+R()*740,y=130+R()*250,s=.6+R()*.9,d=R()<.5?1:-1;c.save();c.translate(x,y);c.scale(s*d,s);c.fillStyle=['#ffd166','#ff8c61','#7ee0ff','#f7f7ff'][i%4];c.beginPath();c.ellipse(0,0,16,8,0,0,7);c.fill();c.beginPath();c.moveTo(-14,0);c.lineTo(-26,-8);c.lineTo(-26,8);c.fill();c.fillStyle='#0a2238';c.beginPath();c.arc(8,-2,1.8,0,7);c.fill();c.restore()}
+ c.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<40;i++){c.beginPath();c.arc(90+R()*780,110+R()*340,1+R()*3,0,7);c.fill()}
+ for(let x=90;x<880;x+=34){c.strokeStyle=R()<.5?'#2e8b67':'#4caf6e';c.lineWidth=5;c.beginPath();c.moveTo(x,470);const h=50+R()*70;for(let k=1;k<=6;k++)c.lineTo(x+Math.sin(k*1.3+x)*8,470-k*h/6);c.stroke()}
+ for(const x of [180,470,760]){c.fillStyle='#ff7a59';for(let k=0;k<5;k++){c.save();c.translate(x,470);c.rotate(-1+k*.5);rr(c,-4,-50,8,50,4);c.fill();c.restore()}}
+ c.restore();c.strokeStyle='#9fb3c8';c.lineWidth=7;rr(c,70,96,820,374,22);c.stroke();c.fillStyle='#d5e2ee';for(let x=90;x<880;x+=40){c.beginPath();c.arc(x,96,2.5,0,7);c.arc(x,470,2.5,0,7);c.fill()}}
+function decorPenthouse(c,R){
+ let g=c.createLinearGradient(0,100,0,420);g.addColorStop(0,'#0b1030');g.addColorStop(.6,'#2b2350');g.addColorStop(1,'#6a3f5e');c.fillStyle=g;c.fillRect(70,100,820,320);
+ c.fillStyle='#fff';for(let i=0;i<50;i++){c.globalAlpha=.3+R()*.7;c.fillRect(70+R()*820,100+R()*140,1.6,1.6)}c.globalAlpha=1;
+ c.fillStyle='#fdf3d0';c.beginPath();c.arc(780,150,22,0,7);c.fill();c.fillStyle='#0b1030';c.beginPath();c.arc(790,144,20,0,7);c.fill();
+ for(const [col,base,hmin,hmax,lit] of [['#2c2748',420,60,160,.15],['#151a33',420,90,230,.45]])for(let x=70;x<890;){const w=36+R()*60,h=hmin+R()*(hmax-hmin);c.fillStyle=col;c.fillRect(x,base-h,w,h);c.fillStyle='#ffd27a';for(let yy=base-h+10;yy<base-8;yy+=14)for(let xx=x+6;xx<x+w-6;xx+=12)if(R()<lit)c.fillRect(xx,yy,5,7);x+=w+4}
+ c.strokeStyle='#c9a24a';c.lineWidth=6;c.strokeRect(70,100,820,320);c.lineWidth=4;for(const x of [343,616]){c.beginPath();c.moveTo(x,100);c.lineTo(x,420);c.stroke()}
+ g=c.createLinearGradient(0,420,0,FLOOR);g.addColorStop(0,'#e4dfe8');g.addColorStop(1,'#c9c2d1');c.fillStyle=g;c.fillRect(0,420,SW,FLOOR-420);c.strokeStyle='rgba(120,110,135,.35)';c.lineWidth=1.2;for(let i=0;i<14;i++){c.beginPath();let x=R()*SW,y=424;c.moveTo(x,y);for(let k=0;k<5;k++){x+=R()*40-10;y+=R()*16;c.lineTo(x,y)}c.stroke()}
+ c.fillStyle='#c9a24a';c.fillRect(0,418,SW,4)}
+
+/* ---------- sound (tiny synth, no files) ---------- */
+let actx=null,muted=localStorage.getItem('vqMute')==='1';
+const SFX={pulse:[300,900,.18,'sine',.06],stun:[900,200,.25,'square',.04],alarm:[880,440,.35,'sawtooth',.05],hack:[440,880,.15,'triangle',.06],right:[660,1320,.3,'triangle',.08],wrong:[220,110,.4,'square',.06],win:[523,1568,.7,'triangle',.08],fail:[330,80,.9,'sawtooth',.07],tick:[1200,1200,.05,'square',.025],open:[392,784,.4,'triangle',.07]};
+function sfx(k){if(muted)return;try{actx=actx||new AudioContext();const [f1,f2,d,type,v]=SFX[k],o=actx.createOscillator(),g=actx.createGain(),n=actx.currentTime;o.type=type;o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(actx.destination);o.start(n);o.stop(n+d+.02)}catch{}}
+el('mute').onclick=()=>{muted=!muted;localStorage.setItem('vqMute',muted?'1':'0');el('mute').textContent=T(muted?'soundOff':'soundOn');cv.focus()};
+
+/* ---------- world ---------- */
+function makeWorld(id){const m=MAPS[id-1];return{id,map:m,t:0,time:m.time,
+ agent:{x:m.start,y:CEIL+64,vx:0,vy:0,ang:0,inv:0,cd:0},
+ terms:m.term.map(([x,y])=>({x,y,done:null})),lasers:m.lasers.map(o=>({...o})),
+ drones:m.drones.map(d=>({x:(d.a+d.b)/2,y:d.y,a:d.a,b:d.b,s:d.s,dir:1,stun:0})),
+ parts:[],texts:[],banner:{t:0},hint:{t:0},alarm:0,shake:0,pulse:0,phase:'play',phaseT:0,once:new Set(),spotCd:0,warnCd:0,near:null,target:null,ended:false}}
+function lz(L,t){let on=true,warn=false,x=L.x;
+ if(L.sweep){const [p,q,s]=L.sweep,u=(t*s/(q-p))%2;x=p+(u<1?u:2-u)*(q-p)}
+ else if(L.per){const m=(t+L.ph)%L.per;on=m<L.on;warn=!on&&m>L.per-.6}
+ return{on,warn,x}}
+function touchesLaser(L,s,[x1,y1,x2,y2],pad){return L.k==='h'?L.y>y1-pad&&L.y<y2+pad&&x2+pad>L.x1&&x1-pad<L.x2:s.x>x1-pad&&s.x<x2+pad&&y2+pad>L.y1&&y1-pad<L.y2}
+const coneAng=(d,t)=>Math.PI/2+Math.sin(t*1.3+d.a*.01)*.45;
+function inCone(d,px,py,t){const dx=px-d.x,dy=py-(d.y+12),dist=Math.hypot(dx,dy);if(dist>170)return false;let df=Math.atan2(dy,dx)-coneAng(d,t);df=Math.atan2(Math.sin(df),Math.cos(df));return Math.abs(df)<.3}
+function burst(x,y,n,col,spd,kind){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=spd*(.4+Math.random()*.8),life=kind==='coin'?1:.5+Math.random()*.4;world.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(kind==='coin'?180:0),life,max:life,col,kind,r:2+Math.random()*2.5})}}
+const floatText=(x,y,text,col)=>world.texts.push({x,y,text,col,life:1.2});
+const banner=(text,col)=>world.banner={text,col:col||'#fff',t:2};
+function hint(text,key){const w=world;if(key){if(w.once.has(key))return;w.once.add(key)}w.hint={text,t:3.4}}
+
+function update(dt){
+ const w=world,a=w.agent;w.t+=dt;
+ for(const p of w.parts){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.kind==='coin')p.vy+=520*dt;else{p.vx*=.92;p.vy*=.92}}w.parts=w.parts.filter(p=>p.life>0);
+ for(const x of w.texts){x.life-=dt;x.y-=36*dt}w.texts=w.texts.filter(x=>x.life>0);
+ w.banner.t-=dt;w.hint.t-=dt;w.alarm=Math.max(0,w.alarm-dt);w.shake=Math.max(0,w.shake-dt);w.pulse=Math.max(0,w.pulse-dt);
+ if(w.phase==='fail'){w.phaseT+=dt;a.vy+=300*dt;if(w.phaseT>1.7&&!w.ended){w.ended=true;finish()}return}
+ if(w.phase==='escape'){w.phaseT+=dt;a.y-=170*dt;if(w.phaseT>1.1&&!w.ended){w.ended=true;finish()}return}
+ const before=Math.ceil(w.time);w.time-=dt;const after=Math.ceil(w.time);
+ if(after!==before){hudTime();if(after<=10&&after>0)sfx('tick');if(after===20)hint(T('hTime'),'time')}
+ if(w.time<=0){w.time=0;hudTime();return fail('time')}
+ let dx=(keys.has('r')?1:0)-(keys.has('l')?1:0)+tv.x,dy=(keys.has('d')?1:0)-(keys.has('u')?1:0)+tv.y;const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}
+ const k=Math.min(1,dt*7);a.vx+=(dx*230-a.vx)*k;a.vy+=(dy*190-a.vy)*k;
+ a.x=clamp(a.x+a.vx*dt,WL+24,WR-24);a.y=clamp(a.y+a.vy*dt,CEIL+50,FLOOR-28);
+ a.ang+=(clamp(a.vx/230*.32,-.32,.32)-a.ang)*Math.min(1,dt*5);a.inv=Math.max(0,a.inv-dt);a.cd=Math.max(0,a.cd-dt);
+ if(a.y>=FLOOR-29){if(a.inv<=0)hurt(10,T('hFloor'),null);a.vy=-260}
+ const box=[a.x-11,a.y-42,a.x+11,a.y+28];w.warnCd-=dt;w.spotCd-=dt;
+ for(const Lr of w.lasers){const s=lz(Lr,w.t);
+  if(s.on&&touchesLaser(Lr,s,box,0)){if(a.inv<=0)hurt(15,T('hLaser'),Lr,s)}
+  else if((s.on||s.warn)&&w.warnCd<=0&&touchesLaser(Lr,s,box,36)){hint(T('hNearLaser'));w.warnCd=4}}
+ for(const d of w.drones){
+  if(d.stun>0)d.stun-=dt;else{d.x+=d.dir*d.s*dt;if(d.x<d.a){d.x=d.a;d.dir=1}if(d.x>d.b){d.x=d.b;d.dir=-1}}
+  const dist=Math.hypot(d.x-a.x,d.y-(a.y-8));if(d.stun>0)continue;
+  if(dist<34&&a.inv<=0)hurt(12,T('hDrone'),d);
+  if(dist<150)hint(T('hDroneNear'),'drone');
+  if(w.spotCd<=0&&inCone(d,a.x,a.y-8,w.t)){w.spotCd=2.5;w.time=Math.max(.5,w.time-5);hudTime();floatText(a.x,a.y-60,'−5 s','#ffd36a');flash('dTime',-5,v=>v+' s');hint(T('hSpotted'));w.alarm=.35;sfx('alarm')}}
+ w.near=w.terms.find(t=>!t.done&&Math.hypot(t.x-a.x,t.y-a.y)<62)||null;if(w.near)hint(T('hTerm'),'term');
+ if(w.terms.every(t=>t.done)&&Math.abs(a.x-w.map.exit)<44&&a.y<CEIL+86){w.phase='escape';w.phaseT=0;sfx('win');banner(T('escaped'),'#7ee8a8')}}
+function hurt(n,msg,src,s){
+ const w=world,a=w.agent;game.hp=Math.max(0,game.hp-n);a.inv=1.2;w.alarm=.7;w.shake=.3;sfx('alarm');
+ if(src===null)a.vy=-260;else if(src.k==='h')a.vy=(a.y-8>src.y?1:-1)*280;else if(src.k==='v')a.vx=(a.x>s.x?1:-1)*300;else{const dx=a.x-src.x,dy=a.y-8-src.y,m=Math.hypot(dx,dy)||1;a.vx=dx/m*300;a.vy=dy/m*300}
+ floatText(a.x,a.y-64,'−'+n+' HP','#ff6b5a');flash('dHp',-n,v=>v);hint(msg);hud();
+ if(game.hp<=0)return fail('hp');if(game.hp<=30)hint(T('hLowHp'),'lowhp')}
+function fail(kind){const w=world;if(w.phase!=='play')return;game.fail=kind;w.phase='fail';w.phaseT=0;w.alarm=1.5;banner(T(kind==='hp'?'caught':'timeUp'),'#ff6b5a');sfx('fail')}
+function action(){const w=world;if(!w||w.phase!=='play'||!running())return;if(w.near)return hack(w.near);
+ const a=w.agent;if(a.cd>0)return;a.cd=.6;w.pulse=.32;sfx('pulse');let hit=0;
+ for(const d of w.drones)if(d.stun<=0&&Math.hypot(d.x-a.x,d.y-(a.y-8))<100){d.stun=4;hit++;burst(d.x,d.y,14,'#7ee0ff',200,'spark')}
+ if(hit){sfx('stun');hint(T('hStunned'))}}
+function tryHack(){const w=world;if(w&&w.phase==='play'&&running()&&w.near)hack(w.near)}
+function hack(t){const w=world;w.target=t;keys.clear();tv.x=tv.y=0;game.answered=false;el('quiz').hidden=false;quizAt=performance.now();sfx('hack');ask()}
+
+/* ---------- drawing ---------- */
+function drawHatch(c,x,exit,open,now){
+ c.fillStyle='#0a0e15';rr(c,x-36,10,72,CEIL-26,6);c.fill();
+ if(!exit||!open){c.fillStyle='#3a4352';rr(c,x-32,13,64,CEIL-32,4);c.fill();if(exit){c.fillStyle='#f2c14e';for(let i=0;i<4;i++){c.save();c.beginPath();c.rect(x-32,13,64,CEIL-32);c.clip();c.beginPath();c.moveTo(x-40+i*24,13);c.lineTo(x-28+i*24,13);c.lineTo(x-44+i*24,CEIL-19);c.lineTo(x-56+i*24,CEIL-19);c.fill();c.restore()}c.fillStyle='#ff4b4b';c.beginPath();c.arc(x+40,24,3.5,0,7);c.fill()}return}
+ c.save();c.shadowColor='#5cf29a';c.shadowBlur=18;c.strokeStyle='#5cf29a';c.lineWidth=3;rr(c,x-34,11,68,CEIL-28,6);c.stroke();c.restore();
+ const b=Math.sin(now*5)*4;c.fillStyle='#5cf29a';c.beginPath();c.moveTo(x,16+b);c.lineTo(x+10,30+b);c.lineTo(x-10,30+b);c.fill();c.fillRect(x-3,29+b,6,8);
+ c.font='700 13px system-ui,"Microsoft JhengHei"';c.textAlign='center';c.fillStyle='#5cf29a';c.fillText(T('exitLbl'),x,CEIL+16)}
+function drawTerm(c,tm,now,near){
+ const {x,y}=tm,col=tm.done==='ok'?'#3ddc84':tm.done==='bad'?'#ff5a4a':'#f0a83a',pulse=.5+.5*Math.sin(now*4);
+ c.fillStyle='#2a3140';if(y>=300){c.fillRect(x-7,y+20,14,FLOOR-y-20);c.fillStyle='#1b212c';rr(c,x-18,FLOOR-8,36,8,3);c.fill()}else{c.fillRect(x-3,CEIL,6,y-20-CEIL);c.fillStyle='#1b212c';rr(c,x-12,y-26,24,8,3);c.fill()}
+ c.save();c.shadowColor=col;c.shadowBlur=tm.done?10:8+pulse*14;c.fillStyle='#1f2633';rr(c,x-25,y-20,50,40,9);c.fill();c.restore();
+ c.strokeStyle=col;c.lineWidth=2.5;rr(c,x-25,y-20,50,40,9);c.stroke();
+ c.fillStyle=tm.done==='ok'?'#123b2a':tm.done==='bad'?'#3a1616':'#0e1a2b';rr(c,x-18,y-13,36,24,4);c.fill();
+ c.strokeStyle=col;c.fillStyle=col;c.lineWidth=2.5;
+ if(tm.done==='ok'){c.beginPath();c.moveTo(x-8,y-1);c.lineTo(x-2,y+5);c.lineTo(x+9,y-7);c.stroke()}
+ else if(tm.done==='bad'){c.beginPath();c.moveTo(x-7,y-8);c.lineTo(x+7,y+6);c.moveTo(x+7,y-8);c.lineTo(x-7,y+6);c.stroke()}
+ else{c.beginPath();c.arc(x,y-4,5,Math.PI,0);c.stroke();rr(c,x-7,y-3,14,10,2);c.fill()}
+ if(near&&!tm.done){const s=T('unlock');c.font='700 14px system-ui,"Microsoft JhengHei"';const tw=c.measureText(s).width+20,by=y-52-Math.sin(now*5)*3;
+  c.fillStyle='rgba(15,28,43,.9)';rr(c,x-tw/2,by,tw,26,13);c.fill();c.strokeStyle='#f0a83a';c.lineWidth=1.5;c.stroke();c.fillStyle='#fff';c.textAlign='center';c.fillText(s,x,by+18)}}
+function drawLaser(c,Lr,now){
+ const s=lz(Lr,world.t),p=Lr.k==='h'?[[Lr.x1,Lr.y],[Lr.x2,Lr.y]]:[[s.x,Lr.y1],[s.x,Lr.y2]];
+ for(const [px,py] of p){c.fillStyle='#232933';rr(c,px-7,py-7,14,14,3);c.fill();c.fillStyle=s.on?'#ff4b4b':s.warn?'#ffb04b':'#4a2424';c.beginPath();c.arc(px,py,3,0,7);c.fill()}
+ c.save();c.beginPath();c.moveTo(...p[0]);c.lineTo(...p[1]);
+ if(s.on){c.shadowColor='#ff2a2a';c.shadowBlur=16;c.strokeStyle='rgba(255,60,60,.9)';c.lineWidth=4+Math.sin(now*30)*.6;c.stroke();c.shadowBlur=0;c.strokeStyle='#ffe3e3';c.lineWidth=1.2;c.stroke()}
+ else if(s.warn&&Math.floor(now*10)%2){c.setLineDash([6,8]);c.strokeStyle='rgba(255,150,80,.7)';c.lineWidth=2;c.stroke()}
+ c.restore()}
+function drawCone(c,d,now){const ang=coneAng(d,world.t),ax=d.x,ay=d.y+12+Math.sin(now*3+d.a)*4,g=c.createRadialGradient(ax,ay,4,ax,ay,170),hot=world.spotCd>0;
+ g.addColorStop(0,hot?'rgba(255,90,70,.42)':'rgba(255,224,130,.38)');g.addColorStop(1,'rgba(255,224,130,0)');c.fillStyle=g;c.beginPath();c.moveTo(ax,ay);c.arc(ax,ay,170,ang-.3,ang+.3);c.closePath();c.fill()}
+function drawDrone(c,d,now){const st=d.stun>0,y=d.y+Math.sin(now*3+d.a)*4+(st?6:0);
+ c.save();c.translate(d.x,y);if(st)c.rotate(Math.sin(now*22)*.12);
+ c.strokeStyle='#3a4252';c.lineWidth=4;c.beginPath();c.moveTo(-24,-8);c.lineTo(24,-8);c.stroke();
+ c.fillStyle='rgba(200,210,225,.55)';for(const sx of [-24,24]){c.beginPath();c.ellipse(sx,-12,st?6:14+Math.sin(now*60)*2,2.5,0,0,7);c.fill();c.fillStyle='#2a303b';c.fillRect(sx-2,-12,4,5);c.fillStyle='rgba(200,210,225,.55)'}
+ const g=c.createLinearGradient(0,-12,0,12);g.addColorStop(0,'#6b7689');g.addColorStop(1,'#353d4c');c.fillStyle=g;rr(c,-16,-12,32,22,10);c.fill();
+ c.fillStyle='#1a1f28';c.beginPath();c.arc(0,1,7,0,7);c.fill();
+ c.save();if(!st){c.shadowColor='#ff3b2f';c.shadowBlur=12}c.fillStyle=st?'#5a6270':'#ff4d3d';c.beginPath();c.arc(0,1,4,0,7);c.fill();c.restore();
+ if(st){c.strokeStyle='#7ee0ff';c.lineWidth=2;for(let i=0;i<3;i++){const a=now*6+i*2.1;c.beginPath();c.moveTo(Math.cos(a)*10,-18+Math.sin(a)*3);c.lineTo(Math.cos(a)*16,-22+Math.sin(a)*3);c.stroke()}}
+ c.restore()}
+function drawAgent(c,a,now){
+ const w=world;if(a.inv>0&&Math.floor(a.inv*14)%2&&w.phase==='play')c.globalAlpha=.4;
+ c.fillStyle='#c9d2dc';rr(c,a.x-13,CEIL-20,26,10,3);c.fill();c.fillStyle='#3a4352';for(const s of [-8,8]){c.beginPath();c.arc(a.x+s,CEIL-12,3,0,7);c.fill()}
+ c.strokeStyle='#e8edf2';c.lineWidth=2;c.beginPath();c.moveTo(a.x,CEIL-10);c.lineTo(a.x,a.y-22);c.stroke();
+ c.save();c.translate(a.x,a.y-22);c.rotate(a.ang+(w.phase==='play'?Math.sin(now*2)*.03:Math.sin(now*9)*.1));c.translate(0,22);if(w.id!==1&&w.id!==3){c.shadowColor='rgba(220,235,255,.6)';c.shadowBlur=7}
+ const sw=Math.sin(now*6)*2.5,limp=w.phase==='fail';
+ c.lineCap='round';c.strokeStyle='#1a212c';c.lineWidth=7;
+ c.beginPath();c.moveTo(-5,7);c.lineTo(-9,17);c.lineTo(-7,27);c.moveTo(5,7);c.lineTo(10,16);c.lineTo(8,25);c.stroke();
+ c.fillStyle='#0d1118';c.beginPath();c.ellipse(-7,28,5,3,0,0,7);c.ellipse(9,26,5,3,0,0,7);c.fill();
+ c.lineWidth=6;c.beginPath();c.moveTo(-9,-14);c.lineTo(limp?-12:-19,limp?0:-5+sw);c.lineTo(limp?-12:-24,limp?12:5+sw);c.moveTo(9,-14);c.lineTo(limp?12:19,limp?0:-5-sw);c.lineTo(limp?12:24,limp?12:5-sw);c.stroke();
+ c.fillStyle='#2d3646';for(const [hx,hy] of limp?[[-12,13],[12,13]]:[[-24,6+sw],[24,6-sw]]){c.beginPath();c.arc(hx,hy,3.8,0,7);c.fill()}
+ const g=c.createLinearGradient(-11,0,11,0);g.addColorStop(0,'#141a24');g.addColorStop(.5,'#262f3f');g.addColorStop(1,'#141a24');c.fillStyle=g;rr(c,-11,-21,22,30,8);c.fill();
+ c.strokeStyle='#9aa6b5';c.lineWidth=2.5;c.beginPath();c.moveTo(-8,-20);c.lineTo(6,6);c.moveTo(8,-20);c.lineTo(-6,6);c.stroke();
+ c.fillStyle='#f0a83a';rr(c,-11,0,22,4,2);c.fill();c.strokeStyle='#dfe6ee';c.lineWidth=2;c.beginPath();c.arc(0,-7,3,0,7);c.stroke();
+ c.fillStyle='#f2d0b3';c.beginPath();c.arc(0,-31,10.5,0,7);c.fill();
+ c.fillStyle='#22262f';c.beginPath();c.arc(0,-33,11,Math.PI*1.02,Math.PI*1.98);c.lineTo(9,-34);c.quadraticCurveTo(0,-37,-9,-34);c.fill();
+ c.fillStyle='#2a2f38';rr(c,-11,-34,22,6,3);c.fill();c.save();c.shadowColor='#f0a83a';c.shadowBlur=6;c.fillStyle='#f0a83a';for(const s of [-4.6,4.6]){c.beginPath();c.arc(s,-31,3.8,0,7);c.fill()}c.restore();
+ c.fillStyle='#fff';for(const s of [-5.6,3.6]){c.beginPath();c.arc(s,-32.2,1.1,0,7);c.fill()}
+ c.strokeStyle='#b0705a';c.lineWidth=1.5;c.beginPath();if(limp)c.arc(0,-23,2.5,Math.PI*1.15,Math.PI*1.85);else c.arc(0,-26,2.5,.2,Math.PI-.2);c.stroke();
+ c.restore();c.globalAlpha=1}
+function drawHud(c,w){
+ const s=Math.ceil(w.time),txt=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),low=s<=20&&w.phase==='play';
+ c.fillStyle='rgba(8,12,20,.75)';rr(c,404,8,152,38,10);c.fill();c.strokeStyle=low?'#ff5a4a':'#3a4558';c.lineWidth=1.5;c.stroke();
+ c.font='700 22px ui-monospace,Consolas,monospace';c.textAlign='left';c.fillStyle=low&&Math.floor(performance.now()/400)%2?'#ff5a4a':low?'#ffb0a6':'#fff';c.fillText('⏱ '+txt,416,35);
+ w.terms.forEach((t,i)=>{c.fillStyle=t.done==='ok'?'#3ddc84':t.done==='bad'?'#ff5a4a':'#3a4352';rr(c,574+i*20,18,14,18,3);c.fill();if(!t.done){c.strokeStyle='#f0a83a';c.lineWidth=1;c.stroke()}})}
+function render(now){
+ const w=world,c=cx;if(!w)return;c.save();
+ if(w.shake>0&&!RM)c.translate((Math.random()-.5)*12*w.shake,(Math.random()-.5)*12*w.shake);
+ c.drawImage(bg(w.id),0,0);
+ drawHatch(c,w.map.start,false,false,now);drawHatch(c,w.map.exit,true,w.terms.every(t=>t.done),now);
+ for(const d of w.drones)if(d.stun<=0)drawCone(c,d,now);
+ for(const t of w.terms)drawTerm(c,t,now,t===w.near&&w.phase==='play');
+ for(const Lr of w.lasers)drawLaser(c,Lr,now);
+ for(const d of w.drones)drawDrone(c,d,now);
+ drawAgent(c,w.agent,now);
+ if(w.pulse>0){const a=w.agent,k=1-w.pulse/.32;c.strokeStyle=`rgba(126,224,255,${1-k})`;c.lineWidth=4;c.beginPath();c.arc(a.x,a.y-8,20+k*80,0,7);c.stroke()}
+ for(const p of w.parts){c.globalAlpha=Math.max(0,p.life/p.max);c.fillStyle=p.col;c.beginPath();if(p.kind==='coin'){c.ellipse(p.x,p.y,4*Math.abs(Math.sin(now*8+p.vx)),4,0,0,7)}else c.arc(p.x,p.y,p.r,0,7);c.fill()}c.globalAlpha=1;
+ c.font='800 18px system-ui,"Microsoft JhengHei"';c.textAlign='center';c.lineWidth=4;c.strokeStyle='rgba(10,15,25,.8)';
+ for(const x of w.texts){c.globalAlpha=Math.min(1,x.life*2);c.strokeText(x.text,x.x,x.y);c.fillStyle=x.col;c.fillText(x.text,x.x,x.y)}c.globalAlpha=1;
+ c.restore();
+ if(w.alarm>0){const g=c.createRadialGradient(480,270,200,480,270,560);g.addColorStop(0,'rgba(255,30,30,0)');g.addColorStop(1,`rgba(255,30,30,${Math.min(.55,w.alarm*.6)})`);c.fillStyle=g;c.fillRect(0,0,SW,SH)}
+ drawHud(c,w);
+ if(w.hint.t>0){c.globalAlpha=Math.min(1,w.hint.t*3);c.font='600 16px system-ui,"Microsoft JhengHei"';const tw=c.measureText(w.hint.text).width,bx=480-tw/2-26;
+  c.fillStyle='rgba(12,22,36,.9)';rr(c,bx,SH-48,tw+52,34,17);c.fill();c.strokeStyle='#f0a83a';c.lineWidth=1.5;c.stroke();
+  c.fillStyle='#f0a83a';c.beginPath();c.arc(bx+17,SH-31,9,0,7);c.fill();c.fillStyle='#1d3550';c.font='800 13px system-ui';c.textAlign='center';c.fillText('!',bx+17,SH-26);
+  c.fillStyle='#fff';c.font='600 16px system-ui,"Microsoft JhengHei"';c.textAlign='left';c.fillText(w.hint.text,bx+34,SH-25);c.globalAlpha=1}
+ if(w.banner.t>0){c.globalAlpha=Math.min(1,w.banner.t*2);c.font='800 42px system-ui,"Microsoft JhengHei"';c.textAlign='center';c.lineWidth=7;c.strokeStyle='rgba(10,15,25,.85)';c.strokeText(w.banner.text,480,250);c.fillStyle=w.banner.col;c.fillText(w.banner.text,480,250);c.globalAlpha=1}}
+
+/* ---------- loop, input, pause ---------- */
+const running=()=>el('quiz').hidden&&el('pauseBox').hidden&&el('introBox').hidden&&!document.hidden;
+function loop(ts){raf=requestAnimationFrame(loop);const now=ts/1000,dt=Math.min(.05,now-(lastT||now));lastT=now;if(!world)return;if(running())update(dt);render(now)}
+function startLoop(){cancelAnimationFrame(raf);lastT=0;raf=requestAnimationFrame(loop)}
+function stopLoop(){cancelAnimationFrame(raf);raf=0;keys.clear()}
+const KM={KeyW:'u',ArrowUp:'u',KeyS:'d',ArrowDown:'d',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r'};
+addEventListener('keydown',e=>{
+ if(!world||el('play').hidden)return;const tag=e.target.tagName;if(tag==='INPUT'||tag==='TEXTAREA')return;
+ if(!el('quiz').hidden){if(!e.repeat&&!game.answered&&/^(Digit|Numpad)[1-4]$/.test(e.code)){e.preventDefault();answer(+e.code.slice(-1)-1)}return}
+ if(!el('introBox').hidden){if(e.code==='Enter'&&!e.repeat){e.preventDefault();begin()}return}
+ if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();togglePause();return}
+ if(!el('pauseBox').hidden)return;
+ if(KM[e.code]){keys.add(KM[e.code]);e.preventDefault();return}
+ if(!e.repeat&&e.code==='KeyE'){e.preventDefault();tryHack()}
+ else if(!e.repeat&&(e.code==='KeyJ'||e.code==='Space'||e.code==='KeyK')){e.preventDefault();action()}});
+addEventListener('keyup',e=>{if(KM[e.code])keys.delete(KM[e.code])});addEventListener('blur',()=>keys.clear());
+cv.onpointerdown=()=>cv.focus();
+function openPause(){if(!world||world.phase!=='play'||!el('quiz').hidden||!el('introBox').hidden)return;keys.clear();el('pauseBox').hidden=false;el('resume').focus()}
+function togglePause(){if(el('pauseBox').hidden)openPause();else{el('pauseBox').hidden=true;cv.focus()}}
+el('resume').onclick=togglePause;el('pause').onclick=openPause;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)openPause()});
+const joy=el('joy');
+function moveJoy(e){const r=joy.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2),m=Math.max(1,Math.hypot(x,y));tv.x=x/m;tv.y=y/m;joy.firstChild.style.transform=`translate(${tv.x*32}px,${tv.y*32}px)`}
+joy.onpointerdown=e=>{joy.setPointerCapture(e.pointerId);moveJoy(e)};joy.onpointermove=e=>{if(joy.hasPointerCapture(e.pointerId))moveJoy(e)};
+joy.onpointerup=joy.onpointercancel=()=>{tv.x=tv.y=0;joy.firstChild.style.transform=''};
+el('actBtn').onpointerdown=e=>{e.preventDefault();action()};
+
+/* ---------- play flow ---------- */
 function start(id){
  if(!el('player').value.trim()){show('home');note(T('enterNameFirst'));el('player').focus();return}
- game={level:LEVELS[id-1],i:0,correct:0,answers:[],streak:0,answered:false,...START};el('msg').textContent='';show('play');hud();ask()}
-function hud(){el('hCash').textContent=money(game.cash);el('hCust').textContent=game.cust.toLocaleString('en-US');el('hRep').textContent=game.rep}
-function flash(id,v,fmt){const d=el(id);d.textContent=(v>0?'+':'-')+fmt(Math.abs(v));d.className='delta '+(v>0?'up':'down');void d.offsetWidth;d.classList.add('show')}
+ game={level:LEVELS[id-1],i:0,correct:0,answers:[],streak:0,answered:false,...START,hp:100,fail:null};
+ el('msg').textContent='';show('play');world=makeWorld(id);
+ el('quiz').hidden=true;el('pauseBox').hidden=true;el('introBox').hidden=false;drawIntro();hud();startLoop();el('go').focus()}
+function drawIntro(){const lv=game.level;el('iLevel').textContent=T('mission')(lv.id)+' · '+L(lv).framework;el('iTitle').textContent=L(lv).title;el('iText').textContent=L(lv).intro+' '+T('timeLimit')(MAPS[lv.id-1].time)}
+function begin(){if(el('introBox').hidden)return;el('introBox').hidden=true;cv.focus();banner(T('fight'),'#ffd36a');hint(T('hStart'),'start');sfx('open')}
+el('go').onclick=begin;
+function hudTime(){if(!world)return;const s=Math.ceil(world.time);el('hTime').textContent=s+' s';el('hTime').classList.toggle('low',s<=20)}
+function hud(){if(!game)return;el('hHp').textContent=game.hp;el('hpBar').style.width=game.hp+'%';el('hpBar').classList.toggle('low',game.hp<=30);
+ el('hCash').textContent=money(game.cash);el('hCust').textContent=game.cust.toLocaleString('en-US');el('hRep').textContent=game.rep;
+ if(world){el('qCount').textContent=world.terms.filter(t=>t.done).length+' / 4';hudTime()}}
+function flash(id,v,fmt){const d=el(id);d.textContent=(v>0?'+':'−')+fmt(Math.abs(v));d.className='delta '+(v>0?'up':'down');void d.offsetWidth;d.classList.add('show')}
 function ask(redraw){
  const {level,i}=game,q=L(level.q[i]);
- el('qLevel').textContent=lvName(level)+' · '+L(level).framework;el('qCount').textContent=(i+1)+' / '+level.q.length;
- el('qBar').style.width=(100*(i+(game.answered?1:0))/level.q.length)+'%';el('qText').textContent=q.s;
+ el('termTag').textContent=T('termOf')(i+1);el('qLevel').textContent=lvName(level)+' · '+L(level).framework;el('qText').textContent=q.s;
  el('streak').textContent=game.streak>=2?T('streak')(game.streak):'';
  el('opts').replaceChildren(...q.o.map((t,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML='<span class="k">'+String.fromCharCode(65+k)+'</span><span></span>';b.lastChild.textContent=t;b.onclick=()=>answer(k);return b}));
  if(redraw&&game.answered)return markAnswer(game.lastPick);
- el('feedback').hidden=true;el('next').hidden=true;el('opts').firstChild.focus()}
+ el('feedback').hidden=true;el('next').hidden=true;el('quizPanel').focus()}
 function markAnswer(k){
  const qq=game.level.q[game.i],q=L(qq),ok=k===qq.a;
  [...el('opts').children].forEach((b,j)=>{b.disabled=true;if(j===qq.a)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
  el('fbHead').textContent=ok?(game.streak>=3?T('brilliant'):T('great')):T('notQuite')(String.fromCharCode(65+qq.a));
- el('fbText').textContent=' '+q.e;el('feedback').hidden=false;
- el('next').textContent=T(game.i+1<game.level.q.length?'nextQ':'seeEnding');el('next').hidden=false}
+ el('fbText').textContent=' '+q.e+(ok?T('okBonus'):T('badPenalty'));el('feedback').hidden=false;
+ el('next').textContent=T(game.hp<=0?'seeEnding':'continue');el('next').hidden=false}
 function answer(k){
- if(game.answered)return;const ok=k===game.level.q[game.i].a,d=ok?GAIN:LOSS;
+ if(game.answered||performance.now()-quizAt<300)return;const ok=k===game.level.q[game.i].a,d=ok?GAIN:LOSS;
  game.answered=true;game.lastPick=k;game.streak=ok?game.streak+1:0;if(ok)game.correct++;game.answers.push((game.i+1)+':'+String.fromCharCode(65+k)+(ok?'✓':'✗'));
- game.cash+=d.cash;game.cust=Math.max(0,game.cust+d.cust);game.rep=Math.max(0,Math.min(100,game.rep+d.rep));hud();
- flash('dCash',d.cash,money);flash('dCust',d.cust,v=>v.toLocaleString('en-US'));flash('dRep',d.rep,v=>v);
- el('streak').textContent=game.streak>=2?T('streak')(game.streak)+'!':'';el('qBar').style.width=(100*(game.i+1)/game.level.q.length)+'%';
- markAnswer(k);el('next').focus()}
-el('next').onclick=()=>{game.i++;game.answered=false;if(game.i<game.level.q.length)ask();else finish()};
+ game.cash+=d.cash;game.cust=Math.max(0,game.cust+d.cust);game.rep=Math.max(0,Math.min(100,game.rep+d.rep));
+ if(ok){game.hp=Math.min(100,game.hp+10);world.time+=10}else{game.hp=Math.max(0,game.hp-15);world.time=Math.max(1,world.time-10)}
+ hud();flash('dCash',d.cash,money);flash('dCust',d.cust,v=>v.toLocaleString('en-US'));flash('dRep',d.rep,v=>v);flash('dHp',ok?10:-15,v=>v);flash('dTime',ok?10:-10,v=>v+' s');
+ el('streak').textContent=game.streak>=2?T('streak')(game.streak)+'!':'';sfx(ok?'right':'wrong');markAnswer(k);el('next').focus()}
+el('next').onclick=()=>{
+ const w=world,tm=w.target,ok=game.answers[game.i].endsWith('✓');el('quiz').hidden=true;tm.done=ok?'ok':'bad';game.i++;game.answered=false;w.target=null;
+ if(ok){burst(tm.x,tm.y,18,'#ffd36a',220,'coin');floatText(tm.x,tm.y-44,'+10 HP  +10 s','#7ee8a8')}
+ else{w.alarm=.9;w.shake=.3;burst(tm.x,tm.y,14,'#ff5a4a',220,'spark');floatText(tm.x,tm.y-44,'−15 HP  −10 s','#ff6b5a');sfx('alarm')}
+ hud();cv.focus();if(game.hp<=0)return fail('hp');
+ if(w.terms.every(t=>t.done)){banner(T('exitOpen'),'#7ee8a8');hint(T('hAllOpen'));sfx('open')}};
 el('quit').onclick=()=>{if(confirm(T('quitAsk'))){game=null;show('home')}};
 
 /* ---------- ending ---------- */
@@ -343,17 +688,20 @@ function scene(stars){
  '<text x="105" y="49" text-anchor="middle" style="font:700 15px Georgia,serif;fill:#1d3550">NovaCup</text><rect x="48" y="78" width="48" height="40" fill="#e6f4ed" stroke="#1d3550" stroke-width="2"/><rect x="112" y="96" width="50" height="64" fill="#1d3550"/>'+
  '<rect x="40" y="128" width="64" height="18" rx="4" fill="#1d3550"/><text x="72" y="141" text-anchor="middle" style="font:700 8px system-ui;fill:#fff">'+sign+'</text>'+
  (stars===3?'<path d="M300 30l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#f0a83a" stroke="#1d3550" stroke-width="2"/>':'')+queue+'</svg>'}
+const endOf=g=>g.fail?FAILS[g.fail]:endingFor(g.p);
 function drawEnding(){
- const g=lastGame,total=g.level.q.length,p=g.p,end=L(endingFor(p)),st=starsFor(p);
+ const g=lastGame,total=g.level.q.length,p=g.p,end=L(endOf(g)),st=starsFor(p);
  el('scene').innerHTML=scene(st);el('eLevel').textContent=lvName(g.level);el('eTitle').textContent=end.title;el('eStars').innerHTML=starHtml(st);
- el('eScore').textContent=p+'%';el('eStory').textContent=end.story+(lang==='zh'?'（'+T('correctOf')(g.correct,total)+'）':' ('+T('correctOf')(g.correct,total)+')');
+ el('eScore').textContent=p+'%';el('eStory').textContent=end.story+(lang==='zh'?'（'+T('correctOf')(g.correct,total)+'）':' ('+T('correctOf')(g.correct,total)+')')+' '+T('leftStats')(g.hp,g.timeLeft);
  el('eCash').textContent=money(g.cash);el('eCust').textContent=g.cust.toLocaleString('en-US');el('eRep').textContent=g.rep;
- el('eReview').replaceChildren(...g.level.q.map((q,i)=>{const li=document.createElement('li'),ok=g.answers[i].endsWith('✓'),s=document.createElement('span');s.className=ok?'ok':'no';s.textContent=T(ok?'correct':'missed');li.append(s,' – '+L(q).s);return li}));
+ el('eReview').replaceChildren(...g.level.q.map((q,i)=>{const li=document.createElement('li'),a=g.answers[i],ok=a.endsWith('✓'),s=document.createElement('span');s.className=ok?'ok':'no';s.textContent=T(ok?'correct':a.includes(':-')?'notReached':'missed');li.append(s,' – '+L(q).s);return li}));
 }
 async function finish(){
- const g=game,total=g.level.q.length,p=Math.round(100*g.correct/total),end=endingFor(p);game=null;lastGame={...g,p};
+ const g=game,w=world,total=g.level.q.length;if(!g)return;
+ for(let j=g.answers.length;j<total;j++)g.answers.push((j+1)+':-✗');
+ const p=Math.round(100*g.correct/total);lastGame={...g,p,timeLeft:Math.ceil(w?w.time:0)};const end=endOf(lastGame);game=null;
  drawEnding();el('eReflection').value='';el('aiText').hidden=true;el('bonusBox').hidden=true;el('aiBox').hidden=!aiOn;el('nextLevel').hidden=true;
- el('eSaved').textContent=T('saving');show('end');setBusy(true);last=null;
+ el('eSaved').textContent=T('saving');show('end');setBusy(true);last=null;sfx(g.fail?'fail':'win');
  try{last=await call('saveAttempt',{Player:el('player').value.trim(),Level:g.level.id,LevelTitle:g.level.en.title,Answers:g.answers.join(';'),Correct:g.correct,Total:total,Ending:end.en.title,Reflection:''});
   el('eSaved').textContent=T(mode==='practice'?'savedBrowser':'saved')+' · '+T('record')+' '+String(last.ID).slice(0,8);await load(true);note(T('resultSaved'))}
  catch(e){el('eSaved').textContent=T('notSaved')+(e.message||e);note(e.message||String(e))}
@@ -366,7 +714,7 @@ el('again').onclick=()=>lastGame&&start(lastGame.level.id);el('nextLevel').oncli
 /* ---------- AI Coach (local server only; the API key stays on the server) ---------- */
 el('aiCoach').onclick=async()=>{
  const g=lastGame;if(!g)return;setBusy(true);note(T('thinking'));
- try{const missed=g.level.q.map((q,i)=>({q,a:g.answers[i]})).filter(x=>x.a.endsWith('✗')).map(({q,a})=>({scenario:L(q).s,chosen:L(q).o[a.charCodeAt(a.indexOf(':')+1)-65],correct:L(q).o[q.a]}));
+ try{const missed=g.level.q.map((q,i)=>({q,a:g.answers[i]})).filter(x=>x.a.endsWith('✗')).map(({q,a})=>({scenario:L(q).s,chosen:a.includes(':-')?T('notReached'):L(q).o[a.charCodeAt(a.indexOf(':')+1)-65],correct:L(q).o[q.a]}));
   const r=await post('/api/ai/coach',{level:L(g.level).title,framework:g.level.en.framework,score:g.p,missed,lang});el('aiText').textContent=r.text;el('aiText').hidden=false;note(T('aiReady'))}
  catch(e){note(e.message||String(e))}setBusy(false)};
 el('aiBonus').onclick=async()=>{
@@ -406,11 +754,11 @@ function barChart(rows){
  for(const v of [0,50,100])s+='<line x1="'+L0+'" x2="'+(W-6)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e2dbcd"/><text x="'+(L0-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>';
  LEVELS.forEach((l,i)=>{const sc=rows.filter(r=>+r.Level===l.id).map(r=>+r.Score),x=L0+i*bw+bw*.2,w=bw*.6;
   if(sc.length){const a=Math.round(sc.reduce((p,c)=>p+c,0)/sc.length),m=Math.max(...sc);
-   s+='<rect x="'+x+'" y="'+y(a)+'" width="'+w+'" height="'+Math.max(1,y(0)-y(a))+'" fill="#1d3550" rx="4"><title>L'+l.id+': '+a+'%</title></rect>';
+   s+='<rect x="'+x+'" y="'+y(a)+'" width="'+w+'" height="'+Math.max(1,y(0)-y(a))+'" fill="#1d3550" rx="4"><title>M'+l.id+': '+a+'%</title></rect>';
    s+='<line x1="'+(x-4)+'" x2="'+(x+w+4)+'" y1="'+y(m)+'" y2="'+y(m)+'" stroke="#f0a83a" stroke-width="4" stroke-linecap="round"><title>'+m+'%</title></line>';
    s+='<text x="'+(x+w/2)+'" y="'+(y(Math.max(a,m))-8)+'" text-anchor="middle" style="fill:#1d3550;font-weight:700">'+a+'%</text>'}
   else s+='<text x="'+(x+w/2)+'" y="'+(y(0)-6)+'" text-anchor="middle">–</text>';
-  s+='<text x="'+(x+w/2)+'" y="'+(H-24)+'" text-anchor="middle" style="font-weight:600">L'+l.id+'</text><text x="'+(x+w/2)+'" y="'+(H-8)+'" text-anchor="middle">'+(sc.length?esc(T('tries')(sc.length)):'')+'</text>'});
+  s+='<text x="'+(x+w/2)+'" y="'+(H-24)+'" text-anchor="middle" style="font-weight:600">'+esc(T('mission')(l.id))+'</text><text x="'+(x+w/2)+'" y="'+(H-8)+'" text-anchor="middle">'+(sc.length?esc(T('tries')(sc.length)):'')+'</text>'});
  return s+'</svg>'}
 function lineChart(rows){
  if(!rows.length)return '<p class="hint">'+esc(T('noData'))+'</p>';
@@ -418,7 +766,7 @@ function lineChart(rows){
  let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(T('chart2'))+'">';
  for(const v of [0,50,100])s+='<line x1="'+L0+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e2dbcd"/><text x="'+(L0-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>';
  s+='<polyline fill="none" stroke="#1d3550" stroke-width="2.5" points="'+rows.map((r,i)=>x(i)+','+y(+r.Score)).join(' ')+'"/>';
- rows.forEach((r,i)=>{s+='<circle cx="'+x(i)+'" cy="'+y(+r.Score)+'" r="6" fill="#f0a83a" stroke="#1d3550" stroke-width="2"><title>'+esc(r.Player)+' · L'+r.Level+' · '+r.Score+'%</title></circle><text x="'+x(i)+'" y="'+(H-10)+'" text-anchor="middle">L'+r.Level+'</text>'});
+ rows.forEach((r,i)=>{s+='<circle cx="'+x(i)+'" cy="'+y(+r.Score)+'" r="6" fill="#f0a83a" stroke="#1d3550" stroke-width="2"><title>'+esc(r.Player)+' · M'+r.Level+' · '+r.Score+'%</title></circle><text x="'+x(i)+'" y="'+(H-10)+'" text-anchor="middle">M'+r.Level+'</text>'});
  return s+'</svg>'}
 
 detect().then(()=>{applyLang();load()});

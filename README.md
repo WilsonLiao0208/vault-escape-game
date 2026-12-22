@@ -1,31 +1,53 @@
-# Venture Quest – Business Innovation Challenge
+# 懸空密令 – Business Innovation Stealth Game
 
-Track B (AI Educational Game) final project. The player is the founder of **NovaCup**, a fictional drink startup, and leads it through five levels of business-innovation scenarios. The interface works in English and Traditional Chinese.
+Track B (AI Educational Game) final project. NovaCup, a fictional drink startup, has an Innovation Vault in lockdown. The player is **Agent Nova**. Agent Nova hangs from a ceiling cable, dodges lasers and security drones, and unlocks four terminals in each room. Each terminal asks a business-innovation question. The interface works in English and Traditional Chinese.
 
-| Level | Title | Framework |
-|---|---|---|
-| 1 | Customer Discovery | Design Thinking |
-| 2 | Business Model Design | Business Model Canvas |
-| 3 | Test and Learn | Lean Startup |
-| 4 | Find a Blue Ocean | Blue Ocean Strategy |
-| 5 | Disrupt the Market | Disruptive Innovation |
+| Mission | Title | Framework | Time limit |
+|---|---|---|---|
+| 1 | Customer Discovery | Design Thinking | 150 s |
+| 2 | Business Model Design | Business Model Canvas | 140 s |
+| 3 | Test and Learn | Lean Startup | 135 s |
+| 4 | Find a Blue Ocean | Blue Ocean Strategy | 130 s |
+| 5 | Disrupt the Market | Disruptive Innovation | 125 s |
+
+## Controls
+| Key | Action |
+|---|---|
+| W A S D or arrow keys | Move along the cable (left, right, up, down) |
+| J or Space | Stun pulse: stops nearby drones for 4 seconds |
+| E (or J next to a terminal) | Unlock a terminal and open its question |
+| 1–4 or click | Answer |
+| Esc | Pause |
+
+On a phone, use the on-screen joystick and the Action button.
+
+## Rules, warnings and hints
+- HP starts at 100. Each mission has its own time limit.
+- Laser beam: −15 HP. A blinking dashed line means the beam is about to switch on.
+- Security drone: −12 HP if touched. Drone light beam: −5 seconds if it spots you.
+- Floor sensor: −10 HP if you touch the floor.
+- Correct answer: +10 HP, +10 seconds, and more cash, customers and reputation.
+- Wrong answer: the alarm goes off, costing −15 HP and −10 seconds.
+- Unlock all four terminals, then escape through the exit hatch. If HP or time reaches zero, the mission fails ("Caught by Security" or "Out of Time"), and terminals that were not reached count as missed.
+- On-screen hints explain each warning when it first happens. Examples: "Warning: laser ahead!", "Terminal in range: press E to unlock it." and "20 seconds left – hurry!".
 
 ## Core features
-1. **Level select**: a level map with locks, stars and campaign progress. A level unlocks when the player scores at least 50% on the level before it.
-2. **Scenario questions**: four scenarios per level. Each answer changes cash, customers and reputation, builds a streak, and gets instant feedback from Coach Mia.
-3. **Ending**: an ending and stars based on the score, plus a review of every answer.
-4. **Cloud records**:
-   - Every finished level is saved as a new row in a Google Sheet (create).
+1. **Mission select**: a mission map with locks, stars and campaign progress. A mission unlocks when the player scores at least 50% on the mission before it.
+2. **Action stage**: a canvas side view with five illustrated rooms, an animated agent, lasers, drones, a timer, HP, warnings and sound effects.
+3. **Scenario questions**: four per mission, with instant feedback from Coach Mia.
+4. **Ending**: an ending and stars based on the score, plus a review of every answer.
+5. **Cloud records**:
+   - Every finished mission is saved as a new row in a Google Sheet (create).
    - The Records page lists all attempts (read).
    - Reflections can be edited later (update).
-5. **Charts**: accuracy by level (average and best) and the score trend.
-6. **AI Coach** (local server with an API key): Claude gives personal feedback on missed questions and writes an extra, unscored bonus question.
+6. **Charts**: accuracy by mission (average and best) and the score trend.
+7. **AI Coach** (local server with an API key): Claude gives personal feedback on missed questions and writes an extra, unscored bonus question.
 
 ## Files
 | File | Purpose |
 |---|---|
 | `Code.gs` | Google Apps Script back end: `setup`, `doGet`, `listAttempts`, `saveAttempt`, `updateReflection`, and `doPost` for the local server |
-| `Index.html` | The whole game: UI, question bank in both languages, and charts |
+| `Index.html` | The whole game: UI, action stage, question bank in both languages, and charts |
 | `server.js` | Local server. It serves the game, saves history to Google Apps Script (or to `data/attempts.json`), and calls Claude |
 | `.env.example` | Settings template: `ANTHROPIC_API_KEY`, `GAS_URL`, `GAS_TOKEN` |
 | `PROMPT_LOG.md` | Generative AI prompts and revision history |
@@ -46,7 +68,7 @@ Opening `Index.html` directly in a browser also works. In that case it runs in p
 5. The `/exec` URL is the online game. To let the local server save to the same sheet, put the URL in `GAS_URL` and the token in `GAS_TOKEN` in `.env`, then restart.
 
 ## Test case from the brief
-Play Level 1 and miss exactly one question (for example, answer A on question 2). Check that:
+Play Mission 1, answer three terminals correctly and miss exactly one, then escape through the exit hatch. Check that:
 - the score is 75%, with 2 stars and the ending "Growing Venture";
 - a new row appears in the Attempts sheet;
-- the Records chart shows 75% for Level 1.
+- the Records chart shows 75% for Mission 1.

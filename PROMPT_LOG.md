@@ -16,6 +16,10 @@
 | 6 | 希望也可以接到我的API KEY | Added the AI Coach (personal feedback) and the AI bonus question. Both use the Claude API on the local server. The key is read from `.env` and never sent to the browser. |
 | 7 | 遊戲要有中英文介面 | Added an EN / 中文 switch. All interface text, the 20 questions, the feedback and the endings are available in both languages. |
 | 8 | 英文要正確的 | Proofread all English text: block names as Osterwalder uses them ("Value Propositions"), articles and plurals, and awkward options (for example, "pricing below rivals"). |
+| 9 | 可以闖關的嗎也要有血量然後操作是WASD有點像一般攻擊然後人物背景要好看 | Planned an action stage with HP, W A S D movement, a basic attack and illustrated characters and rooms (see v5). |
+| 10 | 我希望可以做得有點像不可能任務那樣潛行在空中，然後也要有時間限制，然後要有一個遊戲名稱然後遊戲名稱不能英文，也可以說碰到有甚麼警示或提示 | Built an original stealth game: the agent hangs from a ceiling cable over a pressure-sensitive floor. Added a time limit per mission, the Chinese game name 懸空密令, and on-screen warnings and hints for lasers, drones, the floor sensor, low HP and low time. |
+| 11 | 繼續做下去 | Finished v5: tested all five missions in Edge (movement, floor sensor, lasers, drones, stun pulse, time-out, HP-out, saving and records), renamed the game everywhere, and updated the README. |
+| 12 | 45714幫我讀取桌面上的這個然後要報告5~10分鐘然後我希望有12頁可以放操作手冊 | Read the photo of the suggested 12-slide outline and made a 12-slide presentation with an operating manual and a page-by-page speaker script. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
@@ -33,5 +37,6 @@
 | v2 | Local server (`server.js`) that can forward the history to Apps Script (`doPost` added to `Code.gs`). Claude AI Coach and bonus question. Visual redesign: HUD, level map, stars and ending scene. Fixed locked levels being clickable. |
 | v3 | Bilingual interface (English / 繁體中文) for all text and questions. |
 | v4 | Proofread the English. Fixed the founder name being invisible (white text on white) and correct answers looking faded after a choice. |
+| v5 | Turned the quiz into an action stealth game named 懸空密令. The agent hangs from a ceiling cable (W A S D), uses a stun pulse (J / Space), unlocks terminals (E) and escapes through an exit hatch. Added HP, a time limit per mission, lasers, security drones, a floor sensor, warnings and hints, five illustrated rooms, sound effects, touch controls and two failure endings ("Caught by Security" and "Out of Time"). The cloud record format did not change. |
 
 The git history of this folder (`git log`) records the committed versions.
