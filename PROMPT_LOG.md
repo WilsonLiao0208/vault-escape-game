@@ -47,6 +47,7 @@
 | 37 | 金鑰怎麼從新部屬了 | Explained how to delete the exposed key, create a new one, put it in `.env` and restart the server. No code change. |
 | 38 | 然後特務代號也要跟大家和老師講一下要填什麼?要寫在說明李 | Added guidance for the agent name under the name box and as a highlighted section at the top of How to play: group and seat number (such as G3-07) or a nickname, the same one every time, no real name, student ID or phone number. Also added to the slides, the PDF, the speaker script and the README. |
 | 39 | 不是每組要每一個人這個班上有16個仁 | Changed the agent name guidance from group and seat number to one name per person: an English name or a nickname that no classmate uses, the same one every time. Updated the game, the slides, the PDF, the speaker script and the README. |
+| 40 | 存好了,然後代號這些幫我獨立一夜 | Restarted the local server with the new key and checked the AI Coach with one short test call. Gave the agent name its own slide (slide 10) and its own page in the PDF (section 6, with examples and common questions). |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
