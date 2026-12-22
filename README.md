@@ -21,6 +21,11 @@ Track B (AI Educational Game) final project. NovaCup, a fictional drink startup,
 
 On a phone, use the on-screen joystick and the Action button.
 
+## AR mode
+Press **AR: off** under the game to switch it on. The game asks for camera access and shows the live camera view as the background of the vault, so the lasers, drones and terminals float over your real room. The rules and scoring do not change, and the camera image is not saved or sent anywhere. Press the button again, or leave the mission, to turn the camera off.
+
+Browsers only allow the camera on a secure page: `http://localhost` on the same computer, or an `https://` address. A phone that opens the game through the computer's network address (`http://192.168.x.x:3220`) cannot use AR mode unless the game is served over HTTPS.
+
 ## Rules, warnings and hints
 - HP starts at 100. Each mission has its own time limit.
 - Laser beam: −15 HP. A blinking dashed line means the beam is about to switch on.

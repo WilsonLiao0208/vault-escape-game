@@ -33,7 +33,7 @@ h2{margin:0 0 10px;font:700 26px Georgia,"Microsoft JhengHei",serif}h3{margin:0 
 .delta{position:absolute;right:10px;top:6px;font-weight:700;font-size:14px;font-style:normal;opacity:0}.delta.up{color:var(--ok)}.delta.down{color:var(--bad)}
 .delta.show{animation:pop 1.1s ease-out}@keyframes pop{0%{opacity:0;transform:translateY(6px)}20%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
 .stage{position:relative;margin-top:12px;border-radius:var(--r);overflow:hidden;background:#0f1724;aspect-ratio:16/9;box-shadow:0 12px 34px #1d355033}
-#stage{display:block;width:100%;height:100%;outline:none}#stage:focus-visible{box-shadow:inset 0 0 0 3px var(--accent)}
+#stage{position:relative;display:block;width:100%;height:100%;outline:none}#arCam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.stage.ar{background:#000}#stage:focus-visible{box-shadow:inset 0 0 0 3px var(--accent)}
 .overlay{position:absolute;inset:0;display:grid;place-items:center;background:#0b1422c4;padding:14px;overflow:auto;z-index:3}
 .panel{background:var(--card);border-radius:var(--r);padding:18px 22px;max-width:660px;width:100%;box-shadow:0 20px 50px #0008;animation:rise .25s ease-out;outline:none}@keyframes rise{from{transform:translateY(14px);opacity:0}}
 .panel h2{margin:2px 0 6px}.tag{display:inline-block;background:var(--accent2);color:#6b4510;border-radius:999px;padding:2px 12px;font-weight:700;font-size:13px}
@@ -96,6 +96,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   <div class="hudItem"><span data-t="reputation"></span><b id="hRep"></b><em class="delta" id="dRep"></em></div>
  </div>
  <div class="stage">
+  <video id="arCam" playsinline muted hidden></video>
   <canvas id="stage" width="960" height="540" tabindex="0" role="img"></canvas>
   <div class="overlay" id="introBox" hidden><div class="panel">
    <span class="tag" id="iLevel"></span><h2 id="iTitle"></h2><p id="iText" style="margin:0 0 6px"></p><p class="hint" data-t="introHelp" style="margin:0"></p>
@@ -116,7 +117,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   <div class="overlay" id="pauseBox" hidden><div class="panel" style="max-width:440px;text-align:center"><h2 data-t="paused"></h2><p class="hint" data-t="controls"></p><button type="button" class="accent" id="resume" data-t="resume"></button></div></div>
   <div class="touch"><div class="joy" id="joy"><i></i></div><button type="button" class="act accent" id="actBtn" data-t="attackBtn"></button></div>
  </div>
- <div class="controlsRow"><span class="hint" data-t="controls"></span><div class="row"><button type="button" class="ghost" id="pause" data-t="pause"></button><button type="button" class="ghost" id="mute"></button><button type="button" class="ghost" id="quit" data-t="quit"></button></div></div>
+ <div class="controlsRow"><span class="hint" data-t="controls"></span><div class="row"><button type="button" class="ghost" id="pause" data-t="pause"></button><button type="button" class="ghost" id="arBtn" aria-pressed="false"></button><button type="button" class="ghost" id="mute"></button><button type="button" class="ghost" id="quit" data-t="quit"></button></div></div>
 </section>
 
 <section id="end" hidden>
@@ -183,7 +184,7 @@ en:{tagline:'BUSINESS INNOVATION STEALTH GAME',navPlay:'Play',navRecords:'Record
  thDate:'Date',thPlayer:'Player',thLevel:'Mission',thScore:'Score',thEnding:'Ending',thAnswers:'Answers',edit:'Edit',
  modeCloud:'History: Google Sheet',modeServerGas:'History: Google Sheet (via local server)',modeServerFile:'History: local file',modePractice:'History: this browser',
  lbCloud:'Cloud',lbServer:'Local server',lbPractice:'Practice',
- mission:n=>'Mission '+n,timeLimit:s=>'Time limit: '+s+' seconds.',go:'Start mission',pause:'Pause',resume:'Resume',paused:'Paused',soundOn:'Sound: on',soundOff:'Sound: off',attackBtn:'Action',
+ mission:n=>'Mission '+n,timeLimit:s=>'Time limit: '+s+' seconds.',go:'Start mission',pause:'Pause',resume:'Resume',paused:'Paused',soundOn:'Sound: on',soundOff:'Sound: off',arOn:'AR: on',arOff:'AR: off',arStart:'AR mode: the camera view is now the vault. Same rules apply.',arNo:'This browser cannot open a camera. AR mode needs a browser with camera access over localhost or HTTPS.',arDenied:'Camera access was blocked or no camera was found, so AR mode stays off.',attackBtn:'Action',
  introHelp:'Hang from the ceiling cable, unlock all four terminals, then escape through the exit hatch. Lasers, security drones and the floor sensor cost HP. If your HP or time runs out, the mission fails.',
  kMove:'Move along the cable (or use the arrow keys)',kPulse:'Stun pulse – stops nearby drones for 4 seconds',kHack:'Unlock a terminal (J also works next to a terminal)',kPause:'Pause',
  controls:'Move: W A S D or arrow keys · Stun pulse: J or Space · Unlock: E · Answer: 1–4 · Pause: Esc',
@@ -218,7 +219,7 @@ zh:{tagline:'商務創新潛行遊戲',navPlay:'開始遊戲',navRecords:'紀錄
  thDate:'日期',thPlayer:'玩家',thLevel:'任務',thScore:'分數',thEnding:'結局',thAnswers:'作答',edit:'修改',
  modeCloud:'紀錄：Google Sheet',modeServerGas:'紀錄：Google Sheet（經本機伺服器）',modeServerFile:'紀錄：本機檔案',modePractice:'紀錄：這個瀏覽器',
  lbCloud:'雲端',lbServer:'本機伺服器',lbPractice:'練習模式',
- mission:n=>'任務 '+n,timeLimit:s=>'時間限制：'+s+' 秒。',go:'開始任務',pause:'暫停',resume:'繼續',paused:'已暫停',soundOn:'音效：開',soundOff:'音效：關',attackBtn:'行動',
+ mission:n=>'任務 '+n,timeLimit:s=>'時間限制：'+s+' 秒。',go:'開始任務',pause:'暫停',resume:'繼續',paused:'已暫停',soundOn:'音效：開',soundOff:'音效：關',arOn:'AR 模式：開',arOff:'AR 模式：關',arStart:'AR 模式：鏡頭畫面就是金庫，規則不變。',arNo:'這個瀏覽器無法開啟鏡頭。AR 模式需要能使用相機的瀏覽器，並透過 localhost 或 HTTPS 開啟。',arDenied:'相機權限被拒絕或找不到相機，AR 模式維持關閉。',attackBtn:'行動',
  introHelp:'吊在天花板的鋼索上，解鎖全部四台終端機，再從出口艙門逃脫。碰到雷射、保全無人機或地板感應器都會扣血。血量或時間用完，任務就失敗。',
  kMove:'沿著鋼索移動（也可以用方向鍵）',kPulse:'電擊脈衝：讓附近的無人機停擺 4 秒',kHack:'解鎖終端機（在終端機旁按 J 也可以）',kPause:'暫停',
  controls:'移動：W A S D 或方向鍵 · 電擊脈衝：J 或空白鍵 · 解鎖：E · 作答：1–4 · 暫停：Esc',
@@ -293,6 +294,7 @@ const FAILS={
 
 /* ---------- language ---------- */
 const el=id=>document.getElementById(id);
+let arStream=null;
 let lang=localStorage.getItem('ventureQuestLang')||'en';
 const T=k=>UI[lang][k],L=x=>x[lang];
 const endingText=title=>{const e=[...ENDINGS,...Object.values(FAILS)].find(x=>x.en.title===title);return e?e[lang].title:title};
@@ -304,7 +306,7 @@ function applyLang(){
  el('steps').replaceChildren(...T('steps').map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
  el('warnList').replaceChildren(...T('warns').map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
  el('levelsList').textContent=LEVELS.map(l=>l.id+' '+L(l).framework).join(' · ');
- el('mute').textContent=T(muted?'soundOff':'soundOn');
+ el('mute').textContent=T(muted?'soundOff':'soundOn');el('arBtn').textContent=T(arStream?'arOn':'arOff');
  modePill();drawLevels();if(!el('records').hidden)drawRecords();
  if(game&&!el('quiz').hidden)ask(true);if(game&&!el('introBox').hidden)drawIntro();if(!el('end').hidden&&lastGame)drawEnding();
 }
@@ -335,7 +337,7 @@ function call(fn,arg){
 let all=[],game=null,last=null,lastGame=null,busy=false;
 el('player').value=localStorage.getItem('ventureQuestPlayer')||'';
 el('player').oninput=()=>{localStorage.setItem('ventureQuestPlayer',el('player').value.trim());drawLevels()};
-function show(v){for(const s of ['home','play','end','records','about'])el(s).hidden=s!==v;
+function show(v){if(v!=='play')arStop();for(const s of ['home','play','end','records','about'])el(s).hidden=s!==v;
  if(v!=='play'){stopLoop();world=null}
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.view===v||(v==='play'||v==='end')&&b.dataset.view==='home')));
  if(v==='records')drawRecords();if(v==='home')drawLevels();window.scrollTo(0,0)}
@@ -466,6 +468,16 @@ let actx=null,muted=localStorage.getItem('vqMute')==='1';
 const SFX={pulse:[300,900,.18,'sine',.06],stun:[900,200,.25,'square',.04],alarm:[880,440,.35,'sawtooth',.05],hack:[440,880,.15,'triangle',.06],right:[660,1320,.3,'triangle',.08],wrong:[220,110,.4,'square',.06],win:[523,1568,.7,'triangle',.08],fail:[330,80,.9,'sawtooth',.07],tick:[1200,1200,.05,'square',.025],open:[392,784,.4,'triangle',.07]};
 function sfx(k){if(muted)return;try{actx=actx||new AudioContext();const [f1,f2,d,type,v]=SFX[k],o=actx.createOscillator(),g=actx.createGain(),n=actx.currentTime;o.type=type;o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(actx.destination);o.start(n);o.stop(n+d+.02)}catch{}}
 el('mute').onclick=()=>{muted=!muted;localStorage.setItem('vqMute',muted?'1':'0');el('mute').textContent=T(muted?'soundOff':'soundOn');cv.focus()};
+// AR mode: live camera feed behind the game canvas (camera passthrough).
+function arUi(){const on=!!arStream;el('arBtn').textContent=T(on?'arOn':'arOff');el('arBtn').setAttribute('aria-pressed',String(on));el('arCam').hidden=!on;el('stage').parentElement.classList.toggle('ar',on)}
+function arStop(){if(arStream){arStream.getTracks().forEach(t=>t.stop());arStream=null;el('arCam').srcObject=null}arUi()}
+async function arStart(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alert(T('arNo'));return}
+ try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+  arStream=s;const v=el('arCam');v.srcObject=s;await v.play().catch(()=>{});arUi();if(world)hint(T('arStart'))}
+ catch(e){arStream=null;arUi();alert(T('arDenied'))}
+ cv.focus()}
+el('arBtn').onclick=()=>{arStream?arStop():arStart()};
 
 /* ---------- world ---------- */
 function makeWorld(id){const m=MAPS[id-1];return{id,map:m,t:0,time:m.time,
@@ -590,7 +602,12 @@ function drawHud(c,w){
 function render(now){
  const w=world,c=cx;if(!w)return;c.save();
  if(w.shake>0&&!RM)c.translate((Math.random()-.5)*12*w.shake,(Math.random()-.5)*12*w.shake);
- c.drawImage(bg(w.id),0,0);
+ if(arStream){c.clearRect(0,0,SW,SH);c.fillStyle='rgba(8,14,26,.28)';c.fillRect(0,0,SW,SH);
+  c.fillStyle='rgba(15,23,36,.78)';c.fillRect(0,0,SW,CEIL-10);c.fillRect(0,FLOOR,SW,SH-FLOOR);
+  c.fillStyle='#9fb0c2';c.fillRect(0,CEIL-12,SW,5);
+  c.save();c.beginPath();c.rect(0,FLOOR,SW,8);c.clip();c.fillStyle='#f0a83a';c.fillRect(0,FLOOR,SW,8);c.fillStyle='#1d3550';for(let x=-20;x<SW;x+=28){c.beginPath();c.moveTo(x,FLOOR+8);c.lineTo(x+10,FLOOR);c.lineTo(x+20,FLOOR);c.lineTo(x+10,FLOOR+8);c.fill()}c.restore();
+  c.fillStyle='rgba(15,23,36,.55)';c.fillRect(0,CEIL,WL,FLOOR-CEIL);c.fillRect(WR,CEIL,SW-WR,FLOOR-CEIL)}
+ else c.drawImage(bg(w.id),0,0);
  drawHatch(c,w.map.start,false,false,now);drawHatch(c,w.map.exit,true,w.terms.every(t=>t.done),now);
  for(const d of w.drones)if(d.stun<=0)drawCone(c,d,now);
  for(const t of w.terms)drawTerm(c,t,now,t===w.near&&w.phase==='play');

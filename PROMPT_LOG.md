@@ -20,6 +20,7 @@
 | 10 | 我希望可以做得有點像不可能任務那樣潛行在空中，然後也要有時間限制，然後要有一個遊戲名稱然後遊戲名稱不能英文，也可以說碰到有甚麼警示或提示 | Built an original stealth game: the agent hangs from a ceiling cable over a pressure-sensitive floor. Added a time limit per mission, the Chinese game name 懸空密令, and on-screen warnings and hints for lasers, drones, the floor sensor, low HP and low time. |
 | 11 | 繼續做下去 | Finished v5: tested all five missions in Edge (movement, floor sensor, lasers, drones, stun pulse, time-out, HP-out, saving and records), renamed the game everywhere, and updated the README. |
 | 12 | 45714幫我讀取桌面上的這個然後要報告5~10分鐘然後我希望有12頁可以放操作手冊 | Read the photo of the suggested 12-slide outline and made a 12-slide presentation with an operating manual and a page-by-page speaker script. |
+| 13 | 看遊戲能不能做成ar模式 | Added an AR mode: a button that puts the live camera view behind the game (camera passthrough), with a message when the camera is blocked or missing. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
@@ -38,5 +39,6 @@
 | v3 | Bilingual interface (English / 繁體中文) for all text and questions. |
 | v4 | Proofread the English. Fixed the founder name being invisible (white text on white) and correct answers looking faded after a choice. |
 | v5 | Turned the quiz into an action stealth game named 懸空密令. The agent hangs from a ceiling cable (W A S D), uses a stun pulse (J / Space), unlocks terminals (E) and escapes through an exit hatch. Added HP, a time limit per mission, lasers, security drones, a floor sensor, warnings and hints, five illustrated rooms, sound effects, touch controls and two failure endings ("Caught by Security" and "Out of Time"). The cloud record format did not change. |
+| v6 | AR mode: the live camera view replaces the room background while the game rules stay the same. The camera turns off when the player leaves the mission. |
 
 The git history of this folder (`git log`) records the committed versions.
