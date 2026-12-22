@@ -54,6 +54,7 @@
 | 44 | 那app script部屬還要放進來嗎 / 然後github我開了 / 然後遊戲有背景音樂嗎 | Explained that Apps Script is still the Google Sheet database, checked GitHub Pages, and checked sound: the game has synthesized sound effects but no background music. |
 | 45 | 好，加背景音樂,要符合這個遊戲的不能隨便亂放 | Added original background music made in the browser: a spy-noir loop for menus, a tense heist beat for missions that speeds up when time or HP is low, softer music during quiz and pause, and win or fail stings at the ending. Added a ♪ Music on/off button at the top. |
 | 46 | token我放好了 | Restarted the local server. Status now shows storage "Google Sheet", and reading the sheet works. |
+| 47 | 好，重拍截圖更新簡報跟PDF跟講稿,然後ppt應該可以[…]用本地端給網址不要用github的然後qrcode也要 | Retook the screenshots and updated the slides, PDF and presenter script to v16. The slides now give the game link from the local server and a QR code instead of the GitHub link. (Part of the prompt is left out because it names a workplace.) |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
