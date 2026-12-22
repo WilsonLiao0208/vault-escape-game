@@ -52,6 +52,8 @@
 | 42 | 那可以放在雲端嗎 / 還是我可以用本地端然後用github網址也有這個教練 | Explained that a GitHub Pages copy cannot hold the API key safely, so the AI Coach needs a server. |
 | 43 | 所以我用本地端開往只給他們連就好了 | Added `分享給同學.bat` (Cloudflare quick tunnel link), allowed https same-site requests through the link, and added a daily AI call limit (`AI_DAILY_LIMIT`, default 300). |
 | 44 | 那app script部屬還要放進來嗎 / 然後github我開了 / 然後遊戲有背景音樂嗎 | Explained that Apps Script is still the Google Sheet database, checked GitHub Pages, and checked sound: the game has synthesized sound effects but no background music. |
+| 45 | 好，加背景音樂,要符合這個遊戲的不能隨便亂放 | Added original background music made in the browser: a spy-noir loop for menus, a tense heist beat for missions that speeds up when time or HP is low, softer music during quiz and pause, and win or fail stings at the ending. Added a ♪ Music on/off button at the top. |
+| 46 | token我放好了 | Restarted the local server. Status now shows storage "Google Sheet", and reading the sheet works. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
@@ -80,5 +82,6 @@
 | v13 | Real-person agents (two cut-out photos to choose from) instead of the drawn agent and outfit options. Top button renamed to 關卡 / Missions. The drawn agent stays only as a fallback if the photos cannot load. |
 | v14 | Five real agents to choose from: black suit, climbing harness, protective suit, safety vest and helmet, sportswear. |
 | v15 | Smaller EN / 中文 switch at the top-left, vault-dial logo, header controls all the same size, ending talk scene with Coach Mia and the agent. |
+| v16 | Original background music that changes with the screen and the danger level, and a ♪ Music on/off button at the top. |
 
 The git history of this folder (`git log`) records the committed versions.

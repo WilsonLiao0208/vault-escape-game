@@ -55,6 +55,16 @@ Press **AR: off** under the game to switch it on. The game asks for camera acces
 
 Browsers only allow the camera on a secure page: `http://localhost` on the same computer, or an `https://` address. A phone that opens the game through the computer's network address (`http://192.168.x.x:3220`) cannot use AR mode unless the game is served over HTTPS.
 
+## Background music
+Original music, synthesized live in the browser (Web Audio). There are no audio files and no copyrighted songs.
+- Menus, records and How to play: a quiet spy-noir loop in D minor.
+- Mission briefing: a low pulse only. When the mission starts: a tense heist beat at 120 BPM.
+- Hurry: when time is 20 s or less, or HP is 30 or less, the beat speeds up and adds a high arpeggio.
+- Quiz and pause: the music goes softer and muffled, so the question is easy to read.
+- Ending: a short rising sting after an escape, a falling one after a fail, then a calm loop under the ending talk.
+- The **♪ Music** button at the top turns music on or off on every page (saved in the browser). The **Sound** button in a mission still controls sound effects only.
+- Browsers start sound only after the first click or key press, so the music begins then.
+
 ## Rules, warnings and hints
 - HP starts at 100. Each mission has its own time limit.
 - Laser beam: −15 HP. A blinking dashed line means the beam is about to switch on.

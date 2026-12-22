@@ -5,7 +5,7 @@
 .wrap{max-width:1080px;margin:auto;padding:20px}
 header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;padding:12px 20px}
 .brand{display:flex;align-items:center;gap:12px}.brand h1{margin:0;font:800 27px "Microsoft JhengHei","Noto Sans TC",serif;letter-spacing:4px}.brand small{display:block;font-size:11px;letter-spacing:2px;opacity:.7}
-nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:transparent;color:#fff;border:1px solid #ffffff44;height:30px;padding:0 14px;font-size:13px;line-height:1;border-radius:999px;display:inline-flex;align-items:center}nav button:hover:not([aria-current=true]){background:#ffffff14}header .pill{height:30px;padding:0 12px;font-size:13px;line-height:1}nav button[aria-current=true]{background:#fff;color:var(--ink)}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:transparent;color:#fff;border:1px solid #ffffff44;height:30px;padding:0 14px;font-size:13px;line-height:1;border-radius:999px;display:inline-flex;align-items:center}nav button:hover:not([aria-current=true]){background:#ffffff14}header .pill{height:30px;padding:0 12px;font-size:13px;line-height:1}nav button[aria-current=true]{background:#fff;color:var(--ink)}#bgmBtn{background:transparent;color:#fff;border:1px solid #ffffff44;height:30px;padding:0 12px;font-size:13px;line-height:1;border-radius:999px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}#bgmBtn:hover{background:#ffffff14}#bgmBtn[aria-pressed=false]{color:#ffffff99;border-style:dashed}
 .lang{display:flex;flex-shrink:0;align-self:center;gap:2px;height:30px;padding:2px;border:1px solid #ffffff44;border-radius:999px;margin-right:4px}.lang button{white-space:nowrap;border-radius:999px;background:transparent;color:#ffffffb0;height:24px;padding:0 10px;font-size:13px;line-height:1;display:inline-flex;align-items:center}.lang button:hover{color:#fff}.lang button[aria-pressed=true]{background:#ffffff22;color:#fff;font-weight:700}
 button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 20px;background:var(--ink);color:#fff;transition:transform .12s,background .2s}button:active:not(:disabled){transform:scale(.97)}button:disabled{opacity:.45;cursor:default}
 button.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}button.accent{background:var(--accent);color:#22180a;font-weight:600}
@@ -103,7 +103,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
  <svg class="logo" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#ffffff10" stroke="#f0a83a" stroke-width="2"/><path d="M6.5 12v5M6.5 23v5" stroke="#f0a83a" stroke-width="2.6" stroke-linecap="round"/><circle cx="21.5" cy="20" r="10" fill="none" stroke="#fff" stroke-width="2"/><path d="M21.5 10.5v3.5M21.5 26v3.5M12 20h3.5M28 20h3.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M21.5 20l4.2-4.2" stroke="#f0a83a" stroke-width="2.2" stroke-linecap="round"/><circle cx="21.5" cy="20" r="2.6" fill="#f0a83a"/></svg>
  <div><small data-t="tagline"></small><h1>金庫大逃脫</h1></div></div>
  <div class="row"><span class="pill on" id="modePill">…</span><span class="pill on" id="aiPill" hidden>AI Coach</span></div>
- <div class="row"><nav><button type="button" data-view="home" aria-current="true" data-t="navPlay"></button><button type="button" data-view="records" data-t="navRecords"></button><button type="button" data-view="about" data-t="navHow"></button></nav>
+ <div class="row"><nav><button type="button" data-view="home" aria-current="true" data-t="navPlay"></button><button type="button" data-view="records" data-t="navRecords"></button><button type="button" data-view="about" data-t="navHow"></button></nav><button type="button" id="bgmBtn" aria-pressed="true"></button>
 </div></div></header>
 <div class="wrap">
 <div id="msg" role="status" aria-live="polite"></div>
@@ -240,7 +240,7 @@ en:{tagline:'BUSINESS INNOVATION STEALTH GAME',titlePress:'Press any key or tap 
  thDate:'Date',thPlayer:'Player',thLevel:'Mission',thScore:'Score',thEnding:'Ending',thAnswers:'Answers',edit:'Edit',
  modeCloud:'History: Google Sheet',modeServerGas:'History: Google Sheet (via local server)',modeServerFile:'History: local file',modePractice:'History: this browser',
  lbCloud:'Cloud',lbServer:'Local server',lbPractice:'Practice',
- mission:n=>'Mission '+n,timeLimit:s=>'Time limit: '+s+' seconds.',go:'Start mission',pause:'Pause',resume:'Resume',paused:'Paused',soundOn:'Sound: on',soundOff:'Sound: off',arOn:'AR: on',arOff:'AR: off',arStart:'AR mode: the camera view is now the vault. Same rules apply.',arNo:'This browser cannot open a camera. AR mode needs a browser with camera access over localhost or HTTPS.',arDenied:'Camera access was blocked or no camera was found, so AR mode stays off.',attackBtn:'Action',
+ mission:n=>'Mission '+n,timeLimit:s=>'Time limit: '+s+' seconds.',go:'Start mission',pause:'Pause',resume:'Resume',paused:'Paused',soundOn:'Sound: on',soundOff:'Sound: off',musicOn:'♪ Music: on',musicOff:'♪ Music: off',arOn:'AR: on',arOff:'AR: off',arStart:'AR mode: the camera view is now the vault. Same rules apply.',arNo:'This browser cannot open a camera. AR mode needs a browser with camera access over localhost or HTTPS.',arDenied:'Camera access was blocked or no camera was found, so AR mode stays off.',attackBtn:'Action',
  introHelp:'Hang from the ceiling cable, unlock all four terminals, then escape through the exit hatch. Lasers, security drones and the floor sensor cost HP. If your HP or time runs out, the mission fails.',
  kMove:'Move along the cable (or use the arrow keys)',kPulse:'Stun pulse – stops nearby drones for 4 seconds',kHack:'Unlock a terminal (J also works next to a terminal)',kPause:'Pause',
  controls:'Move: W A S D or arrow keys · Stun pulse: J or Space · Unlock: E · Answer: 1–4 · Pause: Esc',
@@ -275,7 +275,7 @@ zh:{tagline:'商務創新潛行遊戲',titlePress:'按任意鍵或點一下開�
  thDate:'日期',thPlayer:'玩家',thLevel:'任務',thScore:'分數',thEnding:'結局',thAnswers:'作答',edit:'修改',
  modeCloud:'紀錄：Google Sheet',modeServerGas:'紀錄：Google Sheet（經本機伺服器）',modeServerFile:'紀錄：本機檔案',modePractice:'紀錄：這個瀏覽器',
  lbCloud:'雲端',lbServer:'本機伺服器',lbPractice:'練習模式',
- mission:n=>'任務 '+n,timeLimit:s=>'時間限制：'+s+' 秒。',go:'開始任務',pause:'暫停',resume:'繼續',paused:'已暫停',soundOn:'音效：開',soundOff:'音效：關',arOn:'AR 模式：開',arOff:'AR 模式：關',arStart:'AR 模式：鏡頭畫面就是金庫，規則不變。',arNo:'這個瀏覽器無法開啟鏡頭。AR 模式需要能使用相機的瀏覽器，並透過 localhost 或 HTTPS 開啟。',arDenied:'相機權限被拒絕或找不到相機，AR 模式維持關閉。',attackBtn:'行動',
+ mission:n=>'任務 '+n,timeLimit:s=>'時間限制：'+s+' 秒。',go:'開始任務',pause:'暫停',resume:'繼續',paused:'已暫停',soundOn:'音效：開',soundOff:'音效：關',musicOn:'♪ 音樂：開',musicOff:'♪ 音樂：關',arOn:'AR 模式：開',arOff:'AR 模式：關',arStart:'AR 模式：鏡頭畫面就是金庫，規則不變。',arNo:'這個瀏覽器無法開啟鏡頭。AR 模式需要能使用相機的瀏覽器，並透過 localhost 或 HTTPS 開啟。',arDenied:'相機權限被拒絕或找不到相機，AR 模式維持關閉。',attackBtn:'行動',
  introHelp:'吊在天花板的鋼索上，解鎖全部四台終端機，再從出口艙門逃脫。碰到雷射、保全無人機或地板感應器都會扣血。血量或時間用完，任務就失敗。',
  kMove:'沿著鋼索移動（也可以用方向鍵）',kPulse:'電擊脈衝：讓附近的無人機停擺 4 秒',kHack:'解鎖終端機（在終端機旁按 J 也可以）',kPause:'暫停',
  controls:'移動：W A S D 或方向鍵 · 電擊脈衝：J 或空白鍵 · 解鎖：E · 作答：1–4 · 暫停：Esc',
@@ -362,7 +362,7 @@ function applyLang(){
  el('steps').replaceChildren(...T('steps').map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
  el('warnList').replaceChildren(...T('warns').map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
  el('levelsList').textContent=LEVELS.map(l=>l.id+' '+L(l).framework).join(' · ');
- el('mute').textContent=T(muted?'soundOff':'soundOn');el('arBtn').textContent=T(arStream?'arOn':'arOff');
+ el('mute').textContent=T(muted?'soundOff':'soundOn');bgmUi();el('arBtn').textContent=T(arStream?'arOn':'arOff');
  modePill();drawLevels();buildLook();buildCast();if(!el('records').hidden)drawRecords();
  if(game&&!el('quiz').hidden)ask(true);if(game&&!el('introBox').hidden)drawIntro();if(!el('end').hidden&&lastGame)drawEnding();
 }
@@ -393,7 +393,7 @@ function call(fn,arg){
 let all=[],game=null,last=null,lastGame=null,busy=false;
 el('player').value=localStorage.getItem('ventureQuestPlayer')||'';
 el('player').oninput=()=>{localStorage.setItem('ventureQuestPlayer',el('player').value.trim());drawLevels()};
-function show(v){if(v!=='play')arStop();for(const s of ['home','play','end','records','about'])el(s).hidden=s!==v;
+function show(v){if(v!=='play')arStop();BGM.muffle(false);if(v!=='play'&&v!=='end')BGM.play('lobby');for(const s of ['home','play','end','records','about'])el(s).hidden=s!==v;
  if(v!=='play'){stopLoop();world=null}
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.view===v||(v==='play'||v==='end')&&b.dataset.view==='home')));
  if(v==='records')drawRecords();if(v==='home')drawLevels();window.scrollTo(0,0)}
@@ -533,6 +533,70 @@ let actx=null,muted=localStorage.getItem('vqMute')==='1';
 const SFX={pulse:[300,900,.18,'sine',.06],stun:[900,200,.25,'square',.04],alarm:[880,440,.35,'sawtooth',.05],hack:[440,880,.15,'triangle',.06],right:[660,1320,.3,'triangle',.08],wrong:[220,110,.4,'square',.06],win:[523,1568,.7,'triangle',.08],fail:[330,80,.9,'sawtooth',.07],tick:[1200,1200,.05,'square',.025],open:[392,784,.4,'triangle',.07]};
 function sfx(k){if(muted)return;try{actx=actx||new AudioContext();const [f1,f2,d,type,v]=SFX[k],o=actx.createOscillator(),g=actx.createGain(),n=actx.currentTime;o.type=type;o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(actx.destination);o.start(n);o.stop(n+d+.02)}catch{}}
 el('mute').onclick=()=>{muted=!muted;localStorage.setItem('vqMute',muted?'1':'0');el('mute').textContent=T(muted?'soundOff':'soundOn');cv.focus()};
+/* ---------- background music: original loops, synthesized live (no audio files, no copyrighted music) ----------
+   lobby   : quiet spy-noir lounge in D minor (menus, records, how to play)
+   mission : tense heist pulse at 120 BPM; level 0 = briefing / caught, 1 = normal, 2 = hurry (time <= 20 s or HP <= 30)
+   win/fail: a short sting, then a calm loop under the ending talk
+   Quiz and pause muffle the music so the question is easy to read. */
+let musicOn=localStorage.getItem('vqMusic')!=='0';
+const BGM=(()=>{
+ const mf=m=>440*Math.pow(2,(m-69)/12),VOL=.32;
+ const NOIR=[[38,[53,57,60,64]],[46,[50,53,57,62]],[43,[53,57,58,62]],[45,[52,55,57,61]]]; // Dm9 · Bbmaj7 · Gm9 · A7 (bass note, chord)
+ const SONGS={
+  lobby:{bpm:84,swing:.18,bars:NOIR,bass:[[0,0,6],[10,7,4]],soft:1,hat:[0,2,4,6,8,10,12,14],rim:[12],pad:1,
+   mel:[[[0,69,6],[6,72,2],[8,74,8]],[[0,77,4],[4,76,4],[8,74,8]],[[0,70,6],[6,69,2],[8,67,8]],[[0,69,8],[8,73,4],[12,76,4]]]},
+  mission:{bpm:120,bars:[[38,[62,65,69]],[38,[62,65,69]],[34,[58,62,65]],[33,[57,61,64]]],          // Dm · Dm · Bb · A
+   bass:[[0,0,1],[2,0,1],[3,0,1],[4,12,1],[6,0,1],[8,0,1],[10,0,1],[11,0,1],[12,7,1],[14,12,1]],
+   turn:[[12,3,1],[14,4,1]],kick:[0,8,10],hat:[0,2,4,6,8,10,12,14],rim:[4,12],stab:[0,6],arp:1},
+  win:{bpm:92,swing:.18,bars:[[38,[54,57,61,64]],[47,[50,54,57,62]],[43,[54,59,62,66]],[45,[52,57,61,66]]], // Dmaj9 · Bm7 · Gmaj7 · A
+   bass:[[0,0,6],[10,7,4]],soft:1,hat:[0,4,8,12],rim:[12],pad:1,
+   mel:[[[0,78,6],[6,76,2],[8,74,8]],[[0,74,4],[4,73,4],[8,71,8]],[[0,71,6],[6,74,2],[8,78,8]],[[0,76,12]]],
+   sting:[[0,62],[.1,66],[.2,69],[.3,74]]},
+  fail:{bpm:68,bars:NOIR,bass:[[0,0,14]],soft:1,pad:1,sting:[[0,69],[.24,65],[.48,62],[.72,61]]}};
+ let bus=null,flt=null,noise=null,seg=null,mood='',want='',lv=1,muf=false,next=0,step=0,bar=0,timer=0;
+ function init(){if(bus)return;bus=actx.createGain();bus.gain.value=VOL;flt=actx.createBiquadFilter();flt.type='lowpass';flt.frequency.value=16000;bus.connect(flt);flt.connect(actx.destination);
+  noise=actx.createBuffer(1,actx.sampleRate,actx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ function env(g,t,v,a,d){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
+ function tone(o_,f,t,d,type,v,cut,a){const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;let n=o;
+  if(cut){const fl=actx.createBiquadFilter();fl.type='lowpass';fl.frequency.value=cut;o.connect(fl);n=fl}n.connect(g);g.connect(o_);env(g,t,v,a||.005,d);o.start(t);o.stop(t+(a||.005)+d+.05)}
+ function bass(o_,m,t,d,soft){const f=mf(m);if(soft)return tone(o_,f,t,d*.9,'triangle',.12,700,.01);
+  const o=actx.createOscillator(),fl=actx.createBiquadFilter(),g=actx.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.Q.value=4;
+  fl.frequency.setValueAtTime(1100,t);fl.frequency.exponentialRampToValueAtTime(180,t+d);o.connect(fl);fl.connect(g);g.connect(o_);env(g,t,.08,.004,d*.95);o.start(t);o.stop(t+d+.05)}
+ function pad(o_,ch,t,d){for(const m of ch)for(const dt of [-7,7]){const o=actx.createOscillator(),fl=actx.createBiquadFilter(),g=actx.createGain();
+  o.type='sawtooth';o.frequency.value=mf(m);o.detune.value=dt;fl.type='lowpass';fl.frequency.value=850;o.connect(fl);fl.connect(g);g.connect(o_);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.008,t+d*.25);g.gain.setValueAtTime(.008,t+d*.8);g.gain.linearRampToValueAtTime(0,t+d*1.05);o.start(t);o.stop(t+d*1.1)}}
+ function kick(o_,t){const o=actx.createOscillator(),g=actx.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.16);o.connect(g);g.connect(o_);env(g,t,.15,.003,.28);o.start(t);o.stop(t+.35)}
+ function nz(o_,t,v,d,type,f,q){const s=actx.createBufferSource(),fl=actx.createBiquadFilter(),g=actx.createGain();s.buffer=noise;fl.type=type;fl.frequency.value=f;if(q)fl.Q.value=q;
+  s.connect(fl);fl.connect(g);g.connect(o_);env(g,t,v,.002,d);s.start(t,Math.random()*.5);s.stop(t+d+.05)}
+ function bell(o_,m,t,d){d=Math.min(d,1.6);tone(o_,mf(m),t,d,'sine',.05,0,.004);tone(o_,mf(m)*2,t,d*.4,'sine',.012,0,.004)}
+ function at(S,st,b,t,spb){const o_=seg,[root,ch]=S.bars[b%4],L=mood==='mission'?lv:1;if(S.swing&&st%4===2)t+=S.swing*spb*2;
+  if(st===0&&(S.pad||L===0))pad(o_,ch,t,spb*16);
+  if(mood==='mission'&&L===0){if(st%4===0)bass(o_,root,t,spb*3);return}
+  const bl=S.turn&&b%4===3?S.bass.filter(x=>x[0]<12).concat(S.turn):S.bass;
+  for(const [s,o,l] of bl)if(s===st)bass(o_,root+o,t,spb*l,S.soft);
+  if(S.kick&&S.kick.includes(st))kick(o_,t);
+  if(S.hat&&(S.hat.includes(st)||L>1&&st%2))nz(o_,t,st%4===2?.03:.018,.035,'highpass',7500);
+  if(S.rim&&S.rim.includes(st))nz(o_,t,.045,.07,'bandpass',1900,1.6);
+  if(S.stab&&S.stab.includes(st))for(const m of ch)tone(o_,mf(m),t,spb*1.6,'sawtooth',.022,1800);
+  if(S.arp&&L>1)tone(o_,mf(ch[[0,1,2,1][st%4]]+12),t,spb*.9,'square',.012,2600);
+  if(S.mel&&Math.floor(b/4)%2===0)for(const [s,m,l] of S.mel[b%4])if(s===st)bell(o_,m,t,spb*l)}
+ function sched(){const S=SONGS[mood];if(!S||!seg)return;const now=actx.currentTime;if(next<now)next=now+.03;
+  while(next<now+.15){const spb=60/(S.bpm+(mood==='mission'&&lv>1?12:0))/4;at(S,step,bar,next,spb);next+=spb;if(++step===16){step=0;bar++}}}
+ function fadeOut(){if(seg){const s=seg,now=actx.currentTime;s.gain.cancelScheduledValues(now);s.gain.setTargetAtTime(0,now,.15);setTimeout(()=>s.disconnect(),5000)}seg=null;mood=''}
+ function startMood(m){const S=SONGS[m],now=actx.currentTime;mood=m;step=0;bar=0;next=now+.1;
+  seg=actx.createGain();seg.gain.value=0;seg.connect(bus);seg.gain.setTargetAtTime(1,now,.25);
+  if(S.sting){for(const [dt,n] of S.sting)bell(seg,n,now+.15+dt,1.4);next=now+1.6}}
+ function sync(){if(!actx||!want||!musicOn){fadeOut();clearInterval(timer);timer=0;return}
+  init();if(actx.state==='suspended'&&!document.hidden)actx.resume();if(!timer)timer=setInterval(sched,25);
+  if(want!==mood){fadeOut();startMood(want)}}
+ function unlock(){removeEventListener('pointerdown',unlock,true);removeEventListener('keydown',unlock,true);try{actx=actx||new AudioContext();sync()}catch{}}
+ addEventListener('pointerdown',unlock,true);addEventListener('keydown',unlock,true);
+ return{play(m){want=m;sync()},level(n){lv=n},sync,
+  muffle(on){if(on===muf)return;muf=on;if(!bus)return;const now=actx.currentTime;flt.frequency.setTargetAtTime(on?650:16000,now,.08);bus.gain.setTargetAtTime(on?VOL*.55:VOL,now,.1)}}
+})();
+BGM.play('lobby');
+function bgmUi(){const b=el('bgmBtn');b.textContent=T(musicOn?'musicOn':'musicOff');b.setAttribute('aria-pressed',String(musicOn))}
+el('bgmBtn').onclick=()=>{musicOn=!musicOn;localStorage.setItem('vqMusic',musicOn?'1':'0');bgmUi();BGM.sync()};
 // AR mode: live camera feed behind the game canvas (camera passthrough).
 function arUi(){const on=!!arStream;el('arBtn').textContent=T(on?'arOn':'arOff');el('arBtn').setAttribute('aria-pressed',String(on));el('arCam').hidden=!on;el('stage').parentElement.classList.toggle('ar',on)}
 function arStop(){if(arStream){arStream.getTracks().forEach(t=>t.stop());arStream=null;el('arCam').srcObject=null}arUi()}
@@ -587,6 +651,7 @@ function update(dt){
   if(dist<34&&a.inv<=0)hurt(12,T('hDrone'),d);
   if(dist<150)hint(T('hDroneNear'),'drone');
   if(w.spotCd<=0&&inCone(d,a.x,a.y-8,w.t)){w.spotCd=2.5;w.time=Math.max(.5,w.time-5);hudTime();floatText(a.x,a.y-60,'−5 s','#ffd36a');flash('dTime',-5,v=>v+' s');hint(T('hSpotted'));w.alarm=.35;sfx('alarm')}}
+ BGM.level(w.time<=20||game.hp<=30?2:1);
  w.near=w.terms.find(t=>!t.done&&Math.hypot(t.x-a.x,t.y-a.y)<62)||null;if(w.near)hint(T('hTerm'),'term');
  if(w.terms.every(t=>t.done)&&Math.abs(a.x-w.map.exit)<44&&a.y<CEIL+86){w.phase='escape';w.phaseT=0;sfx('win');banner(T('escaped'),'#7ee8a8')}}
 function hurt(n,msg,src,s){
@@ -594,7 +659,7 @@ function hurt(n,msg,src,s){
  if(src===null)a.vy=-260;else if(src.k==='h')a.vy=(a.y-8>src.y?1:-1)*280;else if(src.k==='v')a.vx=(a.x>s.x?1:-1)*300;else{const dx=a.x-src.x,dy=a.y-8-src.y,m=Math.hypot(dx,dy)||1;a.vx=dx/m*300;a.vy=dy/m*300}
  floatText(a.x,a.y-64,'−'+n+' HP','#ff6b5a');flash('dHp',-n,v=>v);hint(msg);hud();
  if(game.hp<=0)return fail('hp');if(game.hp<=30)hint(T('hLowHp'),'lowhp')}
-function fail(kind){const w=world;if(w.phase!=='play')return;game.fail=kind;w.phase='fail';w.phaseT=0;w.alarm=1.5;banner(T(kind==='hp'?'caught':'timeUp'),'#ff6b5a');sfx('fail')}
+function fail(kind){const w=world;if(w.phase!=='play')return;game.fail=kind;w.phase='fail';w.phaseT=0;w.alarm=1.5;banner(T(kind==='hp'?'caught':'timeUp'),'#ff6b5a');sfx('fail');BGM.level(0)}
 function action(){const w=world;if(!w||w.phase!=='play'||!running())return;if(w.near)return hack(w.near);
  const a=w.agent;if(a.cd>0)return;a.cd=.6;w.pulse=.32;sfx('pulse');let hit=0;
  for(const d of w.drones)if(d.stun<=0&&Math.hypot(d.x-a.x,d.y-(a.y-8))<100){d.stun=4;hit++;burst(d.x,d.y,14,'#7ee0ff',200,'spark')}
@@ -841,7 +906,7 @@ function render(now){
 
 /* ---------- loop, input, pause ---------- */
 const running=()=>el('quiz').hidden&&el('pauseBox').hidden&&el('introBox').hidden&&!document.hidden;
-function loop(ts){raf=requestAnimationFrame(loop);const now=ts/1000,dt=Math.min(.05,now-(lastT||now));lastT=now;if(!world)return;if(running())update(dt);render(now)}
+function loop(ts){raf=requestAnimationFrame(loop);const now=ts/1000,dt=Math.min(.05,now-(lastT||now));lastT=now;if(!world)return;if(running())update(dt);BGM.muffle(!el('quiz').hidden||!el('pauseBox').hidden);render(now)}
 function startLoop(){cancelAnimationFrame(raf);lastT=0;raf=requestAnimationFrame(loop)}
 function stopLoop(){cancelAnimationFrame(raf);raf=0;keys.clear()}
 const KM={KeyW:'u',ArrowUp:'u',KeyS:'d',ArrowDown:'d',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r'};
@@ -859,7 +924,7 @@ cv.onpointerdown=()=>cv.focus();
 function openPause(){if(!world||world.phase!=='play'||!el('quiz').hidden||!el('introBox').hidden)return;keys.clear();el('pauseBox').hidden=false;el('resume').focus()}
 function togglePause(){if(el('pauseBox').hidden)openPause();else{el('pauseBox').hidden=true;cv.focus()}}
 el('resume').onclick=togglePause;el('pause').onclick=openPause;
-document.addEventListener('visibilitychange',()=>{if(document.hidden)openPause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)openPause();if(actx)document.hidden?actx.suspend():actx.resume()});
 const joy=el('joy');
 function moveJoy(e){const r=joy.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2),m=Math.max(1,Math.hypot(x,y));tv.x=x/m;tv.y=y/m;joy.firstChild.style.transform=`translate(${tv.x*32}px,${tv.y*32}px)`}
 joy.onpointerdown=e=>{joy.setPointerCapture(e.pointerId);moveJoy(e)};joy.onpointermove=e=>{if(joy.hasPointerCapture(e.pointerId))moveJoy(e)};
@@ -870,10 +935,10 @@ el('actBtn').onpointerdown=e=>{e.preventDefault();action()};
 function start(id){
  if(!el('player').value.trim()){show('home');note(T('enterNameFirst'));el('player').focus();return}
  game={level:LEVELS[id-1],i:0,correct:0,answers:[],streak:0,answered:false,...START,hp:100,fail:null};
- el('msg').textContent='';show('play');world=makeWorld(id);
+ el('msg').textContent='';show('play');world=makeWorld(id);BGM.play('mission');BGM.level(0);
  el('quiz').hidden=true;el('pauseBox').hidden=true;el('introBox').hidden=false;drawIntro();hud();startLoop();el('go').focus()}
 function drawIntro(){const lv=game.level;el('iLevel').textContent=T('mission')(lv.id)+' · '+L(lv).framework;el('iTitle').textContent=L(lv).title;el('iText').textContent=L(lv).intro+' '+T('timeLimit')(MAPS[lv.id-1].time)}
-function begin(){if(el('introBox').hidden)return;el('introBox').hidden=true;cv.focus();banner(T('fight'),'#ffd36a');hint(T('hStart'),'start');sfx('open')}
+function begin(){if(el('introBox').hidden)return;el('introBox').hidden=true;BGM.level(1);cv.focus();banner(T('fight'),'#ffd36a');hint(T('hStart'),'start');sfx('open')}
 el('go').onclick=begin;
 function hudTime(){if(!world)return;const s=Math.ceil(world.time);el('hTime').textContent=s+' s';el('hTime').classList.toggle('low',s<=20)}
 function hud(){if(!game)return;el('hHp').textContent=game.hp;el('hpBar').style.width=game.hp+'%';el('hpBar').classList.toggle('low',game.hp<=30);
@@ -956,7 +1021,7 @@ async function finish(){
  for(let j=g.answers.length;j<total;j++)g.answers.push((j+1)+':-✗');
  const p=Math.round(100*g.correct/total);lastGame={...g,p,timeLeft:Math.ceil(w?w.time:0)};const end=endOf(lastGame);game=null;
  drawEnding();el('eReflection').value='';el('aiText').hidden=true;el('bonusBox').hidden=true;el('aiBox').hidden=!aiOn;el('nextLevel').hidden=true;
- el('eSaved').textContent=T('saving');show('end');setBusy(true);last=null;sfx(g.fail?'fail':'win');
+ el('eSaved').textContent=T('saving');show('end');setBusy(true);last=null;BGM.play(g.fail?'fail':'win');
  try{last=await call('saveAttempt',{Player:el('player').value.trim(),Level:g.level.id,LevelTitle:g.level.en.title,Answers:g.answers.join(';'),Correct:g.correct,Total:total,Ending:end.en.title,Reflection:''});
   el('eSaved').textContent=T(mode==='practice'?'savedBrowser':'saved')+' · '+T('record')+' '+String(last.ID).slice(0,8);await load(true);note(T('resultSaved'))}
  catch(e){el('eSaved').textContent=T('notSaved')+(e.message||e);note(e.message||String(e))}
