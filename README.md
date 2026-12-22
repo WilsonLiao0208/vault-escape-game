@@ -39,6 +39,10 @@ The room photo moves slightly with the agent, the mouse and the phone's tilt (pa
 
 The agent is a real person cut out of a photo. Pick one of five agents in 選擇特務 / Choose your agent; each wears different clothes: A black suit, B climbing harness, C protective suit, D safety vest and helmet, E sportswear. The choice is saved in the browser. (Older versions used a drawn agent with outfit options; that drawing is now only a fallback.)
 
+## Ending talk
+
+When a mission ends, the ending screen shows the mission room with your agent on the cable and Coach Mia (a cut-out of Pexels photo 9304682). They talk in three short lines; click **Next** to go on, and **Replay** to hear it again. What they say depends on the result: 100%, 75% or more, 50% or more, below 50%, caught by security, or out of time. The lines use your agent name, the mission's framework and your score. This works without an API key; the optional AI Coach feedback below still needs one.
+
 ## Agent look (old, fallback)
 On the home page, choose Agent Nova's outfit (stealth suit, classic suit, lab coat, leather jacket or neon tech suit), hair style, hair colour, skin tone and accessory, or press **Random look**. The preview updates at once, the choice is saved in the browser, and it does not change the score or the cloud record.
 

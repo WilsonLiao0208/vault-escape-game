@@ -42,6 +42,8 @@
 | 32 | 這中英文切換要改上面可以放在左上角然後小點不燃太醜了,然後第二個截圖能不能改號看一點圖也太醜了 | Moved the EN / 中文 switch to the top-left of the header and made it smaller. Replaced the cartoon figure in the logo with a vault-dial icon. Fixed a rare error in the moving title background. |
 | 33 | 好，重拍截圖更新簡報跟PDF然後結局會有對話嗎 | Retook the screenshots with the new header and rebuilt the slides and the PDF. Explained what the ending screen shows. |
 | 34 | (an API key pasted into the chat; removed from this log) | Did not use or store the key. Asked the user to revoke it and enter a new one only in `.env` through the setup file. |
+| 35 | 好，結局改成真人對話場景 | Replaced the drawn NovaCup shop on the ending screen with a talk scene: the mission room photo, the chosen agent and Coach Mia (photo cut-out), three lines that change with the result, Next and Replay buttons, typing effect (off with reduced motion). Retook the screenshots and updated the slides and the PDF. |
+| 36 | 這框框也要小一點太大也不耗看因為你看文字然後又有一大一小這樣不好看,能不能統一 | Made the header controls one size: the language switch, the history pill and the three navigation buttons are all 30 px pills with 13 px text. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
@@ -69,5 +71,6 @@
 | v12 | Animated title screen and a moving background on the home page mission card (room photos pan, zoom and fade; lasers and a drone move). Reduced motion shows a still frame. |
 | v13 | Real-person agents (two cut-out photos to choose from) instead of the drawn agent and outfit options. Top button renamed to 關卡 / Missions. The drawn agent stays only as a fallback if the photos cannot load. |
 | v14 | Five real agents to choose from: black suit, climbing harness, protective suit, safety vest and helmet, sportswear. |
+| v15 | Smaller EN / 中文 switch at the top-left, vault-dial logo, header controls all the same size, ending talk scene with Coach Mia and the agent. |
 
 The git history of this folder (`git log`) records the committed versions.
