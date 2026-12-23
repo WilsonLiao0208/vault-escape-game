@@ -75,6 +75,7 @@
 | 65 | 所以現在遊戲還要更新嗎 | Explained that the local game already runs v18, but the Apps Script copy still needs the new Code.gs (level 6 is checked there, also for saves from the local server) and Index.html, then a new version of the same deployment so the URL stays the same. |
 | 66 | apitoken還要換嗎 | Checked (without showing any values): the Claude API key and GAS_TOKEN in .env are filled in. The Apps Script token lives in Script Properties, and setup only creates it when it is missing, so re-pasting Code.gs and deploying a new version keeps the same token. Nothing needs to change. |
 | 67 | Code.gs跟Index貼好了也部署了[新網址]這是新的然後token有換了 | Put the new Apps Script URL in .env (the new token was already saved there), restarted the local server, and checked that it reads the Google Sheet with the new URL and token. |
+| 68 | 好，送一筆測試 | With approval, sent one Mission 6 test record (player "Test", 3 of 4 correct) through the local server. Apps Script accepted level 6 and the Records list read it back (75%). The user can delete that row from the Sheet later. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
