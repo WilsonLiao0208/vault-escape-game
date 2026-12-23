@@ -74,6 +74,7 @@
 | 64 | 好，重拍截圖更新簡報跟PDF | Retook the screenshots on a separate test server with test data (Time Freeze in use, a quiz with the power-up message, the ending with new badges, six-mission charts, the mission map with badges, the class leaderboard) and rebuilt both decks and the PDF with them. |
 | 65 | 所以現在遊戲還要更新嗎 | Explained that the local game already runs v18, but the Apps Script copy still needs the new Code.gs (level 6 is checked there, also for saves from the local server) and Index.html, then a new version of the same deployment so the URL stays the same. |
 | 66 | apitoken還要換嗎 | Checked (without showing any values): the Claude API key and GAS_TOKEN in .env are filled in. The Apps Script token lives in Script Properties, and setup only creates it when it is missing, so re-pasting Code.gs and deploying a new version keeps the same token. Nothing needs to change. |
+| 67 | Code.gs跟Index貼好了也部署了[新網址]這是新的然後token有換了 | Put the new Apps Script URL in .env (the new token was already saved there), restarted the local server, and checked that it reads the Google Sheet with the new URL and token. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
