@@ -69,6 +69,7 @@
 | 59 | 現在ppt也要有英文因為要用英文報告所以講稿也要然後我看講稿有github我不是拿掉了嗎?我用本地端 | Made an English version of the 13 slides with the same design, and an English presenter script with the Chinese meaning under each paragraph and an English Q&A (about 10 minutes with the demo). Removed the GitHub link from the Chinese script and the guide PDF; both now say the game runs locally. share_qr.py now writes the share link and QR code into both decks. |
 | 60 | 英文要正確 | Checked the English on every slide, in the speaker notes and in the Q&A for grammar and natural wording, and fixed lines that wrapped badly. |
 | 61 | 然後遊戲登出之後為甚麼會繼續應該是要輸樹姓名這樣殘能知道每個人進度在哪八 | The agent name was saved in the browser, so the next person on the same computer continued as the last player. Now the name lasts only while the tab is open, the old saved name is cleared, and a Log out button next to the name box clears it so the next player types their own name. |
+| 62 | 那還可以加甚麼?遊戲可以變得有趣 | Suggested features that make the game more fun and still tie to learning (class leaderboard, badges, shuffled questions, power-ups, a final mixed mission), with a recommendation of which to build first. No code changed yet. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
