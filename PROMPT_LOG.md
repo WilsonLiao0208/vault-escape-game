@@ -63,6 +63,7 @@
 | 53 | 然後apiket也接上了八 / 那ppt的內容都有包含道嗎 | Restarted the local server and checked the API key with a model lookup. Checked the 13 slides against the teacher's 12-slide outline and the minimum requirements, and updated the prompt count on slide 5 to 53. |
 | 54 | 要從0開始嗎 | Checked that there are no older local records to move: the Google Sheet and data/ are both empty, so every player starts from Mission 1. |
 | 55 | （截圖：簡報第 2 頁 d = 0.29、d = 0.36）這個是甚麼 | Explained the effect sizes from Wouters et al. (2013) on slide 2: what Cohen's d means and how to say it in the talk. |
+| 56 | 然後這個跟商務智慧有關係嗎 / 我是說遊戲 | Explained that the game teaches business innovation frameworks (the topic chosen at the start), and that its link to business intelligence is the data part: cloud records, charts and data-driven teaching. Offered a business intelligence mission as an option. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
