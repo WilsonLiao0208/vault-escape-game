@@ -62,6 +62,7 @@
 | 52 | 改好了，我直接給你一個新的 …/exec | Checked the new web app: the tab title is 金庫大逃脫, the page is the v16 game, and it reads the sheet with the same token. Pointed the local server at it. |
 | 53 | 然後apiket也接上了八 / 那ppt的內容都有包含道嗎 | Restarted the local server and checked the API key with a model lookup. Checked the 13 slides against the teacher's 12-slide outline and the minimum requirements, and updated the prompt count on slide 5 to 53. |
 | 54 | 要從0開始嗎 | Checked that there are no older local records to move: the Google Sheet and data/ are both empty, so every player starts from Mission 1. |
+| 55 | （截圖：簡報第 2 頁 d = 0.29、d = 0.36）這個是甚麼 | Explained the effect sizes from Wouters et al. (2013) on slide 2: what Cohen's d means and how to say it in the talk. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
