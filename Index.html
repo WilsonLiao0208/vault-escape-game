@@ -17,7 +17,7 @@ h2{margin:0 0 10px;font:700 26px Georgia,"Microsoft JhengHei",serif}h3{margin:0 
 #msg{min-height:22px;font-weight:600;color:var(--ink2);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px;font-size:13px;background:#ffffff1f}.pill.on{background:var(--accent);color:#22180a}
 .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;background:linear-gradient(135deg,#1d3550,#14243a);color:#fff;border:0;position:relative;overflow:hidden}
-.hero .hint{color:#c9d4de}.hero input{border-color:transparent;color:var(--ink)}
+.hero .hint{color:#c9d4de}.hero input{border-color:transparent;color:var(--ink)}.hero #logout{padding:8px 14px;font-size:14px;background:transparent;color:#fff;border-color:#ffffff88}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi{background:#ffffff14;border-radius:12px;padding:12px;text-align:center}.kpi b{display:block;font:700 28px Georgia,serif;color:var(--accent)}.kpi span{font-size:12px;letter-spacing:1px;opacity:.8}
 .meter{height:10px;background:#00000014;border-radius:5px;overflow:hidden}.hero .meter{background:#ffffff22}.meter i{display:block;height:100%;background:var(--accent);transition:width .5s}
 .map{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:8px}
@@ -111,7 +111,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <section id="home">
  <div class="card hero"><div>
   <h2 data-t="heroTitle"></h2><p class="hint" data-t="heroText"></p>
-  <div class="row" style="margin-top:14px"><label for="player"><strong data-t="founderName"></strong></label><input id="player" maxlength="40" autocomplete="off"></div>
+  <div class="row" style="margin-top:14px"><label for="player"><strong data-t="founderName"></strong></label><input id="player" maxlength="40" autocomplete="off"><button type="button" class="ghost" id="logout" data-t="logout" hidden></button></div>
   <p class="hint" data-t="nameHint" style="margin:8px 0 0;font-size:13px"></p>
  </div><div>
   <div class="kpis"><div class="kpi"><b id="kCleared">0/5</b><span data-t="kCleared"></span></div><div class="kpi"><b id="kStars">0</b><span data-t="kStars"></span></div><div class="kpi"><b id="kBest">–</b><span data-t="kBest"></span></div></div>
@@ -227,7 +227,7 @@ en:{tagline:'BUSINESS INNOVATION STEALTH GAME',titlePress:'Press any key or tap 
  best:b=>'Best: '+b+'%',ready:'Ready',lockedNeed:n=>'Score 50% in mission '+n+' to unlock',start:'Start',replay:'Replay',
  hp:'HP',time:'TIME',files:'TERMINALS',cash:'CASH',customers:'CUSTOMERS',reputation:'REPUTATION',quit:'Abort mission',
  streak:n=>'Streak ×'+n,great:'Great call!',brilliant:'Brilliant – three in a row!',notQuite:k=>'Not quite – the best answer is '+k+'.',seeEnding:'See the ending',continue:'Continue the mission',
- leave:'Leave this mission? Your answers will not be saved.',quitAsk:'Abort this mission? Your answers will not be saved.',enterNameFirst:'Enter an agent name first.',
+ leave:'Leave this mission? Your answers will not be saved.',quitAsk:'Abort this mission? Your answers will not be saved.',enterNameFirst:'Enter an agent name first.',logout:'Log out',loggedOut:'Logged out. The next player types their own agent name.',
  correctOf:(c,t)=>c+' of '+t+' correct',yourAnswers:'Your answers',correct:'Correct',missed:'Missed',notReached:'Not reached',
  saving:'Saving your result…',savedBrowser:'Saved in this browser',saved:'Saved',record:'record',notSaved:'Not saved: ',resultSaved:'Result saved.',
  aiTitle:'Coach Mia (AI)',aiHint:'Personal feedback and an extra practice question written by Claude. Bonus questions are not scored.',aiCoach:'Get AI feedback',aiBonus:'AI bonus question',
@@ -262,7 +262,7 @@ zh:{tagline:'商務創新潛行遊戲',titlePress:'按任意鍵或點一下開�
  best:b=>'最佳：'+b+'%',ready:'可挑戰',lockedNeed:n=>'任務 '+n+' 達 50% 才能解鎖',start:'開始',replay:'再玩一次',
  hp:'血量',time:'時間',files:'終端機',cash:'現金',customers:'顧客數',reputation:'聲譽',quit:'放棄任務',
  streak:n=>'連續答對 ×'+n,great:'答得好！',brilliant:'太厲害了，連續答對三題！',notQuite:k=>'差一點！最佳答案是 '+k+'。',seeEnding:'看結局',continue:'繼續任務',
- leave:'要離開這個任務嗎？目前的作答不會被儲存。',quitAsk:'要放棄這個任務嗎？目前的作答不會被儲存。',enterNameFirst:'請先輸入特務代號。',
+ leave:'要離開這個任務嗎？目前的作答不會被儲存。',quitAsk:'要放棄這個任務嗎？目前的作答不會被儲存。',enterNameFirst:'請先輸入特務代號。',logout:'登出',loggedOut:'已登出，下一位請輸入自己的特務代號。',
  correctOf:(c,t)=>'答對 '+c+' / '+t+' 題',yourAnswers:'你的作答',correct:'答對',missed:'答錯',notReached:'未作答',
  saving:'正在儲存結果…',savedBrowser:'已存在這個瀏覽器',saved:'已儲存',record:'紀錄',notSaved:'未儲存：',resultSaved:'結果已儲存。',
  aiTitle:'Mia 教練（AI）',aiHint:'由 Claude 給你個人化的回饋，並出一題額外的練習題。加分題不計分。',aiCoach:'取得 AI 回饋',aiBonus:'AI 加分題',
@@ -391,8 +391,13 @@ function call(fn,arg){
 
 /* ---------- state + navigation ---------- */
 let all=[],game=null,last=null,lastGame=null,busy=false;
-el('player').value=localStorage.getItem('ventureQuestPlayer')||'';
-el('player').oninput=()=>{localStorage.setItem('ventureQuestPlayer',el('player').value.trim());drawLevels()};
+// The agent name lasts only while this tab is open, so the next person on the same computer starts by typing their own name.
+localStorage.removeItem('ventureQuestPlayer');
+el('player').value=sessionStorage.getItem('vqPlayer')||'';
+const syncLogout=()=>{el('logout').hidden=!el('player').value.trim()};
+el('player').oninput=()=>{sessionStorage.setItem('vqPlayer',el('player').value.trim());syncLogout();drawLevels()};
+el('logout').onclick=()=>{el('player').value='';sessionStorage.removeItem('vqPlayer');syncLogout();drawLevels();show('home');note(T('loggedOut'));el('player').focus()};
+syncLogout();
 function show(v){if(v!=='play')arStop();BGM.muffle(false);if(v!=='play'&&v!=='end')BGM.play('lobby');for(const s of ['home','play','end','records','about'])el(s).hidden=s!==v;
  if(v!=='play'){stopLoop();world=null}
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.view===v||(v==='play'||v==='end')&&b.dataset.view==='home')));

@@ -66,6 +66,9 @@
 | 56 | 然後這個跟商務智慧有關係嗎 / 我是說遊戲 | Explained that the game teaches business innovation frameworks (the topic chosen at the start), and that its link to business intelligence is the data part: cloud records, charts and data-driven teaching. Offered a business intelligence mission as an option. |
 | 57 | 那ppt可以改的在更好看一點嗎?然後要標楷體 / 然後不要有太抽象的字要白話文 / 人性化一點 | Rebuilt the 13 slides: Chinese in 標楷體 and English in Times New Roman, larger text, game photos on the text-only slides, and plain everyday wording on every slide and in the speaker notes. Updated the presenter script to the new notes (about 9 min 50 s including the demo). The share QR placeholders still work with 分享給同學.bat. |
 | 58 | 好，PDF也改成白話 | Rewrote the game guide PDF in plain everyday wording (titles, tables, flowchart and diagram labels, the summaries of the four studies), in the same 標楷體 / Times New Roman fonts as the slides. It is now 11 pages. |
+| 59 | 現在ppt也要有英文因為要用英文報告所以講稿也要然後我看講稿有github我不是拿掉了嗎?我用本地端 | Made an English version of the 13 slides with the same design, and an English presenter script with the Chinese meaning under each paragraph and an English Q&A (about 10 minutes with the demo). Removed the GitHub link from the Chinese script and the guide PDF; both now say the game runs locally. share_qr.py now writes the share link and QR code into both decks. |
+| 60 | 英文要正確 | Checked the English on every slide, in the speaker notes and in the Q&A for grammar and natural wording, and fixed lines that wrapped badly. |
+| 61 | 然後遊戲登出之後為甚麼會繼續應該是要輸樹姓名這樣殘能知道每個人進度在哪八 | The agent name was saved in the browser, so the next person on the same computer continued as the last player. Now the name lasts only while the tab is open, the old saved name is cleared, and a Log out button next to the name box clears it so the next player types their own name. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
@@ -95,5 +98,6 @@
 | v14 | Five real agents to choose from: black suit, climbing harness, protective suit, safety vest and helmet, sportswear. |
 | v15 | Smaller EN / 中文 switch at the top-left, vault-dial logo, header controls all the same size, ending talk scene with Coach Mia and the agent. |
 | v16 | Original background music that changes with the screen and the danger level, and a ♪ Music on/off button at the top. |
+| v17 | The agent name is no longer remembered after the tab closes; a Log out / 登出 button next to the name box lets the next player start with their own name. |
 
 The git history of this folder (`git log`) records the committed versions.

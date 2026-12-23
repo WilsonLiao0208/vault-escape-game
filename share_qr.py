@@ -1,8 +1,8 @@
 """Used by 分享給同學.bat.
 
 Waits for the Cloudflare quick-tunnel link in the log, makes a QR code for it,
-puts the link and QR code into the slides (金庫大逃脫_期末報告.pptx in the folder
-above this one) and opens a page with a large QR code for the class.
+puts the link and QR code into the slides (the Chinese and English decks in the
+folder above this one) and opens a page with a large QR code for the class.
 
     python share_qr.py <cloudflared log file>
 """
@@ -11,9 +11,10 @@ import base64, io, json, os, re, sys, tempfile, time, urllib.request, zipfile, h
 import qrcode
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PPTX = os.path.join(os.path.dirname(HERE), "金庫大逃脫_期末報告.pptx")
+DECKS = [os.path.join(os.path.dirname(HERE), f) for f in ("金庫大逃脫_期末報告.pptx", "金庫大逃脫_期末報告_英文版.pptx")]
 LAST = os.path.join(HERE, ".share_url")          # the link now written in the slides
-PLACEHOLDER = "（執行「分享給同學.bat」後自動產生網址）"
+PLACEHOLDERS = ["（執行「分享給同學.bat」後自動產生網址）", "(Run 分享給同學.bat to create the link)"]
+OLD_LINK = re.compile(r"https://[a-z0-9-]+\.trycloudflare\.com")
 QR_ALT = "分享 QR 碼"                              # alt text of the QR pictures in the slides
 
 
@@ -55,9 +56,16 @@ def link_ready(url):
 
 
 def update_slides(url, png):
+    msgs = [update_deck(path, url, png) for path in DECKS]
+    open(LAST, "w", encoding="utf-8").write(url)
+    return "\n  ".join(msgs)
+
+
+def update_deck(PPTX, url, png):
+    name = os.path.basename(PPTX)
     if not os.path.exists(PPTX):
-        return "找不到簡報檔，略過更新簡報。"
-    old = open(LAST, encoding="utf-8").read().strip() if os.path.exists(LAST) else PLACEHOLDER
+        return f"找不到「{name}」，略過。"
+    old = open(LAST, encoding="utf-8").read().strip() if os.path.exists(LAST) else PLACEHOLDERS[0]
     zin = zipfile.ZipFile(PPTX)
     names = zin.namelist()
     data = {n: zin.read(n) for n in names}
@@ -69,7 +77,10 @@ def update_slides(url, png):
         x = data[n].decode("utf-8")
         if QR_ALT not in x:
             continue
-        x = x.replace(html.escape(old, quote=False), url).replace(PLACEHOLDER, url)
+        x = x.replace(html.escape(old, quote=False), url)
+        for ph in PLACEHOLDERS:
+            x = x.replace(html.escape(ph, quote=False), url)
+        x = OLD_LINK.sub(url, x)
         data[n] = x.encode("utf-8")
         # find the picture with the QR alt text and the media file it points to
         rels = data[n.replace("slides/", "slides/_rels/") + ".rels"].decode("utf-8")
@@ -88,9 +99,8 @@ def update_slides(url, png):
         os.replace(tmp, PPTX)
     except PermissionError:
         os.remove(tmp)
-        return "簡報正在 PowerPoint 裡開著，沒辦法更新。請關掉簡報，再執行一次「分享給同學.bat」。"
-    open(LAST, "w", encoding="utf-8").write(url)
-    return f"簡報已更新：封面和最後一頁換成新網址與 QR 碼（{len(qr_media)} 個）。"
+        return f"「{name}」正在 PowerPoint 裡開著，沒辦法更新。請關掉簡報，再執行一次「分享給同學.bat」。"
+    return f"「{name}」已更新：封面和最後一頁換成新網址與 QR 碼（{len(qr_media)} 個）。"
 
 
 def show_page(url, png):
