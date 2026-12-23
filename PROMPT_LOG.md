@@ -70,6 +70,7 @@
 | 60 | 英文要正確 | Checked the English on every slide, in the speaker notes and in the Q&A for grammar and natural wording, and fixed lines that wrapped badly. |
 | 61 | 然後遊戲登出之後為甚麼會繼續應該是要輸樹姓名這樣殘能知道每個人進度在哪八 | The agent name was saved in the browser, so the next person on the same computer continued as the last player. Now the name lasts only while the tab is open, the old saved name is cleared, and a Log out button next to the name box clears it so the next player types their own name. |
 | 62 | 那還可以加甚麼?遊戲可以變得有趣 | Suggested features that make the game more fun and still tie to learning (class leaderboard, badges, shuffled questions, power-ups, a final mixed mission), with a recommendation of which to build first. No code changed yet. |
+| 63 | 好，排行榜、徽章、題目隨機都做,然後4,5也要加 | Added a class leaderboard (Records page), eight badges, shuffled questions and answer choices (saved with the original question number and letter), power-ups earned by 2 correct answers in a row (Time Freeze: lasers off 3 s; Invisibility Cloak: drones blind 5 s), and Mission 6 Final Heist that mixes questions from all five frameworks. Raised the level limit to 6 in server.js and Code.gs, tested on a separate local server, and updated both decks, both scripts, the PDF and the README. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
@@ -100,5 +101,6 @@
 | v15 | Smaller EN / 中文 switch at the top-left, vault-dial logo, header controls all the same size, ending talk scene with Coach Mia and the agent. |
 | v16 | Original background music that changes with the screen and the danger level, and a ♪ Music on/off button at the top. |
 | v17 | The agent name is no longer remembered after the tab closes; a Log out / 登出 button next to the name box lets the next player start with their own name. |
+| v18 | Shuffled questions and answer choices, power-ups (Time Freeze, Invisibility Cloak), Mission 6 Final Heist, eight badges and a class leaderboard. `server.js` and `Code.gs` accept level 6. |
 
 The git history of this folder (`git log`) records the committed versions.

@@ -16,7 +16,7 @@ if (fs.existsSync(path.join(here, ".env"))) process.loadEnvFile(path.join(here, 
 const PORT = Number(process.env.PORT) || 3220;
 const MODEL = "claude-opus-5-5";
 const DATA = path.join(process.env.DATA_DIR || path.join(here, "data"), "attempts.json");
-const LEVELS = 5;
+const LEVELS = 6;
 
 /* ---------- local storage (same rules as Code.gs) ---------- */
 const readRows = () => { try { return JSON.parse(fs.readFileSync(DATA, "utf8")); } catch (e) { if (e.code === "ENOENT") return []; throw e; } };

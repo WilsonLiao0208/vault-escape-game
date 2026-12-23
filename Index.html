@@ -20,7 +20,7 @@ h2{margin:0 0 10px;font:700 26px Georgia,"Microsoft JhengHei",serif}h3{margin:0 
 .hero .hint{color:#c9d4de}.hero input{border-color:transparent;color:var(--ink)}.hero #logout{padding:8px 14px;font-size:14px;background:transparent;color:#fff;border-color:#ffffff88}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi{background:#ffffff14;border-radius:12px;padding:12px;text-align:center}.kpi b{display:block;font:700 28px Georgia,serif;color:var(--accent)}.kpi span{font-size:12px;letter-spacing:1px;opacity:.8}
 .meter{height:10px;background:#00000014;border-radius:5px;overflow:hidden}.hero .meter{background:#ffffff22}.meter i{display:block;height:100%;background:var(--accent);transition:width .5s}
-.map{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:8px}
+.map{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:8px}
 .map::before{content:"";position:absolute;left:10%;right:10%;top:44px;border-top:3px dashed #cbbfa8;z-index:0}
 .lv{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 12px}
 .badge{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:700 24px Georgia,serif;background:var(--accent2);color:var(--ink);border:3px solid #fff;box-shadow:0 0 0 2px var(--accent2)}
@@ -94,6 +94,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .agentOpt{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 10px;border-radius:14px;border:2px solid var(--line);background:linear-gradient(#24406a,#0f1724);color:#fff;font-weight:700;cursor:pointer}
 .agentOpt img{height:150px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(6px 10px 8px rgba(0,0,0,.5))}
 .agentOpt[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,168,58,.35)}
+.lv.final .badge{background:var(--ink);color:#fff;box-shadow:0 0 0 2px var(--ink)}.lv.final.locked .badge{background:#e4e0d8;color:var(--ink);box-shadow:0 0 0 2px #e4e0d8}
+.pwRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.pwRow .hint{margin-right:4px}.pw{padding:6px 14px;font-size:14px;background:#fff;color:var(--ink2);border:1.5px dashed var(--line)}.pw.has{color:var(--ink);border:1.5px solid var(--accent);background:#fff7e6;font-weight:700}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.bdg{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#faf8f4;opacity:.62}.bdg i{grid-row:span 2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 14px Georgia,serif;font-style:normal;background:#e4e0d8;color:#8a8273}.bdg b{font-size:14px;line-height:1.3}.bdg span{font-size:12px;color:var(--ink2);line-height:1.4}.bdg.got{opacity:1;background:#fffaf0;border-color:var(--accent)}.bdg.got i{background:var(--accent);color:#22180a}
+#eBadges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-weight:700}#eBadges .chip{background:var(--accent);color:#22180a;border-radius:999px;padding:2px 12px;font-size:14px}
+tr.me td{background:#fffaf0;font-weight:700}.rk{font-size:18px;white-space:nowrap}
+@media (max-width:820px){.badges{grid-template-columns:1fr 1fr}}@media (max-width:520px){.badges{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 @media (max-width:820px){.hero,.endGrid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}.map::before{display:none}.hud{grid-template-columns:repeat(3,1fr)}.overlay{position:fixed;z-index:20}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -114,7 +120,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   <div class="row" style="margin-top:14px"><label for="player"><strong data-t="founderName"></strong></label><input id="player" maxlength="40" autocomplete="off"><button type="button" class="ghost" id="logout" data-t="logout" hidden></button></div>
   <p class="hint" data-t="nameHint" style="margin:8px 0 0;font-size:13px"></p>
  </div><div>
-  <div class="kpis"><div class="kpi"><b id="kCleared">0/5</b><span data-t="kCleared"></span></div><div class="kpi"><b id="kStars">0</b><span data-t="kStars"></span></div><div class="kpi"><b id="kBest">–</b><span data-t="kBest"></span></div></div>
+  <div class="kpis"><div class="kpi"><b id="kCleared">0/6</b><span data-t="kCleared"></span></div><div class="kpi"><b id="kStars">0</b><span data-t="kStars"></span></div><div class="kpi"><b id="kBest">–</b><span data-t="kBest"></span></div></div>
   <div class="meter" style="margin-top:14px" aria-hidden="true"><i id="progressBar" style="width:0"></i></div>
   <p class="hint" id="progressText" style="margin:8px 0 0"></p>
  </div></div>
@@ -123,6 +129,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   <div class="look"><canvas id="lookCv" width="340" height="430" role="img"></canvas><div id="lookOpts"></div></div></div>
  <div class="card complete" id="campaign" hidden><h3 id="cTitle"></h3><p id="cText" style="margin:0"></p></div>
  <div class="map" id="levels"></div>
+ <div class="card" id="badgeCard"><h3><span data-t="badgeTitle"></span> <span class="hint" id="badgeCount"></span></h3><p class="hint" data-t="badgeHint" style="margin:0 0 12px"></p><div class="badges" id="badges"></div></div>
 </section>
 
 <section id="play" hidden>
@@ -134,6 +141,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   <div class="hudItem"><span data-t="customers"></span><b id="hCust"></b><em class="delta" id="dCust"></em></div>
   <div class="hudItem"><span data-t="reputation"></span><b id="hRep"></b><em class="delta" id="dRep"></em></div>
  </div>
+ <div class="pwRow"><span class="hint" data-t="pwTitle"></span><button type="button" class="pw" id="pwFreeze"></button><button type="button" class="pw" id="pwCloak"></button></div>
  <div class="stage">
   <video id="arCam" playsinline muted hidden></video>
   <canvas id="stage" width="960" height="540" tabindex="0" role="img"></canvas>
@@ -142,6 +150,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
    <div class="keys"><div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><span data-t="kMove"></span>
     <div><kbd>J</kbd><kbd>Space</kbd></div><span data-t="kPulse"></span>
     <div><kbd>E</kbd></div><span data-t="kHack"></span>
+    <div><kbd>Q</kbd><kbd>R</kbd></div><span data-t="kPw"></span>
     <div><kbd>Esc</kbd></div><span data-t="kPause"></span></div>
    <button type="button" class="accent" id="go" data-t="go"></button>
   </div></div>
@@ -164,7 +173,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   <span class="hint" id="eLevel"></span><h2 id="eTitle" style="margin:4px 0"></h2><div class="stars" id="eStars"></div>
   <p class="big" id="eScore"></p><p id="eStory"></p>
   <div class="stats3"><div><b id="eCash"></b><span data-t="cash"></span></div><div><b id="eCust"></b><span data-t="customers"></span></div><div><b id="eRep"></b><span data-t="reputation"></span></div></div>
-  <p class="hint" id="eSaved"></p>
+  <p class="hint" id="eSaved"></p><div id="eBadges" hidden></div>
  </div></div>
  <h3 style="margin-top:14px" data-t="yourAnswers"></h3><ol class="review" id="eReview"></ol>
  <div class="aiBox" id="aiBox" hidden><div class="coach"><div class="avatar" aria-hidden="true">M</div><div style="flex:1">
@@ -183,6 +192,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0" data-t="records"></h2>
   <div class="row"><select id="who"></select><button type="button" class="ghost" id="reload" data-t="reload"></button></div></div>
   <p class="hint" id="recSummary" style="margin-bottom:0"></p></div>
+ <div class="card"><h3 data-t="rkTitle"></h3><p class="hint" data-t="rkHint"></p><div class="tableWrap"><table><thead><tr><th data-t="rkRank"></th><th data-t="thPlayer"></th><th data-t="rkStars"></th><th data-t="rkCleared"></th><th data-t="rkAvg"></th><th data-t="rkTries"></th></tr></thead><tbody id="rkRows"></tbody></table></div></div>
  <div class="charts">
   <div class="card"><h3 data-t="chart1"></h3><p class="hint" data-t="chart1Hint"></p><div id="chartLevels"></div></div>
   <div class="card"><h3 data-t="chart2"></h3><p class="hint" data-t="chart2Hint"></p><div id="chartTrend"></div></div>
@@ -220,14 +230,19 @@ ag_e:'data:image/webp;base64,UklGRoRcAABXRUJQVlA4WAoAAAAQAAAAYQEABwIAQUxQSAErAAA
 const UI={
 en:{tagline:'BUSINESS INNOVATION STEALTH GAME',titlePress:'Press any key or tap to start',navPlay:'Missions',navRecords:'Records',navHow:'How to play',
  heroTitle:'Mission: unlock the Innovation Vault',heroText:'NovaCup\'s Innovation Vault has gone into lockdown, and its five strategy files are sealed behind security systems. As Agent Nova, you hang from a ceiling cable, dodge lasers and drones, and answer business innovation questions to unlock every terminal before time runs out. Score at least 50% on a mission to unlock the next one.',
- founderName:'Agent name',castTitle:'Characters',castHint:'Meet the people and machines inside the NovaCup Innovation Vault.',cast:[{name:'Agent Nova',role:'You – the agent',text:'A NovaCup innovation agent who slips into the locked vault on a ceiling cable. Nova must never touch the floor and opens each terminal with the right business framework.',facts:['Moves with W A S D','Stun pulse (J) stops drones for 4 seconds','Choose your agent below']},{name:'Coach Mia',role:'Your mentor',text:'NovaCup\'s strategy coach. After every answer, Mia explains the best choice and the framework behind it.',facts:['Explains every question','With a Claude API key, gives personal feedback and a bonus question']},{name:'Security drone',role:'Vault guard',text:'Flying guards that patrol the vault and sweep the room with a light beam to find intruders.',facts:['Caught in the light: −5 seconds','Touching a drone: −12 HP','A stunned drone stops for 4 seconds']}],lookTitle:'Choose your agent',lookHint:'Pick the agent who goes on the missions. Your choice is saved in this browser and does not change the score.',agentNames:{a:'A · Black suit',b:'B · Climbing harness',c:'C · Protective suit',d:'D · Safety vest',e:'E · Sportswear'},lookRandom:'Random look',lookParts:{outfit:'Outfit',hair:'Hair',hairCol:'Hair colour',skin:'Skin tone',acc:'Accessory'},lookNames:{stealth:'Stealth suit',suit:'Classic suit',lab:'Lab coat',red:'Leather jacket',tech:'Neon tech suit',short:'Short',pony:'Ponytail',bob:'Bob',beanie:'Beanie',black:'Black',brown:'Brown',blonde:'Blonde',silver:'Silver',none:'None',goggles:'Night-vision goggles',shades:'Sunglasses',s1:'Skin tone 1',s2:'Skin tone 2',s3:'Skin tone 3',s4:'Skin tone 4'},namePh:'e.g. Amy or Bear',nameHint:'One name per person: your English name or a nickname that no classmate uses. Use the same one every time. Do not use your student ID or phone number.',nameTitle:'What to enter as your agent name',nameText:'The agent name is your name in the game. It keeps your progress and every score together, and Coach Mia uses it in the ending talk. Everyone plays on their own and picks their own name: your English name or a nickname (such as Amy or Bear), so the teacher and classmates can tell it is you. Do not use a name a classmate already uses, or your records will mix with theirs. Capital letters do not matter, so amy and Amy are the same name. Enter the same name next time and you continue where you left off; a different name starts from Mission 1 again. Everyone can see the names on the Records page, and the records are saved to Google Sheet, so do not use your student ID, phone number or other personal details. Up to 40 characters.',kCleared:'MISSIONS CLEARED',kStars:'STARS OUT OF 15',kBest:'AVERAGE BEST',
+ founderName:'Agent name',castTitle:'Characters',castHint:'Meet the people and machines inside the NovaCup Innovation Vault.',cast:[{name:'Agent Nova',role:'You – the agent',text:'A NovaCup innovation agent who slips into the locked vault on a ceiling cable. Nova must never touch the floor and opens each terminal with the right business framework.',facts:['Moves with W A S D','Stun pulse (J) stops drones for 4 seconds','Choose your agent below']},{name:'Coach Mia',role:'Your mentor',text:'NovaCup\'s strategy coach. After every answer, Mia explains the best choice and the framework behind it.',facts:['Explains every question','With a Claude API key, gives personal feedback and a bonus question']},{name:'Security drone',role:'Vault guard',text:'Flying guards that patrol the vault and sweep the room with a light beam to find intruders.',facts:['Caught in the light: −5 seconds','Touching a drone: −12 HP','A stunned drone stops for 4 seconds']}],lookTitle:'Choose your agent',lookHint:'Pick the agent who goes on the missions. Your choice is saved in this browser and does not change the score.',agentNames:{a:'A · Black suit',b:'B · Climbing harness',c:'C · Protective suit',d:'D · Safety vest',e:'E · Sportswear'},lookRandom:'Random look',lookParts:{outfit:'Outfit',hair:'Hair',hairCol:'Hair colour',skin:'Skin tone',acc:'Accessory'},lookNames:{stealth:'Stealth suit',suit:'Classic suit',lab:'Lab coat',red:'Leather jacket',tech:'Neon tech suit',short:'Short',pony:'Ponytail',bob:'Bob',beanie:'Beanie',black:'Black',brown:'Brown',blonde:'Blonde',silver:'Silver',none:'None',goggles:'Night-vision goggles',shades:'Sunglasses',s1:'Skin tone 1',s2:'Skin tone 2',s3:'Skin tone 3',s4:'Skin tone 4'},namePh:'e.g. Amy or Bear',nameHint:'One name per person: your English name or a nickname that no classmate uses. Use the same one every time. Do not use your student ID or phone number.',nameTitle:'What to enter as your agent name',nameText:'The agent name is your name in the game. It keeps your progress and every score together, and Coach Mia uses it in the ending talk. Everyone plays on their own and picks their own name: your English name or a nickname (such as Amy or Bear), so the teacher and classmates can tell it is you. Do not use a name a classmate already uses, or your records will mix with theirs. Capital letters do not matter, so amy and Amy are the same name. Enter the same name next time and you continue where you left off; a different name starts from Mission 1 again. Everyone can see the names on the Records page, and the records are saved to Google Sheet, so do not use your student ID, phone number or other personal details. Up to 40 characters.',kCleared:'MISSIONS CLEARED',kStars:'STARS OUT OF 18',kBest:'AVERAGE BEST',
  needName:'Enter an agent name to start and track your progress.',nextGoal:n=>'Next goal: clear mission '+n+'.',allDone:'All missions complete!',
- campaign:(t,a,s)=>['All missions complete · '+t,'You unlocked all five vaults with an average best score of '+a+'% and '+s+' of 15 stars. Replay missions to earn every star.'],
+ campaign:(t,a,s)=>['All missions complete · '+t,'You cleared all six missions, including the Final Heist, with an average best score of '+a+'% and '+s+' of 18 stars. Replay missions to earn every star.'],
  titles:['Master Strategist','Elite Innovator','Resilient Agent'],
  best:b=>'Best: '+b+'%',ready:'Ready',lockedNeed:n=>'Score 50% in mission '+n+' to unlock',start:'Start',replay:'Replay',
  hp:'HP',time:'TIME',files:'TERMINALS',cash:'CASH',customers:'CUSTOMERS',reputation:'REPUTATION',quit:'Abort mission',
  streak:n=>'Streak ×'+n,great:'Great call!',brilliant:'Brilliant – three in a row!',notQuite:k=>'Not quite – the best answer is '+k+'.',seeEnding:'See the ending',continue:'Continue the mission',
  leave:'Leave this mission? Your answers will not be saved.',quitAsk:'Abort this mission? Your answers will not be saved.',enterNameFirst:'Enter an agent name first.',logout:'Log out',loggedOut:'Logged out. The next player types their own agent name.',
+ kPw:'Use a power-up: Q = Time Freeze, R = Invisibility Cloak',pwTitle:'Power-ups (2 correct answers in a row = 1 power-up):',pwFreeze:n=>'❄ Time Freeze ×'+n+' (Q)',pwCloak:n=>'✦ Invisibility Cloak ×'+n+' (R)',pwNames:{freeze:'Time Freeze',cloak:'Invisibility Cloak'},
+ pwGot:k=>' Two in a row! You earned a power-up: '+k+'.',pwNone:'You do not have this power-up yet. Answer 2 questions in a row correctly to earn one.',freezeOn:'Time Freeze! Lasers off for 3 s',cloakOn:'Cloak on! Drones cannot see you for 5 s',finalLocked:'Clear missions 1–5 to unlock',
+ badgeTitle:'Badges',badgeHint:'Earn badges as you play. Badges marked * are kept in this browser only.',newBadges:'New badge:',
+ badges:{first:['First Mission','Finish any mission'],perfect:['Perfect Run','Score 100% on a mission'],untouched:['Untouched','Escape without touching a laser, a drone or the floor *'],lightning:['Lightning Agent','Escape with 60 seconds or more left *'],gadget:['Gadget Pro','Use a power-up *'],five:['Five Vaults','Clear missions 1–5'],final:['Final Heist','Clear Mission 6'],stars:['Star Collector','Earn all 18 stars']},
+ rkTitle:'Class leaderboard',rkHint:'Ranked by total stars (each mission counts its best score), then missions cleared, then average best score.',rkRank:'Rank',rkStars:'Stars',rkCleared:'Cleared',rkAvg:'Average best',rkTries:'Attempts',rkYou:' (you)',
  correctOf:(c,t)=>c+' of '+t+' correct',yourAnswers:'Your answers',correct:'Correct',missed:'Missed',notReached:'Not reached',
  saving:'Saving your result…',savedBrowser:'Saved in this browser',saved:'Saved',record:'record',notSaved:'Not saved: ',resultSaved:'Result saved.',
  aiTitle:'Coach Mia (AI)',aiHint:'Personal feedback and an extra practice question written by Claude. Bonus questions are not scored.',aiCoach:'Get AI feedback',aiBonus:'AI bonus question',
@@ -243,7 +258,7 @@ en:{tagline:'BUSINESS INNOVATION STEALTH GAME',titlePress:'Press any key or tap 
  mission:n=>'Mission '+n,timeLimit:s=>'Time limit: '+s+' seconds.',go:'Start mission',pause:'Pause',resume:'Resume',paused:'Paused',soundOn:'Sound: on',soundOff:'Sound: off',musicOn:'♪ Music: on',musicOff:'♪ Music: off',arOn:'AR: on',arOff:'AR: off',arStart:'AR mode: the camera view is now the vault. Same rules apply.',arNo:'This browser cannot open a camera. AR mode needs a browser with camera access over localhost or HTTPS.',arDenied:'Camera access was blocked or no camera was found, so AR mode stays off.',attackBtn:'Action',
  introHelp:'Hang from the ceiling cable, unlock all four terminals, then escape through the exit hatch. Lasers, security drones and the floor sensor cost HP. If your HP or time runs out, the mission fails.',
  kMove:'Move along the cable (or use the arrow keys)',kPulse:'Stun pulse – stops nearby drones for 4 seconds',kHack:'Unlock a terminal (J also works next to a terminal)',kPause:'Pause',
- controls:'Move: W A S D or arrow keys · Stun pulse: J or Space · Unlock: E · Answer: 1–4 · Pause: Esc',
+ controls:'Move: W A S D or arrow keys · Stun pulse: J or Space · Unlock: E · Answer: 1–4 · Power-ups: Q / R · Pause: Esc',
  termOf:n=>'Terminal '+n+' of 4',unlock:'E: unlock',exitLbl:'EXIT',okBonus:' +10 HP and +10 seconds.',badPenalty:' Alarm! −15 HP and −10 seconds.',
  hStart:'Stay in the air – the floor is pressure-sensitive.',hTerm:'Terminal in range: press E to unlock it.',hNearLaser:'Warning: laser ahead!',hLaser:'Laser alarm! −15 HP',hFloor:'Floor sensor triggered! −10 HP',
  hDrone:'Hit by a security drone! −12 HP',hDroneNear:'Security drone nearby – press J to stun it and stay out of its light.',hSpotted:'Spotted by a drone! −5 seconds',hLowHp:'Low HP – stay away from lasers and drones!',
@@ -251,18 +266,23 @@ en:{tagline:'BUSINESS INNOVATION STEALTH GAME',titlePress:'Press any key or tap 
  caught:'Caught by security!',timeUp:'Time is up!',escaped:'Mission complete!',fight:'Mission start!',leftStats:(h,s)=>'HP left: '+h+' · Time left: '+s+' s',
  stageLabel:'Mission area. Use W A S D to move, J or Space for the stun pulse and E to unlock terminals.',
  warnTitle:'Warnings and hints',warns:['Red laser beam – touching it costs 15 HP. Blinking dashed lines mean a beam is about to switch on.','Security drone – touching it costs 12 HP. Press J to stun it for 4 seconds.','Drone light beam – being spotted costs 5 seconds.','Floor sensor – touching the floor costs 10 HP.','Wrong answer – the alarm costs 15 HP and 10 seconds. A correct answer gives back 10 HP and 10 seconds.','The timer turns red when 20 seconds are left.'],
- steps:['Type your agent name on the Missions page. Your progress and records are kept under this name. You can also choose which agent goes on the missions.','Pick an open mission on the map. Mission 1 is open, and each later mission unlocks when you score at least 50% on the one before it.','Read the mission briefing and press Start mission. You hang from a ceiling cable: move with W A S D or the arrow keys. On a phone, use the on-screen joystick and the Action button.','Move next to a terminal and press E to unlock it. Each terminal asks a business scenario question with four answers (click one or press 1–4). Coach Mia explains the best answer straight away.','A correct answer gives +10 HP and +10 seconds and raises cash, customers and reputation. A wrong answer sets off the alarm: −15 HP and −10 seconds.','Watch the warnings on screen: lasers, security drones (press J to stun them), drone light beams and the floor sensor.','Unlock all four terminals, then escape through the exit hatch before time runs out. If your HP or time reaches zero, the mission fails and the remaining terminals count as missed.','You then see your ending: Coach Mia and your agent talk about the result (click Next), followed by your stars and answer review. The result is saved automatically. Optional: ask the AI Coach for feedback or a bonus question (this needs an API key on the local server).','Write a reflection and save it. Open Records to edit reflections and to see the accuracy and score charts.'],
+ steps:['Type your agent name on the Missions page. Your progress and records are kept under this name. You can also choose which agent goes on the missions.','Pick an open mission on the map. Mission 1 is open, and each later mission unlocks when you score at least 50% on the one before it. Mission 6, the Final Heist, opens when missions 1–5 are all cleared and mixes questions from all five frameworks.','Read the mission briefing and press Start mission. You hang from a ceiling cable: move with W A S D or the arrow keys. On a phone, use the on-screen joystick and the Action button.','Move next to a terminal and press E to unlock it. Each terminal asks a business scenario question with four answers (click one or press 1–4). The questions and the answer order are shuffled every time. Coach Mia explains the best answer straight away.','A correct answer gives +10 HP and +10 seconds and raises cash, customers and reputation. A wrong answer sets off the alarm: −15 HP and −10 seconds. Two correct answers in a row earn a power-up: Time Freeze (Q) switches the lasers off for 3 seconds, and the Invisibility Cloak (R) hides you from drones for 5 seconds.','Watch the warnings on screen: lasers, security drones (press J to stun them), drone light beams and the floor sensor.','Unlock all four terminals, then escape through the exit hatch before time runs out. If your HP or time reaches zero, the mission fails and the remaining terminals count as missed.','You then see your ending: Coach Mia and your agent talk about the result (click Next), followed by your stars and answer review. The result is saved automatically. Optional: ask the AI Coach for feedback or a bonus question (this needs an API key on the local server).','Write a reflection and save it. Open Records to edit reflections and to see the class leaderboard and the accuracy and score charts. The badges you earn appear on the Missions page.'],
  levelsTitle:'Missions and frameworks',starsTitle:'Stars',starsText:'100% = 3 stars · 75% = 2 stars · 50% = 1 star',fiction:'NovaCup, Agent Nova and all scenarios are fictional teaching examples.'},
 zh:{tagline:'商務創新潛行遊戲',titlePress:'按任意鍵或點一下開始',navPlay:'關卡',navRecords:'紀錄',navHow:'遊戲說明',
  heroTitle:'任務：解鎖創新金庫',heroText:'NovaCup 的創新金庫進入封鎖狀態，五份策略檔案被鎖在保全系統後面。你是特務 Nova，要吊在天花板的鋼索上，閃過雷射和無人機，在時間內回答商務創新題目，解鎖每一台終端機。每個任務得分達 50% 以上，就能解鎖下一個任務。',
- founderName:'特務代號',castTitle:'角色介紹',castHint:'認識 NovaCup 創新金庫裡的人物和保全。',cast:[{name:'特務 Nova',role:'你扮演的主角',text:'NovaCup 的創新特務，吊在天花板的鋼索上潛入封鎖的金庫。Nova 不能碰到地板，要用正確的商務創新架構，破解每一台終端機。',facts:['用 W A S D 移動','電擊脈衝（J）讓無人機停 4 秒','可以在下方「選擇特務」換人']},{name:'Mia 教練',role:'你的導師',text:'NovaCup 的策略教練。每答完一題，Mia 會說明最佳答案和背後用到的架構。',facts:['每一題都有解說','接上 Claude API 金鑰後，會給個人化回饋和 AI 加分題']},{name:'保全無人機',role:'金庫守衛',text:'在金庫裡來回巡邏的飛行保全，會用照射光搜尋入侵者。',facts:['被照射光照到：−5 秒','撞到無人機：−12 血量','被電暈後會停 4 秒']}],lookTitle:'選擇特務',lookHint:'選一位真人特務出任務。選擇會存在這個瀏覽器，不影響分數。',agentNames:{a:'A · 黑色緊身衣',b:'B · 攀岩吊帶',c:'C · 灰色防護衣',d:'D · 反光工作背心',e:'E · 運動服'},lookRandom:'隨機搭配',lookParts:{outfit:'服裝',hair:'髮型',hairCol:'髮色',skin:'膚色',acc:'配件'},lookNames:{stealth:'潛行戰術服',suit:'經典西裝',lab:'白色實驗袍',red:'紅色皮夾克',tech:'霓虹科技服',short:'短髮',pony:'馬尾',bob:'鮑伯頭',beanie:'毛帽',black:'黑色',brown:'棕色',blonde:'金色',silver:'銀灰',none:'無',goggles:'夜視鏡',shades:'墨鏡',s1:'膚色 1',s2:'膚色 2',s3:'膚色 3',s4:'膚色 4'},namePh:'例如 Amy 或 小熊',nameHint:'每人一個代號：填英文名字或暱稱，不要跟同學重複，每次都填同一個。不要填學號或電話。',nameTitle:'特務代號要填什麼？',nameText:'特務代號就是你在遊戲裡的名字，用來記住你的進度和每一次的成績，結局對話裡 Mia 教練也會叫這個名字。每個人自己玩、自己取一個代號，建議填英文名字或暱稱（例如 Amy、小熊），讓老師和同學認得出是你。代號不要跟同學重複，不然紀錄會混在一起；英文大小寫視為同一個（amy 和 Amy 一樣）。下次填同一個代號，就會接著原本的進度；換一個代號就會從任務 1 重新開始。「紀錄」頁大家都看得到代號，紀錄也會存到 Google Sheet，所以不要填學號、電話等個人資料。最多 40 個字。',kCleared:'已完成任務',kStars:'星星（滿分 15）',kBest:'平均最佳分數',
+ founderName:'特務代號',castTitle:'角色介紹',castHint:'認識 NovaCup 創新金庫裡的人物和保全。',cast:[{name:'特務 Nova',role:'你扮演的主角',text:'NovaCup 的創新特務，吊在天花板的鋼索上潛入封鎖的金庫。Nova 不能碰到地板，要用正確的商務創新架構，破解每一台終端機。',facts:['用 W A S D 移動','電擊脈衝（J）讓無人機停 4 秒','可以在下方「選擇特務」換人']},{name:'Mia 教練',role:'你的導師',text:'NovaCup 的策略教練。每答完一題，Mia 會說明最佳答案和背後用到的架構。',facts:['每一題都有解說','接上 Claude API 金鑰後，會給個人化回饋和 AI 加分題']},{name:'保全無人機',role:'金庫守衛',text:'在金庫裡來回巡邏的飛行保全，會用照射光搜尋入侵者。',facts:['被照射光照到：−5 秒','撞到無人機：−12 血量','被電暈後會停 4 秒']}],lookTitle:'選擇特務',lookHint:'選一位真人特務出任務。選擇會存在這個瀏覽器，不影響分數。',agentNames:{a:'A · 黑色緊身衣',b:'B · 攀岩吊帶',c:'C · 灰色防護衣',d:'D · 反光工作背心',e:'E · 運動服'},lookRandom:'隨機搭配',lookParts:{outfit:'服裝',hair:'髮型',hairCol:'髮色',skin:'膚色',acc:'配件'},lookNames:{stealth:'潛行戰術服',suit:'經典西裝',lab:'白色實驗袍',red:'紅色皮夾克',tech:'霓虹科技服',short:'短髮',pony:'馬尾',bob:'鮑伯頭',beanie:'毛帽',black:'黑色',brown:'棕色',blonde:'金色',silver:'銀灰',none:'無',goggles:'夜視鏡',shades:'墨鏡',s1:'膚色 1',s2:'膚色 2',s3:'膚色 3',s4:'膚色 4'},namePh:'例如 Amy 或 小熊',nameHint:'每人一個代號：填英文名字或暱稱，不要跟同學重複，每次都填同一個。不要填學號或電話。',nameTitle:'特務代號要填什麼？',nameText:'特務代號就是你在遊戲裡的名字，用來記住你的進度和每一次的成績，結局對話裡 Mia 教練也會叫這個名字。每個人自己玩、自己取一個代號，建議填英文名字或暱稱（例如 Amy、小熊），讓老師和同學認得出是你。代號不要跟同學重複，不然紀錄會混在一起；英文大小寫視為同一個（amy 和 Amy 一樣）。下次填同一個代號，就會接著原本的進度；換一個代號就會從任務 1 重新開始。「紀錄」頁大家都看得到代號，紀錄也會存到 Google Sheet，所以不要填學號、電話等個人資料。最多 40 個字。',kCleared:'已完成任務',kStars:'星星（滿分 18）',kBest:'平均最佳分數',
  needName:'輸入特務代號就能開始，並記錄你的進度。',nextGoal:n=>'下一個目標：完成任務 '+n+'。',allDone:'全部任務完成！',
- campaign:(t,a,s)=>['全部任務完成 · '+t,'你解鎖了全部五座金庫，平均最佳分數 '+a+'%，獲得 '+s+' / 15 顆星。重玩任務，挑戰拿滿所有星星吧！'],
+ campaign:(t,a,s)=>['全部任務完成 · '+t,'你完成了包含最終任務在內的全部六個任務，平均最佳分數 '+a+'%，獲得 '+s+' / 18 顆星。重玩任務，挑戰拿滿所有星星吧！'],
  titles:['策略大師','菁英創新家','堅毅特務'],
  best:b=>'最佳：'+b+'%',ready:'可挑戰',lockedNeed:n=>'任務 '+n+' 達 50% 才能解鎖',start:'開始',replay:'再玩一次',
  hp:'血量',time:'時間',files:'終端機',cash:'現金',customers:'顧客數',reputation:'聲譽',quit:'放棄任務',
  streak:n=>'連續答對 ×'+n,great:'答得好！',brilliant:'太厲害了，連續答對三題！',notQuite:k=>'差一點！最佳答案是 '+k+'。',seeEnding:'看結局',continue:'繼續任務',
  leave:'要離開這個任務嗎？目前的作答不會被儲存。',quitAsk:'要放棄這個任務嗎？目前的作答不會被儲存。',enterNameFirst:'請先輸入特務代號。',logout:'登出',loggedOut:'已登出，下一位請輸入自己的特務代號。',
+ kPw:'使用道具：Q = 時間凍結、R = 隱形斗篷',pwTitle:'道具（連續答對 2 題就得到 1 個）：',pwFreeze:n=>'❄ 時間凍結 ×'+n+'（Q）',pwCloak:n=>'✦ 隱形斗篷 ×'+n+'（R）',pwNames:{freeze:'時間凍結',cloak:'隱形斗篷'},
+ pwGot:k=>' 連續答對兩題！獲得道具：'+k+'。',pwNone:'還沒有這個道具。連續答對 2 題就能得到一個。',freezeOn:'時間凍結！雷射停 3 秒',cloakOn:'隱形斗篷！無人機 5 秒內看不到你',finalLocked:'任務 1–5 都達 50% 才能解鎖',
+ badgeTitle:'成就徽章',badgeHint:'邊玩邊收集徽章。標 * 的徽章只記在這個瀏覽器。',newBadges:'獲得新徽章：',
+ badges:{first:['初次出任務','完成任何一個任務'],perfect:['完美潛入','任一任務拿到 100%'],untouched:['毫髮無傷','沒碰到雷射、無人機和地板就逃脫 *'],lightning:['閃電特務','剩 60 秒以上就逃脫 *'],gadget:['道具達人','用過一次道具 *'],five:['五關制霸','完成任務 1–5'],final:['最終破關','完成任務 6'],stars:['星星收藏家','拿滿 18 顆星']},
+ rkTitle:'班級排行榜',rkHint:'先比總星星數（每個任務算最佳成績），再比完成任務數，最後比平均最佳分數。',rkRank:'名次',rkStars:'星星',rkCleared:'完成任務',rkAvg:'平均最佳',rkTries:'遊玩次數',rkYou:'（你）',
  correctOf:(c,t)=>'答對 '+c+' / '+t+' 題',yourAnswers:'你的作答',correct:'答對',missed:'答錯',notReached:'未作答',
  saving:'正在儲存結果…',savedBrowser:'已存在這個瀏覽器',saved:'已儲存',record:'紀錄',notSaved:'未儲存：',resultSaved:'結果已儲存。',
  aiTitle:'Mia 教練（AI）',aiHint:'由 Claude 給你個人化的回饋，並出一題額外的練習題。加分題不計分。',aiCoach:'取得 AI 回饋',aiBonus:'AI 加分題',
@@ -278,7 +298,7 @@ zh:{tagline:'商務創新潛行遊戲',titlePress:'按任意鍵或點一下開�
  mission:n=>'任務 '+n,timeLimit:s=>'時間限制：'+s+' 秒。',go:'開始任務',pause:'暫停',resume:'繼續',paused:'已暫停',soundOn:'音效：開',soundOff:'音效：關',musicOn:'♪ 音樂：開',musicOff:'♪ 音樂：關',arOn:'AR 模式：開',arOff:'AR 模式：關',arStart:'AR 模式：鏡頭畫面就是金庫，規則不變。',arNo:'這個瀏覽器無法開啟鏡頭。AR 模式需要能使用相機的瀏覽器，並透過 localhost 或 HTTPS 開啟。',arDenied:'相機權限被拒絕或找不到相機，AR 模式維持關閉。',attackBtn:'行動',
  introHelp:'吊在天花板的鋼索上，解鎖全部四台終端機，再從出口艙門逃脫。碰到雷射、保全無人機或地板感應器都會扣血。血量或時間用完，任務就失敗。',
  kMove:'沿著鋼索移動（也可以用方向鍵）',kPulse:'電擊脈衝：讓附近的無人機停擺 4 秒',kHack:'解鎖終端機（在終端機旁按 J 也可以）',kPause:'暫停',
- controls:'移動：W A S D 或方向鍵 · 電擊脈衝：J 或空白鍵 · 解鎖：E · 作答：1–4 · 暫停：Esc',
+ controls:'移動：W A S D 或方向鍵 · 電擊脈衝：J 或空白鍵 · 解鎖：E · 作答：1–4 · 道具：Q / R · 暫停：Esc',
  termOf:n=>'終端機 '+n+' / 4',unlock:'E：解鎖',exitLbl:'出口',okBonus:' 血量 +10、時間 +10 秒。',badPenalty:' 警報！血量 −15、時間 −10 秒。',
  hStart:'保持懸空：地板有感壓警報。',hTerm:'終端機在範圍內：按 E 解鎖。',hNearLaser:'注意：前方有雷射！',hLaser:'觸發雷射警報！血量 −15',hFloor:'踩到地板感應器！血量 −10',
  hDrone:'被保全無人機撞到！血量 −12',hDroneNear:'附近有保全無人機：按 J 電暈它，也別進入它的照射範圍。',hSpotted:'被無人機發現！時間 −5 秒',hLowHp:'血量偏低：遠離雷射和無人機！',
@@ -286,7 +306,7 @@ zh:{tagline:'商務創新潛行遊戲',titlePress:'按任意鍵或點一下開�
  caught:'被保全逮到了！',timeUp:'時間到！',escaped:'任務完成！',fight:'任務開始！',leftStats:(h,s)=>'剩餘血量：'+h+' · 剩餘時間：'+s+' 秒',
  stageLabel:'任務畫面。用 W A S D 移動，J 或空白鍵發出電擊脈衝，E 解鎖終端機。',
  warnTitle:'警示與提示',warns:['紅色雷射：碰到扣 15 點血量。虛線閃爍代表雷射即將開啟。','保全無人機：碰到扣 12 點血量。按 J 可以電暈它 4 秒。','無人機照射光：被照到會扣 5 秒。','地板感應器：碰到地板扣 10 點血量。','答錯題目：觸發警報，扣 15 點血量和 10 秒。答對則回復 10 點血量並加 10 秒。','剩下 20 秒時，計時器會變成紅色。'],
- steps:['在「關卡」頁輸入特務代號，你的進度和紀錄都會記在這個名字下。也可以選擇要派哪一位特務出任務。','在任務地圖選一個已開放的任務。任務 1 一開始就開放，之後每個任務在前一個任務得分達 50% 後解鎖。','閱讀任務簡報後按「開始任務」。你吊在天花板的鋼索上，用 W A S D 或方向鍵移動。手機請用畫面上的搖桿和「行動」按鈕。','移到終端機旁邊按 E 解鎖。每台終端機會出一題商業情境題，有四個選項（點選或按 1–4）。Mia 教練會馬上說明最佳答案。','答對會回復 10 點血量、加 10 秒，並增加現金、顧客和聲譽；答錯會觸發警報，扣 15 點血量和 10 秒。','注意畫面上的警示：雷射、保全無人機（按 J 電暈）、無人機照射光和地板感應器。','解鎖全部四台終端機後，在時間內從出口艙門逃脫。血量或時間歸零，任務就失敗，沒解鎖的終端機都算答錯。','接著進入結局：Mia 教練和你的特務會對話（按「下一句」），再看星星數和作答回顧，結果會自動儲存。選用：請 AI 教練給你回饋，或挑戰 AI 加分題（本機伺服器需設定 API 金鑰）。','寫下心得並儲存。到「紀錄」頁可以修改心得，也能看各任務正確率和分數趨勢圖。'],
+ steps:['在「關卡」頁輸入特務代號，你的進度和紀錄都會記在這個名字下。也可以選擇要派哪一位特務出任務。','在任務地圖選一個已開放的任務。任務 1 一開始就開放，之後每個任務在前一個任務得分達 50% 後解鎖。任務 6「最終任務」要等任務 1–5 都過關才會開放，題目會混合五種架構。','閱讀任務簡報後按「開始任務」。你吊在天花板的鋼索上，用 W A S D 或方向鍵移動。手機請用畫面上的搖桿和「行動」按鈕。','移到終端機旁邊按 E 解鎖。每台終端機會出一題商業情境題，有四個選項（點選或按 1–4）。題目和選項的順序每次都會打亂。Mia 教練會馬上說明最佳答案。','答對會回復 10 點血量、加 10 秒，並增加現金、顧客和聲譽；答錯會觸發警報，扣 15 點血量和 10 秒。連續答對 2 題會得到一個道具：時間凍結（Q）讓雷射停 3 秒，隱形斗篷（R）讓無人機 5 秒內看不到你。','注意畫面上的警示：雷射、保全無人機（按 J 電暈）、無人機照射光和地板感應器。','解鎖全部四台終端機後，在時間內從出口艙門逃脫。血量或時間歸零，任務就失敗，沒解鎖的終端機都算答錯。','接著進入結局：Mia 教練和你的特務會對話（按「下一句」），再看星星數和作答回顧，結果會自動儲存。選用：請 AI 教練給你回饋，或挑戰 AI 加分題（本機伺服器需設定 API 金鑰）。','寫下心得並儲存。到「紀錄」頁可以修改心得，也能看班級排行榜、各任務正確率和分數趨勢圖。拿到的徽章會顯示在「關卡」頁。'],
  levelsTitle:'任務與創新架構',starsTitle:'星星',starsText:'100% = 3 顆星 · 75% = 2 顆星 · 50% = 1 顆星',fiction:'NovaCup、特務 Nova 和所有情境都是虛構的教學範例。'}};
 
 /* ---------- question bank (English / 繁體中文) ---------- */
@@ -335,7 +355,8 @@ const LEVELS=[
  {a:0,en:{s:'Which of these is an example of sustaining innovation?',o:['The large chain adds premium flavors for its existing best customers','A new low-cost vending service for students','A simple product for people who have never bought drinks before','A cheaper product for an overlooked market'],e:'Sustaining innovations improve products for existing mainstream customers.'},
   zh:{s:'下列哪一個是延續性創新的例子？',o:['大型連鎖店為既有的主要顧客推出高級口味','為學生推出新的平價販賣服務','為從沒買過飲料的人推出簡單產品','為被忽略的市場推出更便宜的產品'],e:'延續性創新是為既有的主流顧客改良產品。'}},
  {a:3,en:{s:'NovaCup\'s vending-machine smoothies keep improving until they are good enough for mainstream customers. According to the theory, what happens next?',o:['Nothing changes in the market','NovaCup has to stop growing','Incumbents always win in the end','Mainstream customers start to adopt NovaCup, and disruption occurs'],e:'Disruption occurs when mainstream customers adopt the entrant\'s offering in large numbers.'},
-  zh:{s:'NovaCup 的販賣機果昔不斷改良，直到主流顧客也覺得夠好。根據理論，接下來會發生什麼事？',o:['市場不會有任何改變','NovaCup 必須停止成長','既有企業最後一定會贏','主流顧客開始採用 NovaCup，破壞就此發生'],e:'當主流顧客大量採用新進者的產品時，破壞就發生了。'}}]}
+  zh:{s:'NovaCup 的販賣機果昔不斷改良，直到主流顧客也覺得夠好。根據理論，接下來會發生什麼事？',o:['市場不會有任何改變','NovaCup 必須停止成長','既有企業最後一定會贏','主流顧客開始採用 NovaCup，破壞就此發生'],e:'當主流顧客大量採用新進者的產品時，破壞就發生了。'}}]},
+{id:6,final:true,en:{title:'Final Heist',framework:'All Five Frameworks',fwTalk:'all five frameworks',intro:'The last vault mixes questions from all five frameworks. Every run draws a new set.'},zh:{title:'最終任務',framework:'五大架構綜合',fwTalk:'五大架構',intro:'最後一座金庫，題目從五種架構隨機混合，每次都不一樣。'},q:[]}
 ];
 const ENDINGS=[
  {min:100,en:{title:'Market Leader',story:'Every decision was backed by the right framework. NovaCup becomes the brand that others try to copy.'},zh:{title:'市場領導者',story:'每個決策都有正確的架構支撐，NovaCup 成為別人爭相模仿的品牌。'}},
@@ -364,7 +385,7 @@ function applyLang(){
  el('levelsList').textContent=LEVELS.map(l=>l.id+' '+L(l).framework).join(' · ');
  el('mute').textContent=T(muted?'soundOff':'soundOn');bgmUi();el('arBtn').textContent=T(arStream?'arOn':'arOff');
  modePill();drawLevels();buildLook();buildCast();if(!el('records').hidden)drawRecords();
- if(game&&!el('quiz').hidden)ask(true);if(game&&!el('introBox').hidden)drawIntro();if(!el('end').hidden&&lastGame)drawEnding();
+ if(game)hudPw();if(game&&!el('quiz').hidden)ask(true);if(game&&!el('introBox').hidden)drawIntro();if(!el('end').hidden&&lastGame)drawEnding();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem('ventureQuestLang',lang);applyLang()});
 
@@ -410,22 +431,46 @@ const lvName=l=>T('mission')(l.id)+' · '+L(l).title;
 /* ---------- mission map ---------- */
 const mine=()=>{const p=el('player').value.trim().toLowerCase();return p?all.filter(r=>r.Player.toLowerCase()===p):[]};
 const best=lv=>Math.max(-1,...mine().filter(r=>+r.Level===lv).map(r=>+r.Score));
-const unlocked=lv=>lv===1||best(lv-1)>=50;
+const unlocked=lv=>LEVELS[lv-1]?.final?LEVELS.filter(l=>!l.final).every(l=>best(l.id)>=50):lv===1||best(lv-1)>=50;
 const starHtml=n=>'★'.repeat(n)+'<span class="off">'+'★'.repeat(3-n)+'</span>';
 function drawLevels(){
- const named=!!el('player').value.trim(),bests=LEVELS.map(l=>best(l.id)),cleared=bests.filter(b=>b>=50).length,stars=bests.reduce((s,b)=>s+(b>=0?starsFor(b):0),0),played=bests.filter(b=>b>=0);
- el('kCleared').textContent=cleared+'/5';el('kStars').textContent=stars;el('kBest').textContent=played.length?Math.round(played.reduce((a,b)=>a+b,0)/played.length)+'%':'–';
- el('progressBar').style.width=(100*cleared/LEVELS.length)+'%';
- el('progressText').textContent=named?(cleared===5?T('allDone'):T('nextGoal')(cleared+1)):T('needName');
- el('campaign').hidden=cleared<5;
- if(cleared===5){const avg=Math.round(played.reduce((a,b)=>a+b,0)/played.length),t=T('titles')[avg>=95?0:avg>=80?1:2],[h,p]=T('campaign')(t,avg,stars);el('cTitle').textContent=h;el('cText').textContent=p}
+ const N=LEVELS.length,named=!!el('player').value.trim(),bests=LEVELS.map(l=>best(l.id)),cleared=bests.filter(b=>b>=50).length,stars=bests.reduce((s,b)=>s+(b>=0?starsFor(b):0),0),played=bests.filter(b=>b>=0);
+ el('kCleared').textContent=cleared+'/'+N;el('kStars').textContent=stars;el('kBest').textContent=played.length?Math.round(played.reduce((a,b)=>a+b,0)/played.length)+'%':'–';
+ el('progressBar').style.width=(100*cleared/N)+'%';
+ el('progressText').textContent=named?(cleared===N?T('allDone'):T('nextGoal')(LEVELS.find(l=>best(l.id)<50).id)):T('needName');
+ el('campaign').hidden=cleared<N;
+ if(cleared===N){const avg=Math.round(played.reduce((a,b)=>a+b,0)/played.length),t=T('titles')[avg>=95?0:avg>=80?1:2],[h,p]=T('campaign')(t,avg,stars);el('cTitle').textContent=h;el('cText').textContent=p}
  el('levels').replaceChildren(...LEVELS.map(l=>{
-  const b=best(l.id),open=unlocked(l.id),c=document.createElement('div');c.className='lv'+(b>=50?' cleared':'')+(open?'':' locked');
+  const b=best(l.id),open=unlocked(l.id),c=document.createElement('div');c.className='lv'+(b>=50?' cleared':'')+(open?'':' locked')+(l.final?' final':'');
   c.innerHTML='<div class="badge">'+(open?l.id:'🔒')+'</div><span class="fw"></span><h3></h3><p></p><div class="stars">'+starHtml(b>=0?starsFor(b):0)+'</div><p class="st"></p>';
   c.querySelector('.fw').textContent=L(l).framework.toUpperCase();c.querySelector('h3').textContent=L(l).title;c.querySelector('p').textContent=L(l).intro;
-  c.querySelector('.st').textContent=(b>=0?T('best')(b):open?T('ready'):T('lockedNeed')(l.id-1))+' · ⏱ '+MAPS[l.id-1].time+'s';
+  c.querySelector('.st').textContent=(b>=0?T('best')(b):open?T('ready'):l.final?T('finalLocked'):T('lockedNeed')(l.id-1))+' · ⏱ '+MAPS[l.id-1].time+'s';
   const btn=document.createElement('button');btn.type='button';btn.className=open&&b<0?'accent':'ghost';btn.textContent=T(b>=0?'replay':'start');btn.disabled=!open||busy;btn.onclick=()=>start(l.id);c.append(btn);return c}));
+ drawBadges();
 }
+
+/* ---------- badges: most come from the saved records; the ones marked * are kept in this browser ---------- */
+const BADGES=['first','perfect','untouched','lightning','gadget','five','final','stars'];
+const BADGE_ICON={first:'1',perfect:'100',untouched:'♥',lightning:'⚡',gadget:'❄',five:'5',final:'6',stars:'★'};
+const bKey=()=>'vqBadges_'+el('player').value.trim().toLowerCase();
+const localBadges=()=>{try{return JSON.parse(localStorage.getItem(bKey())||'[]')}catch{return[]}};
+function addLocalBadges(ids){if(!ids.length||!el('player').value.trim())return;const s=new Set(localBadges());ids.forEach(i=>s.add(i));localStorage.setItem(bKey(),JSON.stringify([...s]))}
+function earned(){
+ if(!el('player').value.trim())return new Set();
+ const r=mine(),b=LEVELS.map(l=>best(l.id)),s=new Set(localBadges().filter(id=>BADGES.includes(id)));
+ if(r.length)s.add('first');if(r.some(x=>+x.Score>=100))s.add('perfect');
+ if(LEVELS.filter(l=>!l.final).every(l=>best(l.id)>=50))s.add('five');
+ if(LEVELS.filter(l=>l.final).every(l=>best(l.id)>=50))s.add('final');
+ if(b.reduce((a,v)=>a+(v>=0?starsFor(v):0),0)===LEVELS.length*3)s.add('stars');
+ return s}
+function drawBadges(){
+ const s=earned();el('badgeCount').textContent=s.size+' / '+BADGES.length;
+ el('badges').replaceChildren(...BADGES.map(id=>{const [n,d]=T('badges')[id],c=document.createElement('div'),got=s.has(id);c.className='bdg'+(got?' got':'');
+  c.innerHTML='<i aria-hidden="true"></i><b></b><span></span>';c.children[0].textContent=BADGE_ICON[id];c.children[1].textContent=(got?'✓ ':'')+n;c.children[2].textContent=d;return c}))}
+function showNewBadges(){
+ const g=lastGame,box=el('eBadges'),ids=g&&g.newBadges||[];box.hidden=!ids.length;if(!ids.length)return;
+ const lb=document.createElement('span');lb.textContent=T('newBadges');
+ box.replaceChildren(lb,...ids.map(id=>{const c=document.createElement('span');c.className='chip';c.textContent=BADGE_ICON[id]+' '+T('badges')[id][0];return c}))}
 
 /* ======================================================================
    Mission stage: the agent hangs from a ceiling cable (side view).
@@ -453,7 +498,10 @@ const MAPS=[
   drones:[{y:305,a:100,b:400,s:90},{y:125,a:500,b:860,s:100},{y:405,a:500,b:900,s:80}]},
  {time:125,start:90,exit:870,term:[[130,300],[380,440],[560,190],[830,330]],
   lasers:[{k:'v',y1:CEIL,y2:380,sweep:[200,330,70]},{k:'h',y:255,x1:240,x2:470,per:2.5,on:1.3,ph:0},{k:'v',x:470,y1:285,y2:FLOOR,per:2,on:1,ph:.6},{k:'v',y1:200,y2:FLOOR,sweep:[620,780,100]},{k:'h',y:120,x1:600,x2:WR,per:3,on:1.5,ph:1.5},{k:'h',y:420,x1:700,x2:WR,per:0}],
-  drones:[{y:205,a:120,b:460,s:100},{y:345,a:480,b:900,s:90},{y:465,a:150,b:450,s:70}]}];
+  drones:[{y:205,a:120,b:460,s:100},{y:345,a:480,b:900,s:90},{y:465,a:150,b:450,s:70}]},
+ {time:150,scene:2,start:90,exit:870,term:[[150,430],[350,215],[600,420],[830,250]],
+  lasers:[{k:'v',y1:CEIL,y2:360,sweep:[220,420,90]},{k:'h',y:300,x1:420,x2:640,per:2.4,on:1.2,ph:0},{k:'v',x:700,y1:300,y2:FLOOR,per:2.2,on:1.1,ph:.5},{k:'h',y:140,x1:620,x2:WR,per:3,on:1.5,ph:1.2},{k:'v',y1:190,y2:FLOOR,sweep:[740,900,80]}],
+  drones:[{y:150,a:120,b:480,s:100},{y:360,a:460,b:900,s:95},{y:465,a:150,b:500,s:80},{y:235,a:560,b:860,s:90}]}];
 
 /* ---------- room backgrounds (drawn once per mission) ---------- */
 const THEMES=[
@@ -614,7 +662,7 @@ async function arStart(){
 el('arBtn').onclick=()=>{arStream?arStop():arStart()};
 
 /* ---------- world ---------- */
-function makeWorld(id){const m=MAPS[id-1];return{id,map:m,t:0,time:m.time,
+function makeWorld(id){const m=MAPS[id-1];return{id,scene:m.scene||id,map:m,t:0,lt:0,freeze:0,cloak:0,time:m.time,
  agent:{x:m.start,y:CEIL+64,vx:0,vy:0,ang:0,inv:0,cd:0},
  terms:m.term.map(([x,y])=>({x,y,done:null})),lasers:m.lasers.map(o=>({...o})),
  drones:m.drones.map(d=>({x:(d.a+d.b)/2,y:d.y,a:d.a,b:d.b,s:d.s,dir:1,stun:0})),
@@ -635,7 +683,7 @@ function update(dt){
  const w=world,a=w.agent;w.t+=dt;
  for(const p of w.parts){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.kind==='coin')p.vy+=520*dt;else{p.vx*=.92;p.vy*=.92}}w.parts=w.parts.filter(p=>p.life>0);
  for(const x of w.texts){x.life-=dt;x.y-=36*dt}w.texts=w.texts.filter(x=>x.life>0);
- w.banner.t-=dt;w.hint.t-=dt;w.alarm=Math.max(0,w.alarm-dt);w.shake=Math.max(0,w.shake-dt);w.pulse=Math.max(0,w.pulse-dt);
+ w.banner.t-=dt;w.hint.t-=dt;w.alarm=Math.max(0,w.alarm-dt);w.shake=Math.max(0,w.shake-dt);w.pulse=Math.max(0,w.pulse-dt);w.freeze=Math.max(0,w.freeze-dt);w.cloak=Math.max(0,w.cloak-dt);if(w.freeze<=0)w.lt+=dt;
  if(w.phase==='fail'){w.phaseT+=dt;a.vy+=300*dt;if(w.phaseT>1.7&&!w.ended){w.ended=true;finish()}return}
  if(w.phase==='escape'){w.phaseT+=dt;a.y-=170*dt;if(w.phaseT>1.1&&!w.ended){w.ended=true;finish()}return}
  const before=Math.ceil(w.time);w.time-=dt;const after=Math.ceil(w.time);
@@ -647,12 +695,12 @@ function update(dt){
  a.ang+=(clamp(a.vx/230*.32,-.32,.32)-a.ang)*Math.min(1,dt*5);a.inv=Math.max(0,a.inv-dt);a.cd=Math.max(0,a.cd-dt);
  if(a.y>=FLOOR-29){if(a.inv<=0)hurt(10,T('hFloor'),null);a.vy=-260}
  const box=[a.x-11,a.y-42,a.x+11,a.y+28];w.warnCd-=dt;w.spotCd-=dt;
- for(const Lr of w.lasers){const s=lz(Lr,w.t);
+ if(w.freeze<=0)for(const Lr of w.lasers){const s=lz(Lr,w.lt);
   if(s.on&&touchesLaser(Lr,s,box,0)){if(a.inv<=0)hurt(15,T('hLaser'),Lr,s)}
   else if((s.on||s.warn)&&w.warnCd<=0&&touchesLaser(Lr,s,box,36)){hint(T('hNearLaser'));w.warnCd=4}}
  for(const d of w.drones){
   if(d.stun>0)d.stun-=dt;else{d.x+=d.dir*d.s*dt;if(d.x<d.a){d.x=d.a;d.dir=1}if(d.x>d.b){d.x=d.b;d.dir=-1}}
-  const dist=Math.hypot(d.x-a.x,d.y-(a.y-8));if(d.stun>0)continue;
+  const dist=Math.hypot(d.x-a.x,d.y-(a.y-8));if(d.stun>0||w.cloak>0)continue;
   if(dist<34&&a.inv<=0)hurt(12,T('hDrone'),d);
   if(dist<150)hint(T('hDroneNear'),'drone');
   if(w.spotCd<=0&&inCone(d,a.x,a.y-8,w.t)){w.spotCd=2.5;w.time=Math.max(.5,w.time-5);hudTime();floatText(a.x,a.y-60,'−5 s','#ffd36a');flash('dTime',-5,v=>v+' s');hint(T('hSpotted'));w.alarm=.35;sfx('alarm')}}
@@ -660,7 +708,7 @@ function update(dt){
  w.near=w.terms.find(t=>!t.done&&Math.hypot(t.x-a.x,t.y-a.y)<62)||null;if(w.near)hint(T('hTerm'),'term');
  if(w.terms.every(t=>t.done)&&Math.abs(a.x-w.map.exit)<44&&a.y<CEIL+86){w.phase='escape';w.phaseT=0;sfx('win');banner(T('escaped'),'#7ee8a8')}}
 function hurt(n,msg,src,s){
- const w=world,a=w.agent;game.hp=Math.max(0,game.hp-n);a.inv=1.2;w.alarm=.7;w.shake=.3;sfx('alarm');
+ const w=world,a=w.agent;game.hits++;game.hp=Math.max(0,game.hp-n);a.inv=1.2;w.alarm=.7;w.shake=.3;sfx('alarm');
  if(src===null)a.vy=-260;else if(src.k==='h')a.vy=(a.y-8>src.y?1:-1)*280;else if(src.k==='v')a.vx=(a.x>s.x?1:-1)*300;else{const dx=a.x-src.x,dy=a.y-8-src.y,m=Math.hypot(dx,dy)||1;a.vx=dx/m*300;a.vy=dy/m*300}
  floatText(a.x,a.y-64,'−'+n+' HP','#ff6b5a');flash('dHp',-n,v=>v);hint(msg);hud();
  if(game.hp<=0)return fail('hp');if(game.hp<=30)hint(T('hLowHp'),'lowhp')}
@@ -670,7 +718,7 @@ function action(){const w=world;if(!w||w.phase!=='play'||!running())return;if(w.
  for(const d of w.drones)if(d.stun<=0&&Math.hypot(d.x-a.x,d.y-(a.y-8))<100){d.stun=4;hit++;burst(d.x,d.y,14,'#7ee0ff',200,'spark')}
  if(hit){sfx('stun');hint(T('hStunned'))}}
 function tryHack(){const w=world;if(w&&w.phase==='play'&&running()&&w.near)hack(w.near)}
-function hack(t){const w=world;w.target=t;keys.clear();tv.x=tv.y=0;game.answered=false;el('quiz').hidden=false;quizAt=performance.now();sfx('hack');ask()}
+function hack(t){const w=world;w.target=t;keys.clear();tv.x=tv.y=0;game.answered=false;game.pwGot=null;el('quiz').hidden=false;quizAt=performance.now();sfx('hack');ask()}
 
 /* ---------- drawing ---------- */
 function drawHatch(c,x,exit,open,now){
@@ -692,10 +740,11 @@ function drawTerm(c,tm,now,near){
  if(near&&!tm.done){const s=T('unlock');c.font='700 14px system-ui,"Microsoft JhengHei"';const tw=c.measureText(s).width+20,by=y-52-Math.sin(now*5)*3;
   c.fillStyle='rgba(15,28,43,.9)';rr(c,x-tw/2,by,tw,26,13);c.fill();c.strokeStyle='#f0a83a';c.lineWidth=1.5;c.stroke();c.fillStyle='#fff';c.textAlign='center';c.fillText(s,x,by+18)}}
 function drawLaser(c,Lr,now){
- const s=lz(Lr,world.t),p=Lr.k==='h'?[[Lr.x1,Lr.y],[Lr.x2,Lr.y]]:[[s.x,Lr.y1],[s.x,Lr.y2]];
- for(const [px,py] of p){c.fillStyle='#232933';rr(c,px-7,py-7,14,14,3);c.fill();c.fillStyle=s.on?'#ff4b4b':s.warn?'#ffb04b':'#4a2424';c.beginPath();c.arc(px,py,3,0,7);c.fill()}
+ const s=lz(Lr,world.lt),p=Lr.k==='h'?[[Lr.x1,Lr.y],[Lr.x2,Lr.y]]:[[s.x,Lr.y1],[s.x,Lr.y2]];
+ for(const [px,py] of p){c.fillStyle='#232933';rr(c,px-7,py-7,14,14,3);c.fill();c.fillStyle=world.freeze>0?'#7ee0ff':s.on?'#ff4b4b':s.warn?'#ffb04b':'#4a2424';c.beginPath();c.arc(px,py,3,0,7);c.fill()}
  c.save();c.beginPath();c.moveTo(...p[0]);c.lineTo(...p[1]);
- if(s.on){c.shadowColor='#ff2a2a';c.shadowBlur=16;c.strokeStyle='rgba(255,60,60,.9)';c.lineWidth=4+Math.sin(now*30)*.6;c.stroke();c.shadowBlur=0;c.strokeStyle='#ffe3e3';c.lineWidth=1.2;c.stroke()}
+ if(world.freeze>0){c.setLineDash([4,10]);c.strokeStyle='rgba(126,224,255,.45)';c.lineWidth=2;c.stroke()}
+ else if(s.on){c.shadowColor='#ff2a2a';c.shadowBlur=16;c.strokeStyle='rgba(255,60,60,.9)';c.lineWidth=4+Math.sin(now*30)*.6;c.stroke();c.shadowBlur=0;c.strokeStyle='#ffe3e3';c.lineWidth=1.2;c.stroke()}
  else if(s.warn&&Math.floor(now*10)%2){c.setLineDash([6,8]);c.strokeStyle='rgba(255,150,80,.7)';c.lineWidth=2;c.stroke()}
  c.restore()}
 function drawCone(c,d,now){const ang=coneAng(d,world.t),ax=d.x,ay=d.y+12+Math.sin(now*3+d.a)*4,g=c.createRadialGradient(ax,ay,4,ax,ay,170),hot=world.spotCd>0;
@@ -808,7 +857,7 @@ function drawAgent(c,a,now){
  const w=world;if(a.inv>0&&Math.floor(a.inv*14)%2&&w.phase==='play')c.globalAlpha=.4;
  c.fillStyle='#c9d2dc';rr(c,a.x-13,CEIL-20,26,10,3);c.fill();c.fillStyle='#3a4352';for(const s of [-8,8]){c.beginPath();c.arc(a.x+s,CEIL-12,3,0,7);c.fill()}
  c.strokeStyle='#e8edf2';c.lineWidth=2;const py=agentAnchor();c.beginPath();c.moveTo(a.x,CEIL-10);c.lineTo(a.x,a.y+py);c.stroke();
- c.save();c.translate(a.x,a.y+py);c.rotate(a.ang+(w.phase==='play'?Math.sin(now*2)*.03:Math.sin(now*9)*.1));c.translate(0,-py);if(PH['bg'+w.id]&&!arStream){c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=10;c.shadowOffsetX=9;c.shadowOffsetY=12}else if(w.id!==1&&w.id!==3){c.shadowColor='rgba(220,235,255,.6)';c.shadowBlur=7}
+ c.save();c.translate(a.x,a.y+py);c.rotate(a.ang+(w.phase==='play'?Math.sin(now*2)*.03:Math.sin(now*9)*.1));c.translate(0,-py);if(PH['bg'+w.scene]&&!arStream){c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=10;c.shadowOffsetX=9;c.shadowOffsetY=12}else if(w.scene!==1&&w.scene!==3){c.shadowColor='rgba(220,235,255,.6)';c.shadowBlur=7}
  paintAgent(c,now,w.phase==='fail');
  c.restore();c.globalAlpha=1}
 function drawLook(){const cv2=el('lookCv');if(!cv2)return;const c=cv2.getContext('2d'),W=cv2.width,H=cv2.height;
@@ -878,7 +927,9 @@ function drawHud(c,w){
  const s=Math.ceil(w.time),txt=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),low=s<=20&&w.phase==='play';
  c.fillStyle='rgba(8,12,20,.75)';rr(c,404,8,152,38,10);c.fill();c.strokeStyle=low?'#ff5a4a':'#3a4558';c.lineWidth=1.5;c.stroke();
  c.font='700 22px ui-monospace,Consolas,monospace';c.textAlign='left';c.fillStyle=low&&Math.floor(performance.now()/400)%2?'#ff5a4a':low?'#ffb0a6':'#fff';c.fillText('⏱ '+txt,416,35);
- w.terms.forEach((t,i)=>{c.fillStyle=t.done==='ok'?'#3ddc84':t.done==='bad'?'#ff5a4a':'#3a4352';rr(c,574+i*20,18,14,18,3);c.fill();if(!t.done){c.strokeStyle='#f0a83a';c.lineWidth=1;c.stroke()}})}
+ w.terms.forEach((t,i)=>{c.fillStyle=t.done==='ok'?'#3ddc84':t.done==='bad'?'#ff5a4a':'#3a4352';rr(c,574+i*20,18,14,18,3);c.fill();if(!t.done){c.strokeStyle='#f0a83a';c.lineWidth=1;c.stroke()}});
+ const fx=[];if(w.freeze>0)fx.push(['❄ '+w.freeze.toFixed(1)+'s','#7ee0ff']);if(w.cloak>0)fx.push(['✦ '+w.cloak.toFixed(1)+'s','#c9b6ff']);
+ fx.forEach(([t,col],i)=>{const x=292-i*110;c.fillStyle='rgba(8,12,20,.75)';rr(c,x,8,100,38,10);c.fill();c.strokeStyle=col;c.lineWidth=1.5;c.stroke();c.font='700 18px ui-monospace,Consolas,monospace';c.fillStyle=col;c.textAlign='left';c.fillText(t,x+12,34)})}
 function render(now){
  const w=world,c=cx;if(!w)return;c.save();
  if(w.shake>0&&!RM)c.translate((Math.random()-.5)*12*w.shake,(Math.random()-.5)*12*w.shake);
@@ -887,15 +938,15 @@ function render(now){
   c.fillStyle='#9fb0c2';c.fillRect(0,CEIL-12,SW,5);
   c.save();c.beginPath();c.rect(0,FLOOR,SW,8);c.clip();c.fillStyle='#f0a83a';c.fillRect(0,FLOOR,SW,8);c.fillStyle='#1d3550';for(let x=-20;x<SW;x+=28){c.beginPath();c.moveTo(x,FLOOR+8);c.lineTo(x+10,FLOOR);c.lineTo(x+20,FLOOR);c.lineTo(x+10,FLOOR+8);c.fill()}c.restore();
   c.fillStyle='rgba(15,23,36,.55)';c.fillRect(0,CEIL,WL,FLOOR-CEIL);c.fillRect(WR,CEIL,SW-WR,FLOOR-CEIL)}
- else{const pl=photoLayer(w.id);if(pl){const a=w.agent;par.sx+=(par.x-par.sx)*.06;par.sy+=(par.y-par.sy)*.06;
+ else{const pl=photoLayer(w.scene);if(pl){const a=w.agent;par.sx+=(par.x-par.sx)*.06;par.sy+=(par.y-par.sy)*.06;
   const pk=RM?0:1,ox=clamp(-48-pk*((a.x-480)/480*36+par.sx*10),-96,0),oy=clamp(-27-pk*((a.y-280)/220*18+par.sy*7),-54,0);c.drawImage(pl,ox,oy)}
-  c.drawImage(bg(w.id),0,0)}
+  c.drawImage(bg(w.scene),0,0)}
  drawHatch(c,w.map.start,false,false,now);drawHatch(c,w.map.exit,true,w.terms.every(t=>t.done),now);
- for(const d of w.drones)if(d.stun<=0)drawCone(c,d,now);
+ c.globalAlpha=w.cloak>0?.25:1;for(const d of w.drones)if(d.stun<=0)drawCone(c,d,now);c.globalAlpha=1;
  for(const t of w.terms)drawTerm(c,t,now,t===w.near&&w.phase==='play');
  for(const Lr of w.lasers)drawLaser(c,Lr,now);
- for(const d of w.drones){c.save();if(PH['bg'+w.id]&&!arStream){c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=12;c.shadowOffsetX=10;c.shadowOffsetY=14}drawDrone(c,d,now);c.restore()}
- drawAgent(c,w.agent,now);
+ for(const d of w.drones){c.save();if(PH['bg'+w.scene]&&!arStream){c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=12;c.shadowOffsetX=10;c.shadowOffsetY=14}drawDrone(c,d,now);c.restore()}
+ if(w.cloak>0)c.globalAlpha=w.cloak<1&&Math.floor(now*8)%2?.75:.35;drawAgent(c,w.agent,now);c.globalAlpha=1;
  if(w.pulse>0){const a=w.agent,k=1-w.pulse/.32;c.strokeStyle=`rgba(126,224,255,${1-k})`;c.lineWidth=4;c.beginPath();c.arc(a.x,a.y-8,20+k*80,0,7);c.stroke()}
  for(const p of w.parts){c.globalAlpha=Math.max(0,p.life/p.max);c.fillStyle=p.col;c.beginPath();if(p.kind==='coin'){c.ellipse(p.x,p.y,4*Math.abs(Math.sin(now*8+p.vx)),4,0,0,7)}else c.arc(p.x,p.y,p.r,0,7);c.fill()}c.globalAlpha=1;
  c.font='800 18px system-ui,"Microsoft JhengHei"';c.textAlign='center';c.lineWidth=4;c.strokeStyle='rgba(10,15,25,.8)';
@@ -922,6 +973,7 @@ addEventListener('keydown',e=>{
  if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();togglePause();return}
  if(!el('pauseBox').hidden)return;
  if(KM[e.code]){keys.add(KM[e.code]);e.preventDefault();return}
+ if(!e.repeat&&(e.code==='KeyQ'||e.code==='KeyR')){e.preventDefault();usePw(e.code==='KeyQ'?'freeze':'cloak');return}
  if(!e.repeat&&e.code==='KeyE'){e.preventDefault();tryHack()}
  else if(!e.repeat&&(e.code==='KeyJ'||e.code==='Space'||e.code==='KeyK')){e.preventDefault();action()}});
 addEventListener('keyup',e=>{if(KM[e.code])keys.delete(KM[e.code])});addEventListener('blur',()=>keys.clear());
@@ -935,37 +987,51 @@ function moveJoy(e){const r=joy.getBoundingClientRect(),x=(e.clientX-r.left-r.wi
 joy.onpointerdown=e=>{joy.setPointerCapture(e.pointerId);moveJoy(e)};joy.onpointermove=e=>{if(joy.hasPointerCapture(e.pointerId))moveJoy(e)};
 joy.onpointerup=joy.onpointercancel=()=>{tv.x=tv.y=0;joy.firstChild.style.transform=''};
 el('actBtn').onpointerdown=e=>{e.preventDefault();action()};
+/* Power-ups: every 2 correct answers in a row earn one. Time Freeze switches the lasers off for 3 s; the cloak hides the agent from drones for 5 s. */
+function usePw(k){const w=world;if(!w||!game||w.phase!=='play'||!running())return;
+ if(game.pw[k]<=0){hint(T('pwNone'));return}if(w[k]>0)return;
+ game.pw[k]--;game.usedPw=true;w[k]=k==='freeze'?3:5;banner(T(k==='freeze'?'freezeOn':'cloakOn'),k==='freeze'?'#7ee0ff':'#c9b6ff');sfx('stun');hudPw();cv.focus()}
+function hudPw(){if(!game)return;for(const [k,id] of [['freeze','pwFreeze'],['cloak','pwCloak']]){const b=el(id);b.textContent=T(id)(game.pw[k]);b.classList.toggle('has',game.pw[k]>0)}}
+el('pwFreeze').onclick=()=>usePw('freeze');el('pwCloak').onclick=()=>usePw('cloak');
 
 /* ---------- play flow ---------- */
 function start(id){
  if(!el('player').value.trim()){show('home');note(T('enterNameFirst'));el('player').focus();return}
- game={level:LEVELS[id-1],i:0,correct:0,answers:[],streak:0,answered:false,...START,hp:100,fail:null};
+ const lv=LEVELS[id-1];game={level:lv,qs:pickQs(lv),i:0,correct:0,answers:[],streak:0,answered:false,...START,hp:100,fail:null,hits:0,pw:{freeze:0,cloak:0},usedPw:false,pwGot:null};
  el('msg').textContent='';show('play');world=makeWorld(id);BGM.play('mission');BGM.level(0);
  el('quiz').hidden=true;el('pauseBox').hidden=true;el('introBox').hidden=false;drawIntro();hud();startLoop();el('go').focus()}
+/* Questions come in a new order every run, and so do the answer choices. Answers are saved with the original question number and letter,
+   so records stay comparable. Mission 6 takes one random question from each of four random frameworks (saved as mission-question, e.g. 3-2). */
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function pickQs(lv){
+ const pool=lv.final?shuffle(LEVELS.filter(l=>!l.final)).slice(0,4).map(l=>{const n=Math.floor(Math.random()*l.q.length);return{q:l.q[n],n,from:l}}):shuffle(lv.q.map((q,n)=>({q,n,from:lv})));
+ return pool.map(x=>({...x,perm:shuffle(x.q.en.o.map((_,j)=>j))}))}
+const qTag=(g,x)=>g.level.final?x.from.id+'-'+(x.n+1):String(x.n+1);
 function drawIntro(){const lv=game.level;el('iLevel').textContent=T('mission')(lv.id)+' · '+L(lv).framework;el('iTitle').textContent=L(lv).title;el('iText').textContent=L(lv).intro+' '+T('timeLimit')(MAPS[lv.id-1].time)}
 function begin(){if(el('introBox').hidden)return;el('introBox').hidden=true;BGM.level(1);cv.focus();banner(T('fight'),'#ffd36a');hint(T('hStart'),'start');sfx('open')}
 el('go').onclick=begin;
 function hudTime(){if(!world)return;const s=Math.ceil(world.time);el('hTime').textContent=s+' s';el('hTime').classList.toggle('low',s<=20)}
 function hud(){if(!game)return;el('hHp').textContent=game.hp;el('hpBar').style.width=game.hp+'%';el('hpBar').classList.toggle('low',game.hp<=30);
  el('hCash').textContent=money(game.cash);el('hCust').textContent=game.cust.toLocaleString('en-US');el('hRep').textContent=game.rep;
- if(world){el('qCount').textContent=world.terms.filter(t=>t.done).length+' / 4';hudTime()}}
+ if(world){el('qCount').textContent=world.terms.filter(t=>t.done).length+' / 4';hudTime()}hudPw()}
 function flash(id,v,fmt){const d=el(id);d.textContent=(v>0?'+':'−')+fmt(Math.abs(v));d.className='delta '+(v>0?'up':'down');void d.offsetWidth;d.classList.add('show')}
 function ask(redraw){
- const {level,i}=game,q=L(level.q[i]);
- el('termTag').textContent=T('termOf')(i+1);el('qLevel').textContent=lvName(level)+' · '+L(level).framework;el('qText').textContent=q.s;
+ const {level,i}=game,x=game.qs[i],q=L(x.q);
+ el('termTag').textContent=T('termOf')(i+1);el('qLevel').textContent=lvName(level)+' · '+L(x.from).framework;el('qText').textContent=q.s;
  el('streak').textContent=game.streak>=2?T('streak')(game.streak):'';
- el('opts').replaceChildren(...q.o.map((t,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML='<span class="k">'+String.fromCharCode(65+k)+'</span><span></span>';b.lastChild.textContent=t;b.onclick=()=>answer(k);return b}));
+ el('opts').replaceChildren(...x.perm.map((j,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML='<span class="k">'+String.fromCharCode(65+k)+'</span><span></span>';b.lastChild.textContent=q.o[j];b.onclick=()=>answer(k);return b}));
  if(redraw&&game.answered)return markAnswer(game.lastPick);
  el('feedback').hidden=true;el('next').hidden=true;el('quizPanel').focus()}
 function markAnswer(k){
- const qq=game.level.q[game.i],q=L(qq),ok=k===qq.a;
- [...el('opts').children].forEach((b,j)=>{b.disabled=true;if(j===qq.a)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
- el('fbHead').textContent=ok?(game.streak>=3?T('brilliant'):T('great')):T('notQuite')(String.fromCharCode(65+qq.a));
- el('fbText').textContent=' '+q.e+(ok?T('okBonus'):T('badPenalty'));el('feedback').hidden=false;
+ const x=game.qs[game.i],q=L(x.q),r=x.perm.indexOf(x.q.a),ok=k===r;
+ [...el('opts').children].forEach((b,j)=>{b.disabled=true;if(j===r)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
+ el('fbHead').textContent=ok?(game.streak>=3?T('brilliant'):T('great')):T('notQuite')(String.fromCharCode(65+r));
+ el('fbText').textContent=' '+q.e+(ok?T('okBonus'):T('badPenalty'))+(game.pwGot?T('pwGot')(T('pwNames')[game.pwGot]):'');el('feedback').hidden=false;
  el('next').textContent=T(game.hp<=0?'seeEnding':'continue');el('next').hidden=false}
 function answer(k){
- if(game.answered||performance.now()-quizAt<300)return;const ok=k===game.level.q[game.i].a,d=ok?GAIN:LOSS;
- game.answered=true;game.lastPick=k;game.streak=ok?game.streak+1:0;if(ok)game.correct++;game.answers.push((game.i+1)+':'+String.fromCharCode(65+k)+(ok?'✓':'✗'));
+ if(game.answered||performance.now()-quizAt<300)return;const x=game.qs[game.i],ok=x.perm[k]===x.q.a,d=ok?GAIN:LOSS;
+ game.answered=true;game.lastPick=k;game.streak=ok?game.streak+1:0;if(ok)game.correct++;game.answers.push(qTag(game,x)+':'+String.fromCharCode(65+x.perm[k])+(ok?'✓':'✗'));
+ if(ok&&game.streak%2===0){game.pwGot=Math.random()<.5?'freeze':'cloak';game.pw[game.pwGot]++}
  game.cash+=d.cash;game.cust=Math.max(0,game.cust+d.cust);game.rep=Math.max(0,Math.min(100,game.rep+d.rep));
  if(ok){game.hp=Math.min(100,game.hp+10);world.time+=10}else{game.hp=Math.max(0,game.hp-15);world.time=Math.max(1,world.time-10)}
  hud();flash('dCash',d.cash,money);flash('dCust',d.cust,v=>v.toLocaleString('en-US'));flash('dRep',d.rep,v=>v);flash('dHp',ok?10:-15,v=>v);flash('dTime',ok?10:-10,v=>v+' s');
@@ -994,12 +1060,12 @@ const TALK={
        zh:[['m','金庫封鎖了，{name}。'],['a','差一點就到出口了。'],['m','每答對一題加 10 秒。規劃更短的路線，再挑戰一次。']]}};
 let vnT=null;
 function endScene(g){
- const key=g.fail||endingFor(g.p).min,total=g.level.q.length,name=(el('player').value.trim()||(lang==='zh'?'特務':'Agent')),
-  vars={name,fw:L(g.level).framework,c:g.correct,n:total,w:total-g.correct},
+ const key=g.fail||endingFor(g.p).min,total=g.qs.length,name=(el('player').value.trim()||(lang==='zh'?'特務':'Agent')),
+  vars={name,fw:L(g.level).fwTalk||L(g.level).framework,c:g.correct,n:total,w:total-g.correct},
   lines=TALK[key][lang==='zh'?'zh':'en'].map(([w,t])=>[w,t.replace(/\{(\w+)\}/g,(_,k)=>vars[k])]),
   pick=AGENTS[agentPick]?agentPick:'a',ag=AGENTS[pick],box=el('scene');
  box.innerHTML='';const vn=document.createElement('div');vn.className='vn'+(g.fail?' fail':'');
- vn.innerHTML='<img class="vnBg" alt="" src="'+PHOTO_SRC['bg'+g.level.id]+'"><div class="vnAg" style="position:absolute"><div class="vnCable" style="left:'+(ag.ax*100)+'%;bottom:'+((1-ag.ay)*100)+'%"></div><img alt="" src="'+PHOTO_SRC['ag_'+pick]+'"></div><img class="vnMia" alt="" src="'+PHOTO_SRC.mia_cut+'">'+
+ vn.innerHTML='<img class="vnBg" alt="" src="'+PHOTO_SRC['bg'+(MAPS[g.level.id-1].scene||g.level.id)]+'"><div class="vnAg" style="position:absolute"><div class="vnCable" style="left:'+(ag.ax*100)+'%;bottom:'+((1-ag.ay)*100)+'%"></div><img alt="" src="'+PHOTO_SRC['ag_'+pick]+'"></div><img class="vnMia" alt="" src="'+PHOTO_SRC.mia_cut+'">'+
   '<div class="vnBox" role="group" aria-live="polite"><div class="vnDots">'+lines.map(()=>'<i></i>').join('')+'</div><span class="vnName"></span><p></p><button type="button" class="vnNext"></button></div>';
  vn.setAttribute('role','img');vn.setAttribute('aria-label',lang==='zh'?'結局對話：Mia 教練與特務':'Ending talk: Coach Mia and the agent');
  box.append(vn);
@@ -1015,22 +1081,25 @@ function endScene(g){
  nx.onclick=next;vn.querySelector('.vnBox').onclick=next;showLine()}
 const endOf=g=>g.fail?FAILS[g.fail]:endingFor(g.p);
 function drawEnding(){
- const g=lastGame,total=g.level.q.length,p=g.p,end=L(endOf(g)),st=starsFor(p);
+ const g=lastGame,total=g.qs.length,p=g.p,end=L(endOf(g)),st=starsFor(p);
  endScene(g);el('eLevel').textContent=lvName(g.level);el('eTitle').textContent=end.title;el('eStars').innerHTML=starHtml(st);
  el('eScore').textContent=p+'%';el('eStory').textContent=end.story+(lang==='zh'?'（'+T('correctOf')(g.correct,total)+'）':' ('+T('correctOf')(g.correct,total)+')')+' '+T('leftStats')(g.hp,g.timeLeft);
  el('eCash').textContent=money(g.cash);el('eCust').textContent=g.cust.toLocaleString('en-US');el('eRep').textContent=g.rep;
- el('eReview').replaceChildren(...g.level.q.map((q,i)=>{const li=document.createElement('li'),a=g.answers[i],ok=a.endsWith('✓'),s=document.createElement('span');s.className=ok?'ok':'no';s.textContent=T(ok?'correct':a.includes(':-')?'notReached':'missed');li.append(s,' – '+L(q).s);return li}));
+ el('eReview').replaceChildren(...g.qs.map(({q},i)=>{const li=document.createElement('li'),a=g.answers[i],ok=a.endsWith('✓'),s=document.createElement('span');s.className=ok?'ok':'no';s.textContent=T(ok?'correct':a.includes(':-')?'notReached':'missed');li.append(s,' – '+L(q).s);return li}));
+ showNewBadges();
 }
 async function finish(){
- const g=game,w=world,total=g.level.q.length;if(!g)return;
- for(let j=g.answers.length;j<total;j++)g.answers.push((j+1)+':-✗');
+ const g=game,w=world;if(!g)return;const total=g.qs.length;
+ for(let j=g.answers.length;j<total;j++)g.answers.push(qTag(g,g.qs[j])+':-✗');
  const p=Math.round(100*g.correct/total);lastGame={...g,p,timeLeft:Math.ceil(w?w.time:0)};const end=endOf(lastGame);game=null;
+ const had=earned();addLocalBadges([...(!g.fail&&g.hits===0?['untouched']:[]),...(!g.fail&&lastGame.timeLeft>=60?['lightning']:[]),...(g.usedPw?['gadget']:[])]);
  drawEnding();el('eReflection').value='';el('aiText').hidden=true;el('bonusBox').hidden=true;el('aiBox').hidden=!aiOn;el('nextLevel').hidden=true;
  el('eSaved').textContent=T('saving');show('end');setBusy(true);last=null;BGM.play(g.fail?'fail':'win');
  try{last=await call('saveAttempt',{Player:el('player').value.trim(),Level:g.level.id,LevelTitle:g.level.en.title,Answers:g.answers.join(';'),Correct:g.correct,Total:total,Ending:end.en.title,Reflection:''});
   el('eSaved').textContent=T(mode==='practice'?'savedBrowser':'saved')+' · '+T('record')+' '+String(last.ID).slice(0,8);await load(true);note(T('resultSaved'))}
  catch(e){el('eSaved').textContent=T('notSaved')+(e.message||e);note(e.message||String(e))}
- setBusy(false);el('nextLevel').hidden=!(p>=50&&g.level.id<LEVELS.length)}
+ const now=earned();lastGame.newBadges=BADGES.filter(id=>now.has(id)&&!had.has(id));showNewBadges();drawBadges();
+ setBusy(false);el('nextLevel').hidden=!(p>=50&&g.level.id<LEVELS.length&&unlocked(g.level.id+1))}
 el('saveReflection').onclick=async()=>{
  if(!last)return note(T('noSaveNoReflect'));
  setBusy(true);try{const r=await call('updateReflection',{ID:last.ID,Reflection:el('eReflection').value,UpdatedAt:last.UpdatedAt});last={...last,...r};await load(true);note(T('reflSaved'))}catch(e){note(e.message||String(e))}setBusy(false)};
@@ -1039,12 +1108,12 @@ el('again').onclick=()=>lastGame&&start(lastGame.level.id);el('nextLevel').oncli
 /* ---------- AI Coach (local server only; the API key stays on the server) ---------- */
 el('aiCoach').onclick=async()=>{
  const g=lastGame;if(!g)return;setBusy(true);note(T('thinking'));
- try{const missed=g.level.q.map((q,i)=>({q,a:g.answers[i]})).filter(x=>x.a.endsWith('✗')).map(({q,a})=>({scenario:L(q).s,chosen:a.includes(':-')?T('notReached'):L(q).o[a.charCodeAt(a.indexOf(':')+1)-65],correct:L(q).o[q.a]}));
+ try{const missed=g.qs.map(({q},i)=>({q,a:g.answers[i]})).filter(x=>x.a.endsWith('✗')).map(({q,a})=>({scenario:L(q).s,chosen:a.includes(':-')?T('notReached'):L(q).o[a.charCodeAt(a.indexOf(':')+1)-65],correct:L(q).o[q.a]}));
   const r=await post('/api/ai/coach',{level:L(g.level).title,framework:g.level.en.framework,score:g.p,missed,lang});el('aiText').textContent=r.text;el('aiText').hidden=false;note(T('aiReady'))}
  catch(e){note(e.message||String(e))}setBusy(false)};
 el('aiBonus').onclick=async()=>{
  const g=lastGame;if(!g)return;setBusy(true);note(T('writingBonus'));
- try{const q=await post('/api/ai/bonus',{level:g.level.en.title,framework:g.level.en.framework,avoid:g.level.q.map(x=>x.en.s),lang});
+ try{const q=await post('/api/ai/bonus',{level:g.level.en.title,framework:g.level.en.framework,avoid:g.qs.map(x=>x.q.en.s),lang});
   el('bText').textContent=T('bonus')+q.scenario;el('bFb').hidden=true;el('bonusBox').hidden=false;
   el('bOpts').replaceChildren(...q.options.map((t,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML='<span class="k">'+String.fromCharCode(65+k)+'</span><span></span>';b.lastChild.textContent=t;
    b.onclick=()=>{[...el('bOpts').children].forEach((x,j)=>{x.disabled=true;if(j===q.answer)x.classList.add('right');else if(j===k)x.classList.add('wrong')});el('bFb').textContent=(k===q.answer?T('bonusRight'):T('bonusBest')(String.fromCharCode(65+q.answer)))+q.explanation;el('bFb').hidden=false};return b}));
@@ -1063,7 +1132,7 @@ function drawRecords(){
  el('who').replaceChildren(new Option(T('allPlayers'),''),...players.map(p=>new Option(p,p)));el('who').value=players.includes(w)?w:'';
  const rows=shown(),avg=rows.length?Math.round(rows.reduce((s,r)=>s+ +r.Score,0)/rows.length):0;
  el('recSummary').textContent=rows.length?T('summary')(rows.length,avg,new Set(rows.map(r=>r.Player)).size):T('noAttempts');
- el('chartLevels').innerHTML=barChart(rows);el('chartTrend').innerHTML=lineChart(rows.slice(0,12).reverse());
+ drawBoard();el('chartLevels').innerHTML=barChart(rows);el('chartTrend').innerHTML=lineChart(rows.slice(0,12).reverse());
  el('recRows').replaceChildren(...rows.map(r=>{
   const tr=document.createElement('tr'),td=t=>{const c=document.createElement('td');c.textContent=t;tr.append(c);return c},lv=LEVELS[+r.Level-1];
   td(new Date(r.CreatedAt).toLocaleString(lang==='zh'?'zh-TW':'en-US'));td(r.Player);td(lv?lvName(lv):r.Level);td(r.Score+'% ('+r.Correct+'/'+r.Total+')');td(endingText(r.Ending));td(r.Answers.replace(/;/g,' '));
@@ -1072,6 +1141,17 @@ function drawRecords(){
    try{await call('updateReflection',{ID:r.ID,Reflection:t,UpdatedAt:r.UpdatedAt});await load(true);note(T('reflUpdated'))}catch(e){note(e.message||String(e))}setBusy(false)};
   c.append(b);tr.append(c);return tr}));
 }
+/* Class leaderboard: one row per agent name (capital letters ignored), built from every saved record. */
+function drawBoard(){
+ const me=el('player').value.trim().toLowerCase(),by={};
+ for(const r of all){const k=String(r.Player).trim().toLowerCase();if(!k)continue;(by[k]=by[k]||{name:String(r.Player).trim(),rows:[]}).rows.push(r)}
+ const list=Object.entries(by).map(([k,{name,rows}])=>{const b=LEVELS.map(l=>Math.max(-1,...rows.filter(r=>+r.Level===l.id).map(r=>+r.Score))),pl=b.filter(v=>v>=0);
+  return{k,name,stars:b.reduce((a,v)=>a+(v>=0?starsFor(v):0),0),cleared:b.filter(v=>v>=50).length,avg:pl.length?Math.round(pl.reduce((a,v)=>a+v,0)/pl.length):0,tries:rows.length}})
+  .sort((x,y)=>y.stars-x.stars||y.cleared-x.cleared||y.avg-x.avg||x.tries-y.tries);
+ if(!list.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent=T('noAttempts');tr.append(td);el('rkRows').replaceChildren(tr);return}
+ let rank=0;el('rkRows').replaceChildren(...list.map((p,i)=>{const q=list[i-1];if(!q||q.stars!==p.stars||q.cleared!==p.cleared||q.avg!==p.avg)rank=i+1;
+  const tr=document.createElement('tr'),td=(t,cls)=>{const c=document.createElement('td');c.textContent=t;if(cls)c.className=cls;tr.append(c)};if(p.k===me)tr.className='me';
+  td(rank<=3?['🥇','🥈','🥉'][rank-1]:String(rank),'rk');td(p.name+(p.k===me?T('rkYou'):''));td('★ '+p.stars+' / '+LEVELS.length*3);td(p.cleared+' / '+LEVELS.length);td(p.avg+'%');td(String(p.tries));return tr}))}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function barChart(rows){
  const W=460,H=240,L0=38,B=42,Tp=28,bw=(W-L0-10)/LEVELS.length,y=v=>Tp+(H-Tp-B)*(1-v/100);

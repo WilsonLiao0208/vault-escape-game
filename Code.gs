@@ -2,7 +2,7 @@
 // Every finished level is saved as one row in the "Attempts" sheet (create),
 // the page lists all attempts (read), and players can edit their reflection later (update).
 const FIELDS = ['ID','Player','Level','LevelTitle','Answers','Correct','Total','Score','Accuracy','Ending','Reflection','CreatedAt','UpdatedAt'];
-const LEVELS = 5;
+const LEVELS = 6;
 
 // Run once from the editor (Run ▶ setup) in the Apps Script project bound to your Google Sheet.
 function setup() {

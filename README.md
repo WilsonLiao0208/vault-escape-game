@@ -9,6 +9,9 @@ Track B (AI Educational Game) final project. NovaCup, a fictional drink startup,
 | 3 | Test and Learn | Lean Startup | 135 s |
 | 4 | Find a Blue Ocean | Blue Ocean Strategy | 130 s |
 | 5 | Disrupt the Market | Disruptive Innovation | 125 s |
+| 6 | Final Heist | All five frameworks (mixed) | 150 s |
+
+Mission 6 opens when missions 1–5 are all cleared (50% or more). Each run takes one question from each of four random frameworks.
 
 ## Controls
 | Key | Action |
@@ -17,6 +20,7 @@ Track B (AI Educational Game) final project. NovaCup, a fictional drink startup,
 | J or Space | Stun pulse: stops nearby drones for 4 seconds |
 | E (or J next to a terminal) | Unlock a terminal and open its question |
 | 1–4 or click | Answer |
+| Q / R | Use a power-up: Time Freeze / Invisibility Cloak |
 | Esc | Pause |
 
 On a phone, use the on-screen joystick and the Action button.
@@ -72,11 +76,13 @@ Original music, synthesized live in the browser (Web Audio). There are no audio 
 - Floor sensor: −10 HP if you touch the floor.
 - Correct answer: +10 HP, +10 seconds, and more cash, customers and reputation.
 - Wrong answer: the alarm goes off, costing −15 HP and −10 seconds.
+- Power-ups: every 2 correct answers in a row earn one at random. **Time Freeze** (Q) switches the lasers off for 3 seconds; the **Invisibility Cloak** (R) hides the agent from drones (no contact damage, no light beam) for 5 seconds.
+- Questions and answer choices are shuffled every run. Answers are saved with the original question number and letter (Mission 6 uses mission-question, e.g. `3-2:B✓`), so records stay comparable.
 - Unlock all four terminals, then escape through the exit hatch. If HP or time reaches zero, the mission fails ("Caught by Security" or "Out of Time"), and terminals that were not reached count as missed.
 - On-screen hints explain each warning when it first happens. Examples: "Warning: laser ahead!", "Terminal in range: press E to unlock it." and "20 seconds left – hurry!".
 
 ## Core features
-1. **Mission select**: a mission map with locks, stars and campaign progress. A mission unlocks when the player scores at least 50% on the mission before it.
+1. **Mission select**: a mission map with locks, stars (18 in total) and campaign progress. A mission unlocks when the player scores at least 50% on the mission before it; Mission 6 needs missions 1–5.
 2. **Action stage**: a canvas side view with five illustrated rooms, an animated agent, lasers, drones, a timer, HP, warnings and sound effects.
 3. **Scenario questions**: four per mission, with instant feedback from Coach Mia.
 4. **Ending**: an ending and stars based on the score, plus a review of every answer.
@@ -84,8 +90,9 @@ Original music, synthesized live in the browser (Web Audio). There are no audio 
    - Every finished mission is saved as a new row in a Google Sheet (create).
    - The Records page lists all attempts (read).
    - Reflections can be edited later (update).
-6. **Charts**: accuracy by mission (average and best) and the score trend.
+6. **Charts and leaderboard**: accuracy by mission (average and best), the score trend, and a class leaderboard ranked by total stars, then missions cleared, then average best score.
 7. **AI Coach** (local server with an API key): Claude gives personal feedback on missed questions and writes an extra, unscored bonus question.
+8. **Badges**: eight badges on the Missions page (First Mission, Perfect Run, Untouched*, Lightning Agent*, Gadget Pro*, Five Vaults, Final Heist, Star Collector). Badges marked * are kept in the browser; the rest come from the saved records.
 
 ## Files
 | File | Purpose |
