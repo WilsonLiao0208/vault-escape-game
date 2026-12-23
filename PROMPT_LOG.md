@@ -77,6 +77,7 @@
 | 67 | Code.gs跟Index貼好了也部署了[新網址]這是新的然後token有換了 | Put the new Apps Script URL in .env (the new token was already saved there), restarted the local server, and checked that it reads the Google Sheet with the new URL and token. |
 | 68 | 好，送一筆測試 | With approval, sent one Mission 6 test record (player "Test", 3 of 4 correct) through the local server. Apps Script accepted level 6 and the Records list read it back (75%). The user can delete that row from the Sheet later. |
 | 69 | 幫我把城市打開我只要電腦一職開者別人就能連到對八 | Started 啟動.bat and 分享給同學.bat in their own windows. The game runs on localhost:3220 and both decks got the new link and QR code, but the Cloudflare quick-tunnel address was not published in public DNS (tried twice, several minutes each), so classmates could not reach it yet. Also found that the computer is set to sleep after 3 minutes, which would cut the link. |
+| 70 | 好，改成插電時永不睡眠 | Set Windows sleep on AC power to never (battery stays at 3 minutes) and checked that hibernate on AC is also off. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
