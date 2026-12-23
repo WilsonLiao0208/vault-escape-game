@@ -37,7 +37,7 @@ The room photo moves slightly with the agent, the mouse and the phone's tilt (pa
 
 ## Agent name
 
-Everyone plays on their own, so each person types their own agent name on the Missions page: an English name or a nickname (for example **Amy** or **Bear**) that the teacher and classmates will recognise. Do not use a name a classmate already uses, or the records will mix (capital letters do not matter). Use the same name every time: progress, unlocked missions and records are kept under that name. Do not use your student ID, phone number or other personal details, because everyone can see the names on the Records page and the records are saved to Google Sheet. Up to 40 characters.
+Everyone plays on their own, so each person types their own agent name on the Missions page: an English name or a nickname (for example **Amy** or **Bear**) that the teacher and classmates will recognise. Do not use a name a classmate already uses, or the records will mix (capital letters do not matter). Use the same name every time: progress, unlocked missions and records are kept under that name. Do not use your student ID, phone number or other personal details, because everyone can see the names on the Records page and the records are saved to Google Sheet. Up to 40 characters. The name is kept only while the browser tab is open; after closing the tab, or after pressing **Log out** next to the name box, the next player types their own name.
 
 ## Choose your agent
 
