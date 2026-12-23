@@ -65,6 +65,7 @@
 | 55 | （截圖：簡報第 2 頁 d = 0.29、d = 0.36）這個是甚麼 | Explained the effect sizes from Wouters et al. (2013) on slide 2: what Cohen's d means and how to say it in the talk. |
 | 56 | 然後這個跟商務智慧有關係嗎 / 我是說遊戲 | Explained that the game teaches business innovation frameworks (the topic chosen at the start), and that its link to business intelligence is the data part: cloud records, charts and data-driven teaching. Offered a business intelligence mission as an option. |
 | 57 | 那ppt可以改的在更好看一點嗎?然後要標楷體 / 然後不要有太抽象的字要白話文 / 人性化一點 | Rebuilt the 13 slides: Chinese in 標楷體 and English in Times New Roman, larger text, game photos on the text-only slides, and plain everyday wording on every slide and in the speaker notes. Updated the presenter script to the new notes (about 9 min 50 s including the demo). The share QR placeholders still work with 分享給同學.bat. |
+| 58 | 好，PDF也改成白話 | Rewrote the game guide PDF in plain everyday wording (titles, tables, flowchart and diagram labels, the summaries of the four studies), in the same 標楷體 / Times New Roman fonts as the slides. It is now 11 pages. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
