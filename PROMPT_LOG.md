@@ -71,6 +71,7 @@
 | 61 | 然後遊戲登出之後為甚麼會繼續應該是要輸樹姓名這樣殘能知道每個人進度在哪八 | The agent name was saved in the browser, so the next person on the same computer continued as the last player. Now the name lasts only while the tab is open, the old saved name is cleared, and a Log out button next to the name box clears it so the next player types their own name. |
 | 62 | 那還可以加甚麼?遊戲可以變得有趣 | Suggested features that make the game more fun and still tie to learning (class leaderboard, badges, shuffled questions, power-ups, a final mixed mission), with a recommendation of which to build first. No code changed yet. |
 | 63 | 好，排行榜、徽章、題目隨機都做,然後4,5也要加 | Added a class leaderboard (Records page), eight badges, shuffled questions and answer choices (saved with the original question number and letter), power-ups earned by 2 correct answers in a row (Time Freeze: lasers off 3 s; Invisibility Cloak: drones blind 5 s), and Mission 6 Final Heist that mixes questions from all five frameworks. Raised the level limit to 6 in server.js and Code.gs, tested on a separate local server, and updated both decks, both scripts, the PDF and the README. |
+| 64 | 好，重拍截圖更新簡報跟PDF | Retook the screenshots on a separate test server with test data (Time Freeze in use, a quiz with the power-up message, the ending with new badges, six-mission charts, the mission map with badges, the class leaderboard) and rebuilt both decks and the PDF with them. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
