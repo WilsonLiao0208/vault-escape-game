@@ -60,6 +60,7 @@
 | 50 | Index貼好了也部署了 …/exec 這是新的 | Checked the new web app: it serves the v16 game and reads the sheet with the same token. Pointed the local server at the new deployment. The browser tab still showed the old title because the Code.gs in Apps Script was older, so I copied the current Code.gs for pasting. |
 | 51 | Code.gs貼好了也部署了 …/exec 這是新的 | Checked the web app again: the game and the sheet work, but the tab title is still the old name, so the deployment is not yet serving the new Code.gs. Listed what to check in Apps Script. |
 | 52 | 改好了，我直接給你一個新的 …/exec | Checked the new web app: the tab title is 金庫大逃脫, the page is the v16 game, and it reads the sheet with the same token. Pointed the local server at it. |
+| 53 | 然後apiket也接上了八 / 那ppt的內容都有包含道嗎 | Restarted the local server and checked the API key with a model lookup. Checked the 13 slides against the teacher's 12-slide outline and the minimum requirements, and updated the prompt count on slide 5 to 53. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
