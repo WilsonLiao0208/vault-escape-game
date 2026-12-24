@@ -80,6 +80,7 @@
 | 70 | 好，改成插電時永不睡眠 | Set Windows sleep on AC power to never (battery stays at 3 minutes) and checked that hibernate on AC is also off. |
 | 71 | 分享給同學還是打不開 / 那電腦打得開嗎 / 我是說用別人的電腦也要打得開來啊 | Found that the game server window had closed and restarted it. Tried five Cloudflare quick-tunnel links, over QUIC and HTTP/2: each connected to Cloudflare, but none was published in public DNS, so other computers could not open them. The problem is on the free quick-tunnel side, not in the game. Proposed other ways to share the link. |
 | 72 | 現在網址能用了嗎 / 我是說給別人的 | The game server and share link had both stopped. Restarted 啟動.bat and 分享給同學.bat. This time Cloudflare published the new link in public DNS, and the home page and status check both answered through it, so other computers can open it. Both decks got the new link and QR code. |
+| 73 | 昨天為甚麼會壞掉 | Explained what the logs showed: the tunnels connected to Cloudflare, but Cloudflare never published their addresses, and the game server window had also closed. The exact cause on Cloudflare's side is not known; free quick tunnels come with no uptime guarantee. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
