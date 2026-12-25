@@ -82,6 +82,7 @@
 | 72 | 現在網址能用了嗎 / 我是說給別人的 | The game server and share link had both stopped. Restarted 啟動.bat and 分享給同學.bat. This time Cloudflare published the new link in public DNS, and the home page and status check both answered through it, so other computers can open it. Both decks got the new link and QR code. |
 | 73 | 昨天為甚麼會壞掉 | Explained what the logs showed: the tunnels connected to Cloudflare, but Cloudflare never published their addresses, and the game server window had also closed. The exact cause on Cloudflare's side is not known; free quick tunnels come with no uptime guarantee. |
 | 74 | 那我電腦不關可以用對吧 | Confirmed that the link keeps working while the computer stays on and plugged in (sleep on AC power is set to never, battery still sleeps after 3 minutes), both windows stay open and the network stays connected. Listed what would break it. |
+| 75 | 網址再幫我開一次，能不能跟[另一個系統]的網址一樣開一個新網址 | The game server and share link had both been closed again. Restarted them; the new link resolved in public DNS and the home page answered through it, and both decks got the new link and QR code. Explained the options for a fixed address that does not change on every restart. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
