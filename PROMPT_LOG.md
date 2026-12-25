@@ -83,6 +83,7 @@
 | 73 | 昨天為甚麼會壞掉 | Explained what the logs showed: the tunnels connected to Cloudflare, but Cloudflare never published their addresses, and the game server window had also closed. The exact cause on Cloudflare's side is not known; free quick tunnels come with no uptime guarantee. |
 | 74 | 那我電腦不關可以用對吧 | Confirmed that the link keeps working while the computer stays on and plugged in (sleep on AC power is set to never, battery still sleeps after 3 minutes), both windows stay open and the network stays connected. Listed what would break it. |
 | 75 | 網址再幫我開一次，能不能跟[另一個系統]的網址一樣開一個新網址 | The game server and share link had both been closed again. Restarted them; the new link resolved in public DNS and the home page answered through it, and both decks got the new link and QR code. Explained the options for a fixed address that does not change on every restart. |
+| 76 | 我是說[…]開頭的那個能不能學之前[…]給他一個專屬網址，不要用[…]的 | Set up a fixed link with its own name for the game, kept apart from the user's other system. Added a `--url` option to `share_qr.py` so that fixed link and its QR code go into both decks. The scripts that open and close the fixed link stay outside this repo. The user logs in once in the browser. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 

@@ -5,6 +5,7 @@ puts the link and QR code into the slides (the Chinese and English decks in the
 folder above this one) and opens a page with a large QR code for the class.
 
     python share_qr.py <cloudflared log file>
+    python share_qr.py --url <fixed link>      (skip the tunnel, just write this link)
 """
 import base64, io, json, os, re, sys, tempfile, time, urllib.request, zipfile, html
 
@@ -115,6 +116,13 @@ img{{width:min(62vh,80vw);background:#fff;border:6px solid #f0a83a;border-radius
 
 
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "--url":      # a fixed link made some other way
+        url = sys.argv[2].rstrip("/")
+        print("\n  給同學的網址：" + url + "\n")
+        png = qr_png(url)
+        print("  " + update_slides(url, png))
+        show_page(url, png)
+        return
     url = wait_for_link(sys.argv[1])
     if not url:
         print("  90 秒內沒有拿到網址。請看另一個視窗的訊息，關掉後再執行一次。")
