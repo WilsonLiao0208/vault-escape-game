@@ -89,6 +89,7 @@
 | 79 | 選擇題要大改所以把這10題加進選擇題改原本題目變成新的 | Replaced all 20 business-framework questions. The five missions now cover data basics, cleaning, transformation, levels of analytics and statistical thinking: 10 questions adapted from the NotebookLM quiz and 10 new NovaCup scenarios, in both languages. Changed the interface, ending talk and AI prompts to the data theme. |
 | 80 | 希望可以也有簡答題 / 繼續做 | Added a short-answer question as the final lock on the exit hatch. Claude marks it by meaning; keywords are the fallback. Played all six missions on a separate test server and checked AI marking with four sample answers. |
 | 81 | 然後幫我把網址打開 | Started the game server and a new share link. The link served v19 from outside, and both decks got the new link and QR code. |
+| 82 | 然後這個金庫大逃脫要改…考題要改有相關金融的…先以闖關的模式闖完關之後再問題目…每一關都要有劇情…闖關的時候也要有提示…也可以有前情提要 / 繼續做下去 | Turned the game into one continuing bank case in six missions. Each mission now has a recap and briefing, a stage with four clue files, the questions after the escape, and an ending that leads to the next mission. Rewrote all 20 multiple-choice and 5 short-answer questions as finance cases, each with a matching hint. Played all six missions on a separate test server. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
@@ -121,5 +122,6 @@
 | v17 | The agent name is no longer remembered after the tab closes; a Log out / 登出 button next to the name box lets the next player start with their own name. |
 | v18 | Shuffled questions and answer choices, power-ups (Time Freeze, Invisibility Cloak), Mission 6 Final Heist, eight badges and a class leaderboard. `server.js` and `Code.gs` accept level 6. |
 | v19 | New data-analytics question set (20 questions) and a short-answer final lock in every mission, marked by AI or by keywords. |
+| v20 | Finance story mode: recap, briefing, clue files with hints, questions after the escape, and a story ending. Correct answers no longer change HP or time; clue files do. A failed stage is not scored or saved. |
 
 The git history of this folder (`git log`) records the committed versions.

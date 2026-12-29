@@ -1,29 +1,35 @@
-# 金庫大逃脫 – Data Analytics Stealth Game
+# 金庫大逃脫 – Financial Data Stealth Game
 
-Track B (AI Educational Game) final project. NovaCup, a fictional drink startup, has a Data Vault in lockdown. The player is **Agent Nova**. Agent Nova hangs from a ceiling cable, dodges lasers and security drones, and unlocks four terminals in each room. Each terminal asks a question about data. The interface works in English and Traditional Chinese.
+Track B (AI Educational Game) final project. $5 million has vanished from **NovaBank**, a fictional bank, and a thief called **Shadow** has locked every vault. The player is **Agent Nova**, who hangs from a ceiling cable, dodges lasers and security drones, and collects clue files. The questions apply data analytics to finance: loans, transfers, customer risk, trading and investment reports. The interface works in English and Traditional Chinese.
 
-| Mission | Title | Data topic | Time limit |
-|---|---|---|---|
-| 1 | Know Your Data | Data Basics | 150 s |
-| 2 | Clean Up the Mess | Data Cleaning | 140 s |
-| 3 | Reshape the Numbers | Data Transformation | 135 s |
-| 4 | Ask the Right Question | Levels of Analytics | 130 s |
-| 5 | Weigh the Evidence | Statistical Thinking | 125 s |
-| 6 | Final Heist | All five topics (mixed) | 150 s |
+| Mission | Title | Topic | Story | Time limit |
+|---|---|---|---|---|
+| 1 | The Fake Loan Files | Financial Data Basics | The AI approved loans that nobody can repay | 150 s |
+| 2 | The 3 a.m. Transfer | Cleaning Financial Data | Someone messed up the bank records | 140 s |
+| 3 | Who Owns Account K-17? | Transforming Financial Data | Find the owner of a nameless account | 135 s |
+| 4 | Shadow's Next Move | Levels of Financial Analytics | What happened, why, what next, what to do | 130 s |
+| 5 | The Perfect Fund Report | Statistical Thinking in Finance | Is the director's result real or luck? | 125 s |
+| 6 | The Midnight Transfer | All five topics (mixed) | Stop $50 million from leaving | 150 s |
 
-Mission 6 opens when missions 1–5 are all cleared (50% or more). Each run takes one question from each of four random topics.
+**How a mission runs**
+1. **Story:** a recap of the case so far, then a talk with Coach Mia (it can be skipped).
+2. **Stage:** find four clue files and leave through the exit hatch. In each file the player taps the odd row, and Mia explains the idea behind it. A wrong tap costs nothing.
+3. **Questions, after the escape:** four multiple-choice questions and one short answer. Each multiple-choice question matches one clue file, and **Look at the clue** shows the hint again. There is no time limit.
+4. **Ending:** what the evidence means and where the case goes next.
 
-Each of missions 1–5 has four questions: two adapted from the author's NotebookLM data quiz and two new NovaCup scenarios on the same topic.
+Mission 6 opens when missions 1–5 are all cleared (50% or more). Each run takes one clue and its question from each of four random topics.
 
-**Short answer:** after the four terminals, the exit hatch asks one short-answer question (one per topic; Mission 6 picks a topic at random), so a run has five scored questions. With a Claude API key, Claude marks the answer by its meaning (`/api/ai/grade`). Without a key, or if the call fails, the page checks for key words. A wrong short answer lowers the score but costs no HP or time.
+Each of missions 1–5 has four questions: two adapted from the author's NotebookLM data quiz and rewritten as finance cases, and two new ones on the same topic.
+
+**Short answer:** one per topic; Mission 6 picks a topic at random. With a Claude API key, Claude marks the answer by its meaning (`/api/ai/grade`). Without a key, or if the call fails, the page checks for key words.
 
 ## Controls
 | Key | Action |
 |---|---|
 | W A S D or arrow keys | Move along the cable (left, right, up, down) |
 | J or Space | Stun pulse: stops nearby drones for 4 seconds |
-| E (or J next to a terminal) | Unlock a terminal and open its question |
-| 1–4 or click | Answer |
+| E (or J next to a terminal) | Open a clue file |
+| 1–4 or click | Choose a row in a clue file, or answer a question |
 | Q / R | Use a power-up: Time Freeze / Invisibility Cloak |
 | Esc | Pause |
 
@@ -31,7 +37,7 @@ On a phone, use the on-screen joystick and the Action button.
 
 ## Characters
 
-The home page introduces the three characters: **Agent Nova** (the player, drawn in the chosen look), **Coach Mia** (explains every answer; gives AI feedback when a Claude API key is set) and the **security drone** (its light beam costs 5 seconds, touching it costs 12 HP, a stun pulse stops it for 4 seconds).
+The home page introduces the three characters: **Agent Nova** (the player, drawn in the chosen look), **Coach Mia** (tells the story, explains every clue and answer; gives AI feedback when a Claude API key is set) and the **security drone** (its light beam costs 5 seconds, touching it costs 12 HP, a stun pulse stops it for 4 seconds).
 
 ## Title screen
 
@@ -53,7 +59,7 @@ The agent is a real person cut out of a photo. Pick one of five agents in 選擇
 
 ## Ending talk
 
-When a mission ends, the ending screen shows the mission room with your agent on the cable and Coach Mia (a cut-out of Pexels photo 9304682). They talk in three short lines; click **Next** to go on, and **Replay** to hear it again. What they say depends on the result: 100%, 75% or more, 50% or more, below 50%, caught by security, or out of time. The lines use your agent name, the mission's framework and your score. This works without an API key; the optional AI Coach feedback below still needs one.
+When a mission ends, the ending screen shows the mission room with your agent on the cable and Coach Mia (a cut-out of Pexels photo 9304682). They talk about the result and, after a pass, about what the evidence shows; click **Next** to go on, and **Replay** to hear it again. What they say depends on the result: 100%, 75% or more, 50% or more, below 50%, caught by security, or out of time. The lines use your agent name, the mission's framework and your score. This works without an API key; the optional AI Coach feedback below still needs one.
 
 ## Agent look (old, fallback)
 On the home page, choose Agent Nova's outfit (stealth suit, classic suit, lab coat, leather jacket or neon tech suit), hair style, hair colour, skin tone and accessory, or press **Random look**. The preview updates at once, the choice is saved in the browser, and it does not change the score or the cloud record.
@@ -78,20 +84,20 @@ Original music, synthesized live in the browser (Web Audio). There are no audio 
 - Laser beam: −15 HP. A blinking dashed line means the beam is about to switch on.
 - Security drone: −12 HP if touched. Drone light beam: −5 seconds if it spots you.
 - Floor sensor: −10 HP if you touch the floor.
-- Correct answer: +10 HP, +10 seconds, and more cash, customers and reputation.
-- Wrong answer: the alarm goes off, costing −15 HP and −10 seconds.
-- Power-ups: every 2 correct answers in a row earn one at random. **Time Freeze** (Q) switches the lasers off for 3 seconds; the **Invisibility Cloak** (R) hides the agent from drones (no contact damage, no light beam) for 5 seconds.
+- Clue file: +10 HP and +10 seconds.
+- Correct answer: +$1 million recovered, more clients helped and more bank trust. A wrong answer lowers clients helped, bank trust and the score, but not HP or time.
+- Power-ups: every 2 clue files earn one at random. **Time Freeze** (Q) switches the lasers off for 3 seconds; the **Invisibility Cloak** (R) hides the agent from drones (no contact damage, no light beam) for 5 seconds.
 - Questions and answer choices are shuffled every run. Answers are saved with the original question number and letter (Mission 6 uses mission-question, e.g. `3-2:B✓`), so records stay comparable.
-- Unlock all four terminals, then escape through the exit hatch. If HP or time reaches zero, the mission fails ("Caught by Security" or "Out of Time"), and terminals that were not reached count as missed.
-- On-screen hints explain each warning when it first happens. Examples: "Warning: laser ahead!", "Terminal in range: press E to unlock it." and "20 seconds left – hurry!".
+- Open all four clue files, then escape through the exit hatch. If HP or time reaches zero, the run fails ("Caught by Security" or "Out of Time"). It is not scored or saved, and Play again goes straight back to the stage.
+- On-screen hints explain each warning when it first happens. Examples: "Warning: laser ahead!", "Clue file in range: press E to open it." and "20 seconds left – hurry!".
 
 ## Core features
 1. **Mission select**: a mission map with locks, stars (18 in total) and campaign progress. A mission unlocks when the player scores at least 50% on the mission before it; Mission 6 needs missions 1–5.
 2. **Action stage**: a canvas side view with five illustrated rooms, an animated agent, lasers, drones, a timer, HP, warnings and sound effects.
-3. **Scenario questions**: four per mission, with instant feedback from Coach Mia.
+3. **Story, clues and questions**: a continuing case, a clue file for every question, and instant feedback from Coach Mia.
 4. **Ending**: an ending and stars based on the score, plus a review of every answer.
 5. **Cloud records**:
-   - Every finished mission is saved as a new row in a Google Sheet (create).
+   - Every completed mission is saved as a new row in a Google Sheet (create).
    - The Records page lists all attempts (read).
    - Reflections can be edited later (update).
 6. **Charts and leaderboard**: accuracy by mission (average and best), the score trend, and a class leaderboard ranked by total stars, then missions cleared, then average best score.
@@ -132,7 +138,7 @@ Opening `Index.html` directly in a browser also works. In that case it runs in p
 5. The `/exec` URL is the online game. To let the local server save to the same sheet, put the URL in `GAS_URL` and the token in `GAS_TOKEN` in `.env`, then restart.
 
 ## Test case from the brief
-Play Mission 1, answer three terminals correctly and miss exactly one, then escape through the exit hatch. Check that:
-- the score is 75%, with 2 stars and the ending "Growing Venture";
+Play Mission 1, open the four clue files, escape through the exit hatch, then answer four questions correctly and miss exactly one. Check that:
+- the score is 80%, with 2 stars and the ending "Strong Evidence";
 - a new row appears in the Attempts sheet;
-- the Records chart shows 75% for Mission 1.
+- the Records chart shows 80% for Mission 1.
