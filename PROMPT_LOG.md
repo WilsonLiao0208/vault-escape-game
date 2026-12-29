@@ -98,6 +98,7 @@
 | 88 | 標題改好了，再幫我測一次 | Read the Google Sheet again, locally and through the share link: the header error is gone and both reads work. The sheet returns 0 records. Saving was not tested, because that would add a row to the real sheet. |
 | 89 | 好，送一筆測試 | With approval, sent one Mission 1 test record (player "Test", 4 of 5 correct) through the local server. The Google Sheet saved it and the list read it back (80%). The user can delete that row later. |
 | 90 | 幫我生關於這個遊戲的PPT 5~10分鐘不要太多 | Made a short deck about the v22 game: 8 slides plus references, in Chinese and English, with new screenshots (test data), and one speaker script with both languages and a Q&A (about 7–8 minutes with a 2-minute demo). share_qr.py now updates these decks too. |
+| 91 | 這個遊戲會讓我學到甚麼能力 | Explained the skills each mission practices: checking data quality, cleaning data, transforming and comparing data, the levels of analytics, and statistical thinking, plus judging AI results. Noted that the learning effect has not been formally tested. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
