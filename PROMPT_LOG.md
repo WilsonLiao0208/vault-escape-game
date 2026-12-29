@@ -94,6 +94,7 @@
 | 84 | 然後選錯誤的選項可以提示他或是跟他講錯誤的劇情然後是錯誤,然後看能不能改成逃亡的方式,保全追然後有射光 / 繼續做下去 | Wrong choices now show what would have gone wrong in the story (60 short stories in each language), then the right answer and Mia's explanation. A wrong tap in a clue file gives a small nudge. Guards chase the player and fire light shots that can be dodged. The fourth clue file starts an alarm escape: every guard gives chase and the exit opens after 10 seconds. |
 | 85 | 然後ggpgle sheet要更新嗎 | Checked: `Code.gs` has not changed since v18, so nothing needs to be pasted again. A read test failed with "Check the Attempts headers": row 1 of the Attempts sheet no longer matches the expected column names (or the tab was renamed). Gave the header row to restore. |
 | 86 | 然後網址有更新能用了嗎 | The share link was closed. Reopened it and checked through the public address that v22, the room photos and the status check load. Both decks got the new link and QR code. |
+| 87 | 現在index跟google sheet的程式碼要改嗎 | Explained that neither has to change for the local game and the share link. `Code.gs` is the same since v18. `Index.html` only needs pasting into Apps Script if the Apps Script link itself is used, because that copy is an old version. The sheet's header row is a separate fix. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
