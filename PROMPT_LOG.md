@@ -96,6 +96,7 @@
 | 86 | 然後網址有更新能用了嗎 | The share link was closed. Reopened it and checked through the public address that v22, the room photos and the status check load. Both decks got the new link and QR code. |
 | 87 | 現在index跟google sheet的程式碼要改嗎 | Explained that neither has to change for the local game and the share link. `Code.gs` is the same since v18. `Index.html` only needs pasting into Apps Script if the Apps Script link itself is used, because that copy is an old version. The sheet's header row is a separate fix. |
 | 88 | 標題改好了，再幫我測一次 | Read the Google Sheet again, locally and through the share link: the header error is gone and both reads work. The sheet returns 0 records. Saving was not tested, because that would add a row to the real sheet. |
+| 89 | 好，送一筆測試 | With approval, sent one Mission 1 test record (player "Test", 4 of 5 correct) through the local server. The Google Sheet saved it and the list read it back (80%). The user can delete that row later. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
