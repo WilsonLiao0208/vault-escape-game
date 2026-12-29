@@ -12,7 +12,7 @@ import base64, io, json, os, re, sys, tempfile, time, urllib.request, zipfile, h
 import qrcode
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DECKS = [os.path.join(os.path.dirname(HERE), f) for f in ("金庫大逃脫_期末報告.pptx", "金庫大逃脫_期末報告_英文版.pptx")]
+DECKS = [os.path.join(os.path.dirname(HERE), f) for f in ("金庫大逃脫_簡報.pptx", "金庫大逃脫_簡報_英文版.pptx", "金庫大逃脫_期末報告.pptx", "金庫大逃脫_期末報告_英文版.pptx")]
 LAST = os.path.join(HERE, ".share_url")          # the link now written in the slides
 PLACEHOLDERS = ["（執行「分享給同學.bat」後自動產生網址）", "(Run 分享給同學.bat to create the link)"]
 OLD_LINK = re.compile(r"https://[a-z0-9-]+\.trycloudflare\.com")
