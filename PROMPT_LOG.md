@@ -88,6 +88,7 @@
 | 78 | 你先幫我讀讀看[網址]這個 NotebookLM 能不能讀到 | Opened the shared NotebookLM page in a headless browser without signing in and read it: a 10-question quiz on data quality and data analysis, with answers and explanations. The game was not changed. |
 | 79 | 選擇題要大改所以把這10題加進選擇題改原本題目變成新的 | Replaced all 20 business-framework questions. The five missions now cover data basics, cleaning, transformation, levels of analytics and statistical thinking: 10 questions adapted from the NotebookLM quiz and 10 new NovaCup scenarios, in both languages. Changed the interface, ending talk and AI prompts to the data theme. |
 | 80 | 希望可以也有簡答題 / 繼續做 | Added a short-answer question as the final lock on the exit hatch. Claude marks it by meaning; keywords are the fallback. Played all six missions on a separate test server and checked AI marking with four sample answers. |
+| 81 | 然後幫我把網址打開 | Started the game server and a new share link. The link served v19 from outside, and both decks got the new link and QR code. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
