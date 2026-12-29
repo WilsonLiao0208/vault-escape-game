@@ -13,7 +13,7 @@ Track B (AI Educational Game) final project. $5 million has vanished from **Nova
 
 **How a mission runs**
 1. **Story:** a recap of the case so far, then a talk with Coach Mia (it can be skipped).
-2. **Stage:** find four clue files and leave through the exit door. In each file the player taps the odd row, and Mia explains the idea behind it. A wrong tap costs nothing.
+2. **Stage:** find four clue files. In each file the player taps the odd row, and Mia explains the idea behind it. A wrong tap costs nothing and gives a small nudge. The fourth file sets off the alarm: every guard chases the player and fires light shots, and the exit opens after 10 seconds.
 3. **Questions, after the escape:** four multiple-choice questions and one short answer. Each multiple-choice question matches one clue file, and **Look at the clue** shows the hint again. There is no time limit.
 4. **Ending:** what the evidence means and where the case goes next.
 
@@ -31,7 +31,7 @@ Each of missions 1–5 has four questions: two adapted from the author's Noteboo
 | Space | Jump over a low laser |
 | C or Shift (hold) | Crouch under a high laser; guards also see you less easily |
 | E or left click | Open a clue file |
-| J | Jammer: guards' flashlights go dark for 4 seconds (8 seconds to recharge) |
+| J | Jammer: stops the guards for 4 seconds (8 seconds to recharge) |
 | 1–4 or click | Choose a row in a clue file, or answer a question |
 | Q / R | Use a power-up: Time Freeze / Invisibility Cloak |
 | Esc or P | Pause |
@@ -42,7 +42,7 @@ Each of missions 1–5 has four questions: two adapted from the author's Noteboo
 
 ## Characters
 
-The home page introduces **Agent Nova** (the player), **Coach Mia** (tells the story, explains every clue and answer; gives AI feedback when a Claude API key is set) and the **security guard** (walks a fixed route with a flashlight; the jammer darkens it for 4 seconds).
+The home page introduces **Agent Nova** (the player), **Coach Mia** (tells the story, explains every clue and answer; gives AI feedback when a Claude API key is set) and the **security guard** (walks a fixed route with a flashlight, chases the player when the light finds them; the jammer stops the guard for 4 seconds).
 
 ## Title screen
 
@@ -88,17 +88,18 @@ Original music, synthesized live in the browser (Web Audio). There are no audio 
 - HP starts at 100. Each mission has its own time limit.
 - Rotating laser: −15 HP. Jump over the low one, crouch under the high one. A hint appears just before it reaches you.
 - Laser fence: −15 HP while it is on. It blinks, so walk through while it is off.
-- Guard: −12 HP and −5 seconds if the flashlight stays on you for about half a second, or if you bump into the guard.
+- Guard: if the flashlight stays on you for about half a second, the guard chases you for 7 seconds. Being caught costs 12 HP and 5 seconds.
+- Light shot: a chasing guard stops, a blue ball of light grows for 0.6 seconds, then a shot flies at you. Step aside or crouch. A hit costs 8 HP.
 - Clue file: +10 HP and +10 seconds.
-- Correct answer: +$1 million recovered, more clients helped and more bank trust. A wrong answer lowers clients helped, bank trust and the score, but not HP or time.
+- Correct answer: +$1 million recovered, more clients helped and more bank trust. A wrong answer lowers clients helped, bank trust and the score, but not HP or time. It also shows what would have gone wrong in the story.
 - Power-ups: every 2 clue files earn one at random. **Time Freeze** (Q) switches the lasers off for 3 seconds; the **Invisibility Cloak** (R) hides the agent from the guards for 5 seconds.
 - Questions and answer choices are shuffled every run. Answers are saved with the original question number and letter (Mission 6 uses mission-question, e.g. `3-2:B✓`), so records stay comparable.
-- Open all four clue files, then escape through the exit door. If HP or time reaches zero, the run fails ("Caught by Security" or "Out of Time"). It is not scored or saved, and Play again goes straight back to the stage.
+- When all four clue files are open, the alarm starts: all guards chase you (missions 1–4 get a second guard), the laser fences switch off, and the exit opens after 10 seconds. Then escape through the exit door. If HP or time reaches zero, the run fails ("Caught by Security" or "Out of Time"). It is not scored or saved, and Play again goes straight back to the stage.
 - On-screen hints explain each warning when it first happens. Examples: "Low laser coming: jump!", "Clue file in range: open it!" and "20 seconds left – hurry!".
 
 ## Core features
 1. **Mission select**: a mission map with locks, stars (18 in total) and campaign progress. A mission unlocks when the player scores at least 50% on the mission before it; Mission 6 needs missions 1–5.
-2. **Action stage**: first-person 3D in six real 360° rooms, with lasers, patrolling guards, a small map, a timer, HP, warnings and sound effects. It also runs in VR headsets, on phones and in AR mode.
+2. **Action stage**: first-person 3D in six real 360° rooms, with lasers, guards who chase and fire light shots, an alarm escape, a small map, a timer, HP, warnings and sound effects. It also runs in VR headsets, on phones and in AR mode.
 3. **Story, clues and questions**: a continuing case, a clue file for every question, and instant feedback from Coach Mia.
 4. **Ending**: an ending and stars based on the score, plus a review of every answer.
 5. **Cloud records**:

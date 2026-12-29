@@ -3,17 +3,17 @@
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, SphereGeometry, PlaneGeometry, CylinderGeometry, RingGeometry, CircleGeometry, BufferGeometry,
   ShaderMaterial, MeshBasicMaterial, LineBasicMaterial, Line, TextureLoader, CanvasTexture, Vector3, Matrix4, Raycaster, SRGBColorSpace, LinearFilter,
-  AdditiveBlending, BackSide, DoubleSide, Float32BufferAttribute,
+  ConeGeometry, AdditiveBlending, BackSide, DoubleSide, Float32BufferAttribute,
 } from "three";
 
 const VERT = `varying vec2 vUv; varying vec3 vP; void main(){ vUv=uv; vec4 p=modelViewMatrix*vec4(position,1.); vP=p.xyz; gl_Position=projectionMatrix*p; }`;
 // Night look: the photo is dark except where the player's flashlight points.
-const FRAG = `uniform sampler2D map; uniform float amb, torch, alphaCut, opacity; varying vec2 vUv; varying vec3 vP;
+const FRAG = `uniform sampler2D map; uniform float amb, torch, alphaCut, opacity, alarm; varying vec2 vUv; varying vec3 vP;
 void main(){ vec4 t=texture2D(map,vUv); if(t.a<alphaCut) discard; float d=dot(normalize(vP),vec3(0.,-.04,-1.));
- float s=smoothstep(.80,.985,d); gl_FragColor=vec4(t.rgb*(amb*vec3(.80,.90,1.12)+torch*s*vec3(1.,.96,.86)),t.a*opacity);
+ float s=smoothstep(.80,.985,d); gl_FragColor=vec4(t.rgb*(amb*mix(vec3(.80,.90,1.12),vec3(1.9,.42,.36),alarm)+torch*s*vec3(1.,.96,.86)),t.a*opacity);
  #include <colorspace_fragment>
 }`;
-const lit = (map, o = {}) => new ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { map: { value: map }, amb: { value: o.amb ?? .34 }, torch: { value: .85 }, alphaCut: { value: o.cut ?? 0 }, opacity: { value: 1 } }, ...o.mat });
+const lit = (map, o = {}) => new ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { map: { value: map }, amb: { value: o.amb ?? .34 }, torch: { value: .85 }, alphaCut: { value: o.cut ?? 0 }, opacity: { value: 1 }, alarm: { value: 0 } }, ...o.mat });
 
 // The 360° photo is projected from the camera point (height H) onto a real room: a flat floor, upright round walls at distance R and a
 // ceiling C above the camera, with soft corners. So the player can walk around in the photo and the walls stay straight.
@@ -76,7 +76,11 @@ export function createStage(canvas, hud, base) {
       const sh = new Mesh(new CircleGeometry(.38, 24), new MeshBasicMaterial({ color: 0, transparent: true, opacity: .5, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = .012;
       const n = 20, R = q.see || 3.2, A = .42, vs = []; for (let i = 0; i < n; i++) { const a = -A + 2 * A * i / n, b = -A + 2 * A * (i + 1) / n; vs.push(0, 0, 0, Math.cos(a) * R, 0, Math.sin(a) * R, Math.cos(b) * R, 0, Math.sin(b) * R); }
       const cg = new BufferGeometry(); cg.setAttribute("position", new Float32BufferAttribute(vs, 3)); const cone = new Mesh(cg, glow(0xffe28a, .26)); cone.position.y = .03;
-      g.add(m, sh, cone); room.add(g); s.guards.push({ g, m, cone }); }
+      // the beam of the flashlight, and the ball of light that grows before a shot
+      const bg = new ConeGeometry(.75, R, 24, 1, true); bg.translate(0, -R / 2, 0); bg.rotateZ(Math.PI / 2); const beamL = new Mesh(bg, glow(0xffe9b0, .1)); beamL.position.y = 1.2;
+      const orb = new Group(); orb.add(new Mesh(new SphereGeometry(.045, 16, 12), new MeshBasicMaterial({ color: 0xf2fdff })), new Mesh(new SphereGeometry(.08, 16, 12), glow(0x2fb4ff, .6)), new Mesh(new SphereGeometry(.13, 16, 12), glow(0x1f7dff, .35))); orb.position.y = 1.2; orb.visible = false;
+      g.add(m, sh, cone, beamL, orb); room.add(g); s.guards.push({ g, m, cone, beamL, orb }); }
+    s.shots = Array.from({ length: 6 }, () => { const o = new Group(), core = new Mesh(new CylinderGeometry(.018, .018, .5, 8), new MeshBasicMaterial({ color: 0xf2fdff })), h = new Mesh(new CylinderGeometry(.06, .03, .75, 12), glow(0x2fb4ff, .6)); for (const c of [core, h]) c.rotation.z = -Math.PI / 2; o.add(core, h); o.visible = false; room.add(o); return o; });
     { const [x, z] = map.exit, g = new Group(); g.position.set(x, 0, z); g.lookAt(0, 0, 0);
       const mk = (c) => { const tx = label(c ? ui.exitOpen : ui.exitShut); tx.userData.own = true; const t = new Mesh(new PlaneGeometry(1.1, .34), new MeshBasicMaterial({ map: tx, transparent: true, depthTest: false })); t.position.y = 2.42; t.renderOrder = 5; return t; };
       const fr = new Mesh(new PlaneGeometry(1.1, 2.1), glow(0xff5040, .16)); fr.position.y = 1.05; const parts = [[-.55, 1.05, .05, 2.1], [.55, 1.05, .05, 2.1], [0, 2.1, 1.15, .05]].map(([px, py, w, h]) => { const p = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: 0xff5040, side: DoubleSide })); p.position.set(px, py, 0); return p; });
@@ -95,11 +99,14 @@ export function createStage(canvas, hud, base) {
     const off = w.freeze > 0;
     S.beams.forEach((m, i) => { m.rotation.y = -w.beams[i].a; m.userData.c?.material.color.setHex(off ? 0x7ee0ff : 0xffd9d9); m.children[1].material.opacity = off ? .06 : .42 + .1 * Math.sin(now * 25 + i); m.children[0].visible = !off; });
     S.gates.forEach((ls, i) => { const q = w.gates[i]; ls.forEach((m) => { m.visible = off || q.on || (q.warn && Math.floor(now * 12) % 2 === 0); m.children[0].visible = q.on && !off; m.children[1].material.opacity = off ? .05 : q.on ? .5 : .16; }); });
-    S.guards.forEach((o, i) => { const d = w.guards[i]; o.g.position.set(d.x, 0, d.z); const a = face(o.g); o.m.rotation.y = a; // the photo shows the guard walking to the right: mirror it when he walks to the viewer's left
-      const right = Math.cos(a) * Math.cos(d.dir) - Math.sin(a) * Math.sin(d.dir); o.m.scale.x = right >= 0 ? 1 : -1; o.m.position.y = .92 + (d.moving ? Math.abs(Math.sin(now * 6 + i)) * .025 : 0);
-      o.m.rotation.z = d.moving ? Math.sin(now * 6 + i) * .015 : 0; o.cone.rotation.y = -d.dir; o.cone.visible = d.stun <= 0 && w.cloak <= 0; o.cone.material.color.setHex(d.see > 0 ? 0xff5a40 : 0xffe28a); });
+    S.guards.forEach((o, i) => { const d = w.guards[i]; o.g.visible = !d.out; o.g.position.set(d.x, 0, d.z); const a = face(o.g); o.m.rotation.y = a; // the photo shows the guard walking to the right: mirror it when he walks to the viewer's left
+      const right = Math.cos(a) * Math.cos(d.dir) - Math.sin(a) * Math.sin(d.dir); o.m.scale.x = right >= 0 ? 1 : -1; o.m.position.y = .92 + (d.moving ? Math.abs(Math.sin(now * (d.chase ? 10 : 6) + i)) * (d.chase ? .06 : .025) : 0);
+      o.m.rotation.z = d.moving ? Math.sin(now * (d.chase ? 10 : 6) + i) * (d.chase ? .035 : .015) - (d.chase ? .09 * o.m.scale.x : 0) : 0; o.cone.rotation.y = -d.dir; o.cone.visible = d.stun <= 0 && w.cloak <= 0; const hot = d.see > 0 || d.chase; o.cone.material.color.setHex(hot ? 0xff5a40 : 0xffe28a);
+      o.beamL.visible = o.cone.visible; o.beamL.rotation.y = -d.dir; o.beamL.material.color.setHex(hot ? 0xff8a70 : 0xffe9b0); o.orb.visible = d.charge > 0; if (d.charge > 0) { o.orb.position.set(Math.cos(d.dir) * .4, 1.2, Math.sin(d.dir) * .4); o.orb.scale.setScalar(.4 + 1.3 * (1 - d.charge / .6)); } });
+    S.shots.forEach((o, i) => { const q = w.shots[i]; o.visible = !!q; if (q) { o.position.set(q.x, q.y, q.z); o.rotation.y = -Math.atan2(q.dz, q.dx); } });
+    S.dome.material.uniforms.alarm.value = w.siren;
     { const k = Math.max(1, Math.hypot(camPos.x - S.map.exit[0], camPos.z - S.map.exit[1]) / 3); S.exit.open.scale.setScalar(k); S.exit.shut.scale.setScalar(k); }
-    const open = w.terms.every((t) => t.done), col = open ? 0x5cf29a : 0xff5040; S.exit.open.visible = open; S.exit.shut.visible = !open; S.exit.parts.forEach((q) => q.material.color.setHex(col)); S.exit.fr.material.color.setHex(col); S.exit.fr.material.opacity = open ? .3 + .12 * Math.sin(now * 5) : .12;
+    const open = w.open, col = open ? 0x5cf29a : 0xff5040; S.exit.open.visible = open; S.exit.shut.visible = !open; S.exit.parts.forEach((q) => q.material.color.setHex(col)); S.exit.fr.material.color.setHex(col); S.exit.fr.material.opacity = open ? .3 + .12 * Math.sin(now * 5) : .12;
   }
 
   /* ---------- VR ---------- */
