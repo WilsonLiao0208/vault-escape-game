@@ -90,6 +90,7 @@
 | 80 | 希望可以也有簡答題 / 繼續做 | Added a short-answer question as the final lock on the exit hatch. Claude marks it by meaning; keywords are the fallback. Played all six missions on a separate test server and checked AI marking with four sample answers. |
 | 81 | 然後幫我把網址打開 | Started the game server and a new share link. The link served v19 from outside, and both decks got the new link and QR code. |
 | 82 | 然後這個金庫大逃脫要改…考題要改有相關金融的…先以闖關的模式闖完關之後再問題目…每一關都要有劇情…闖關的時候也要有提示…也可以有前情提要 / 繼續做下去 | Turned the game into one continuing bank case in six missions. Each mission now has a recap and briefing, a stage with four clue files, the questions after the escape, and an ending that leads to the next mission. Rewrote all 20 multiple-choice and 5 short-answer questions as finance cases, each with a matching hint. Played all six missions on a separate test server. |
+| 83 | 我不要這種的我要的是先闖關再答題然後看能不能作能虛擬實境然後依樣要真人真實背景 | Replaced the side-view cable stage with first-person 3D in six real 360° photo rooms: walk, look around, jump, crouch, avoid lasers and a guard shown with a real photo, find four clue files, escape, then answer. Added VR headset support (WebXR), phone motion look and full screen. A test bot that follows the rules finished all six missions twice; the VR flow was tested with an emulated Quest 3, not a real headset. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
@@ -123,5 +124,6 @@
 | v18 | Shuffled questions and answer choices, power-ups (Time Freeze, Invisibility Cloak), Mission 6 Final Heist, eight badges and a class leaderboard. `server.js` and `Code.gs` accept level 6. |
 | v19 | New data-analytics question set (20 questions) and a short-answer final lock in every mission, marked by AI or by keywords. |
 | v20 | Finance story mode: recap, briefing, clue files with hints, questions after the escape, and a story ending. Correct answers no longer change HP or time; clue files do. A failed stage is not scored or saved. |
+| v21 | First-person 3D stage in real 360° rooms with a real-person guard, plus VR (WebXR). New files: `assets/`, `src/stage3d.js`. `server.js` serves `/assets/`. |
 
 The git history of this folder (`git log`) records the committed versions.

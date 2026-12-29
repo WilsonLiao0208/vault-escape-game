@@ -1,19 +1,19 @@
 # 金庫大逃脫 – Financial Data Stealth Game
 
-Track B (AI Educational Game) final project. $5 million has vanished from **NovaBank**, a fictional bank, and a thief called **Shadow** has locked every vault. The player is **Agent Nova**, who hangs from a ceiling cable, dodges lasers and security drones, and collects clue files. The questions apply data analytics to finance: loans, transfers, customer risk, trading and investment reports. The interface works in English and Traditional Chinese.
+Track B (AI Educational Game) final project. $5 million has vanished from **NovaBank**, a fictional bank, and a thief called **Shadow** has locked every vault. The player is **Agent Nova**, who walks through each room in first person, dodges lasers and patrolling guards, and finds clue files. The questions apply data analytics to finance: loans, transfers, customer risk, trading and investment reports. The interface works in English and Traditional Chinese.
 
 | Mission | Title | Topic | Story | Time limit |
 |---|---|---|---|---|
-| 1 | The Fake Loan Files | Financial Data Basics | The AI approved loans that nobody can repay | 150 s |
-| 2 | The 3 a.m. Transfer | Cleaning Financial Data | Someone messed up the bank records | 140 s |
-| 3 | Who Owns Account K-17? | Transforming Financial Data | Find the owner of a nameless account | 135 s |
-| 4 | Shadow's Next Move | Levels of Financial Analytics | What happened, why, what next, what to do | 130 s |
-| 5 | The Perfect Fund Report | Statistical Thinking in Finance | Is the director's result real or luck? | 125 s |
-| 6 | The Midnight Transfer | All five topics (mixed) | Stop $50 million from leaving | 150 s |
+| 1 | The Fake Loan Files | Financial Data Basics | The AI approved loans that nobody can repay | 90 s |
+| 2 | The 3 a.m. Transfer | Cleaning Financial Data | Someone messed up the bank records | 85 s |
+| 3 | Who Owns Account K-17? | Transforming Financial Data | Find the owner of a nameless account | 85 s |
+| 4 | Shadow's Next Move | Levels of Financial Analytics | What happened, why, what next, what to do | 80 s |
+| 5 | The Perfect Fund Report | Statistical Thinking in Finance | Is the director's result real or luck? | 80 s |
+| 6 | The Midnight Transfer | All five topics (mixed) | Stop $50 million from leaving | 90 s |
 
 **How a mission runs**
 1. **Story:** a recap of the case so far, then a talk with Coach Mia (it can be skipped).
-2. **Stage:** find four clue files and leave through the exit hatch. In each file the player taps the odd row, and Mia explains the idea behind it. A wrong tap costs nothing.
+2. **Stage:** find four clue files and leave through the exit door. In each file the player taps the odd row, and Mia explains the idea behind it. A wrong tap costs nothing.
 3. **Questions, after the escape:** four multiple-choice questions and one short answer. Each multiple-choice question matches one clue file, and **Look at the clue** shows the hint again. There is no time limit.
 4. **Ending:** what the evidence means and where the case goes next.
 
@@ -26,28 +26,36 @@ Each of missions 1–5 has four questions: two adapted from the author's Noteboo
 ## Controls
 | Key | Action |
 |---|---|
-| W A S D or arrow keys | Move along the cable (left, right, up, down) |
-| J or Space | Stun pulse: stops nearby drones for 4 seconds |
-| E (or J next to a terminal) | Open a clue file |
+| W A S D or arrow keys | Walk |
+| Mouse | Look around (click the picture to capture the mouse, Esc to free it) |
+| Space | Jump over a low laser |
+| C or Shift (hold) | Crouch under a high laser; guards also see you less easily |
+| E or left click | Open a clue file |
+| J | Jammer: guards' flashlights go dark for 4 seconds (8 seconds to recharge) |
 | 1–4 or click | Choose a row in a clue file, or answer a question |
 | Q / R | Use a power-up: Time Freeze / Invisibility Cloak |
-| Esc | Pause |
+| Esc or P | Pause |
 
-On a phone, use the on-screen joystick and the Action button.
+**Phone:** joystick to walk, drag on the picture to look, and buttons for jump, crouch and action. "Turn phone to look" uses the phone's motion sensor. Full screen in landscape gives the best view.
+
+**VR headset (WebXR, for example Meta Quest):** open the https link in the headset's browser and press **VR**. Trigger = open a clue, press a choice, or move to the spot on the floor you point at. Left stick = walk. Right stick = turn, jump (up), crouch (down). Grip = jammer. After the escape the VR session ends and the questions are answered on the normal page. VR was tested with an emulated Quest 3 (IWER), not yet with a real headset.
 
 ## Characters
 
-The home page introduces the three characters: **Agent Nova** (the player, drawn in the chosen look), **Coach Mia** (tells the story, explains every clue and answer; gives AI feedback when a Claude API key is set) and the **security drone** (its light beam costs 5 seconds, touching it costs 12 HP, a stun pulse stops it for 4 seconds).
+The home page introduces **Agent Nova** (the player), **Coach Mia** (tells the story, explains every clue and answer; gives AI feedback when a Claude API key is set) and the **security guard** (walks a fixed route with a flashlight; the jammer darkens it for 4 seconds).
 
 ## Title screen
 
-The game opens with an animated title screen: the room photos pan, zoom and fade into each other, lasers sweep, a drone patrols and the agent drops in on the cable. Press any key or tap to continue. The mission card on the home page keeps the same moving background.
+The game opens with an animated title screen: the room photos pan, zoom and fade into each other while a guard patrols with a flashlight. Press any key or tap to continue. The mission card on the home page keeps the same moving background.
 
 ## Photos and 3D view
 
-The five rooms and the character cards use real photos from [Pexels](https://www.pexels.com/license/) (free to use, no attribution required). Pexels photo IDs: rooms 20540999, 4508751, 3735741, 28501318, 19699979; Agent Nova 9944901 (also Agent A, background removed); Agent B 6690064, Agent C 6422046, Agent D 21923132 (right-hand worker), Agent E 2468339 (all with the background removed); Coach Mia 9304682; drone 529598. The photos are embedded in `Index.html` (WebP), so the game still runs offline and on Apps Script.
+The six rooms are real 360° photos from [Poly Haven](https://polyhaven.com) (CC0): `poly_haven_studio`, `newman_locker_room`, `vintage_measuring_lab`, `ushaka_sea_world_aquarium`, `combination_room` and `bank_vault`. `src/stage3d.js` (three.js) projects each photo onto a flat floor, upright walls and a ceiling, so the player can walk inside it. The photo is dark except where the player's flashlight points.
 
-The room photo moves slightly with the agent, the mouse and the phone's tilt (parallax), so the room feels like a real space. With reduced motion turned on, the photo stays still.
+The people are real photos from [Pexels](https://www.pexels.com/license/) (free to use, no attribution required): security guard 18530600 (background removed, badge and ID card blurred; the guard is a neutral character); Agent Nova 9944901 (also Agent A); Agent B 6690064, Agent C 6422046, Agent D 21923132 (right-hand worker), Agent E 2468339; Coach Mia 9304682. The guard is a flat photo that always faces the player, so the same side view is seen from every direction.
+
+The 3D engine and the 360° photos are in `assets/` (about 9 MB). The server sends them at `/assets/`. When the page runs from Apps Script or as a local file, it loads them from the public copy of this repository, so it needs the internet. To rebuild the engine after changing `src/stage3d.js`:
+`npm i three@0.188 esbuild`, then `npx esbuild src/stage3d.js --bundle --minify --format=esm --outfile=assets/stage3d.js`.
 
 ## Agent name
 
@@ -55,17 +63,14 @@ Everyone plays on their own, so each person types their own agent name on the Mi
 
 ## Choose your agent
 
-The agent is a real person cut out of a photo. Pick one of five agents in 選擇特務 / Choose your agent; each wears different clothes: A black suit, B climbing harness, C protective suit, D safety vest and helmet, E sportswear. The choice is saved in the browser. (Older versions used a drawn agent with outfit options; that drawing is now only a fallback.)
+The agent is a real person cut out of a photo. Pick one of five agents in 選擇特務 / Choose your agent; each wears different clothes: A black suit, B climbing harness, C protective suit, D safety vest and helmet, E sportswear. The choice is saved in the browser.
 
 ## Ending talk
 
-When a mission ends, the ending screen shows the mission room with your agent on the cable and Coach Mia (a cut-out of Pexels photo 9304682). They talk about the result and, after a pass, about what the evidence shows; click **Next** to go on, and **Replay** to hear it again. What they say depends on the result: 100%, 75% or more, 50% or more, below 50%, caught by security, or out of time. The lines use your agent name, the mission's framework and your score. This works without an API key; the optional AI Coach feedback below still needs one.
-
-## Agent look (old, fallback)
-On the home page, choose Agent Nova's outfit (stealth suit, classic suit, lab coat, leather jacket or neon tech suit), hair style, hair colour, skin tone and accessory, or press **Random look**. The preview updates at once, the choice is saved in the browser, and it does not change the score or the cloud record.
+When a mission ends, the ending screen shows the mission room with your agent and Coach Mia (a cut-out of Pexels photo 9304682). They talk about the result and, after a pass, about what the evidence shows; click **Next** to go on, and **Replay** to hear it again. What they say depends on the result: 100%, 75% or more, 50% or more, below 50%, caught by security, or out of time. The lines use your agent name, the mission's framework and your score. This works without an API key; the optional AI Coach feedback below still needs one.
 
 ## AR mode
-Press **AR: off** under the game to switch it on. The game asks for camera access and shows the live camera view as the background of the vault, so the lasers, drones and terminals float over your real room. The rules and scoring do not change, and the camera image is not saved or sent anywhere. Press the button again, or leave the mission, to turn the camera off.
+Press **AR: off** under the game to switch it on. The game asks for camera access and shows the live camera view as the background of the vault, so the lasers, guards and clue files float over your real room. The rules and scoring do not change, and the camera image is not saved or sent anywhere. Press the button again, or leave the mission, to turn the camera off.
 
 Browsers only allow the camera on a secure page: `http://localhost` on the same computer, or an `https://` address. A phone that opens the game through the computer's network address (`http://192.168.x.x:3220`) cannot use AR mode unless the game is served over HTTPS.
 
@@ -81,19 +86,19 @@ Original music, synthesized live in the browser (Web Audio). There are no audio 
 
 ## Rules, warnings and hints
 - HP starts at 100. Each mission has its own time limit.
-- Laser beam: −15 HP. A blinking dashed line means the beam is about to switch on.
-- Security drone: −12 HP if touched. Drone light beam: −5 seconds if it spots you.
-- Floor sensor: −10 HP if you touch the floor.
+- Rotating laser: −15 HP. Jump over the low one, crouch under the high one. A hint appears just before it reaches you.
+- Laser fence: −15 HP while it is on. It blinks, so walk through while it is off.
+- Guard: −12 HP and −5 seconds if the flashlight stays on you for about half a second, or if you bump into the guard.
 - Clue file: +10 HP and +10 seconds.
 - Correct answer: +$1 million recovered, more clients helped and more bank trust. A wrong answer lowers clients helped, bank trust and the score, but not HP or time.
-- Power-ups: every 2 clue files earn one at random. **Time Freeze** (Q) switches the lasers off for 3 seconds; the **Invisibility Cloak** (R) hides the agent from drones (no contact damage, no light beam) for 5 seconds.
+- Power-ups: every 2 clue files earn one at random. **Time Freeze** (Q) switches the lasers off for 3 seconds; the **Invisibility Cloak** (R) hides the agent from the guards for 5 seconds.
 - Questions and answer choices are shuffled every run. Answers are saved with the original question number and letter (Mission 6 uses mission-question, e.g. `3-2:B✓`), so records stay comparable.
-- Open all four clue files, then escape through the exit hatch. If HP or time reaches zero, the run fails ("Caught by Security" or "Out of Time"). It is not scored or saved, and Play again goes straight back to the stage.
-- On-screen hints explain each warning when it first happens. Examples: "Warning: laser ahead!", "Clue file in range: press E to open it." and "20 seconds left – hurry!".
+- Open all four clue files, then escape through the exit door. If HP or time reaches zero, the run fails ("Caught by Security" or "Out of Time"). It is not scored or saved, and Play again goes straight back to the stage.
+- On-screen hints explain each warning when it first happens. Examples: "Low laser coming: jump!", "Clue file in range: open it!" and "20 seconds left – hurry!".
 
 ## Core features
 1. **Mission select**: a mission map with locks, stars (18 in total) and campaign progress. A mission unlocks when the player scores at least 50% on the mission before it; Mission 6 needs missions 1–5.
-2. **Action stage**: a canvas side view with five illustrated rooms, an animated agent, lasers, drones, a timer, HP, warnings and sound effects.
+2. **Action stage**: first-person 3D in six real 360° rooms, with lasers, patrolling guards, a small map, a timer, HP, warnings and sound effects. It also runs in VR headsets, on phones and in AR mode.
 3. **Story, clues and questions**: a continuing case, a clue file for every question, and instant feedback from Coach Mia.
 4. **Ending**: an ending and stars based on the score, plus a review of every answer.
 5. **Cloud records**:
@@ -109,6 +114,8 @@ Original music, synthesized live in the browser (Web Audio). There are no audio 
 |---|---|
 | `Code.gs` | Google Apps Script back end: `setup`, `doGet`, `listAttempts`, `saveAttempt`, `updateReflection`, and `doPost` for the local server |
 | `Index.html` | The whole game: UI, action stage, question bank in both languages, and charts |
+| `assets/` | The built 3D engine (`stage3d.js`), six 360° rooms and the guard photo |
+| `src/stage3d.js` | Source of the 3D and VR engine |
 | `server.js` | Local server. It serves the game, saves history to Google Apps Script (or to `data/attempts.json`), and calls Claude |
 | `.env.example` | Settings template: `ANTHROPIC_API_KEY`, `GAS_URL`, `GAS_TOKEN` |
 | `PROMPT_LOG.md` | Generative AI prompts and revision history |
@@ -138,7 +145,7 @@ Opening `Index.html` directly in a browser also works. In that case it runs in p
 5. The `/exec` URL is the online game. To let the local server save to the same sheet, put the URL in `GAS_URL` and the token in `GAS_TOKEN` in `.env`, then restart.
 
 ## Test case from the brief
-Play Mission 1, open the four clue files, escape through the exit hatch, then answer four questions correctly and miss exactly one. Check that:
+Play Mission 1, open the four clue files, escape through the exit door, then answer four questions correctly and miss exactly one. Check that:
 - the score is 80%, with 2 stars and the ending "Strong Evidence";
 - a new row appears in the Attempts sheet;
 - the Records chart shows 80% for Mission 1.

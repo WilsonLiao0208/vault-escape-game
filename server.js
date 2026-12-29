@@ -188,6 +188,13 @@ http.createServer(async (req, res) => {
   }
   if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html"))
     return fs.readFile(path.join(here, "Index.html"), (err, buf) => err ? send(res, 500, "Index.html missing", "text/plain") : send(res, 200, buf, "text/html; charset=utf-8"));
+  // 3D engine and room photos of the first-person stage
+  const file = req.method === "GET" && /^\/assets\/([\w-]+\.(js|webp))$/.exec(url.pathname);
+  if (file) return fs.readFile(path.join(here, "assets", file[1]), (err, buf) => {
+    if (err) return send(res, 404, "Not found", "text/plain");
+    res.writeHead(200, { "Content-Type": file[2] === "js" ? "text/javascript; charset=utf-8" : "image/webp", "Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff" });
+    res.end(buf);
+  });
   send(res, 404, "Not found", "text/plain");
 }).listen(PORT, "127.0.0.1", () => {
   console.log("金庫大逃脫 → http://localhost:" + PORT);
