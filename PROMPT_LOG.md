@@ -86,6 +86,8 @@
 | 76 | 我是說[…]開頭的那個能不能學之前[…]給他一個專屬網址，不要用[…]的 | Set up a fixed link with its own name for the game, kept apart from the user's other system. Added a `--url` option to `share_qr.py` so that fixed link and its QR code go into both decks. The scripts that open and close the fixed link stay outside this repo. The user logs in once in the browser. |
 | 77 | 電腦開著螢幕就連得到嗎 | Explained that the screen turning off or locking does not cut the link; only sleep, shutdown, closing the windows or losing the network does. Checked the settings: the screen turns off after 3 minutes, and the computer never sleeps while plugged in. The current link still answered from outside. |
 | 78 | 你先幫我讀讀看[網址]這個 NotebookLM 能不能讀到 | Opened the shared NotebookLM page in a headless browser without signing in and read it: a 10-question quiz on data quality and data analysis, with answers and explanations. The game was not changed. |
+| 79 | 選擇題要大改所以把這10題加進選擇題改原本題目變成新的 | Replaced all 20 business-framework questions. The five missions now cover data basics, cleaning, transformation, levels of analytics and statistical thinking: 10 questions adapted from the NotebookLM quiz and 10 new NovaCup scenarios, in both languages. Changed the interface, ending talk and AI prompts to the data theme. |
+| 80 | 希望可以也有簡答題 / 繼續做 | Added a short-answer question as the final lock on the exit hatch. Claude marks it by meaning; keywords are the fallback. Played all six missions on a separate test server and checked AI marking with four sample answers. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
@@ -117,5 +119,6 @@
 | v16 | Original background music that changes with the screen and the danger level, and a ♪ Music on/off button at the top. |
 | v17 | The agent name is no longer remembered after the tab closes; a Log out / 登出 button next to the name box lets the next player start with their own name. |
 | v18 | Shuffled questions and answer choices, power-ups (Time Freeze, Invisibility Cloak), Mission 6 Final Heist, eight badges and a class leaderboard. `server.js` and `Code.gs` accept level 6. |
+| v19 | New data-analytics question set (20 questions) and a short-answer final lock in every mission, marked by AI or by keywords. |
 
 The git history of this folder (`git log`) records the committed versions.

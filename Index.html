@@ -39,7 +39,7 @@ h2{margin:0 0 10px;font:700 26px Georgia,"Microsoft JhengHei",serif}h3{margin:0 
 .overlay{position:absolute;inset:0;display:grid;place-items:center;background:#0b1422c4;padding:14px;overflow:auto;z-index:3}
 .panel{background:var(--card);border-radius:var(--r);padding:18px 22px;max-width:660px;width:100%;box-shadow:0 20px 50px #0008;animation:rise .25s ease-out;outline:none}@keyframes rise{from{transform:translateY(14px);opacity:0}}
 .panel h2{margin:2px 0 6px}.tag{display:inline-block;background:var(--accent2);color:#6b4510;border-radius:999px;padding:2px 12px;font-weight:700;font-size:13px}
-#quiz .scenario{font-size:18px;margin:8px 0 2px}#quiz .opts{gap:8px;margin:12px 0}#quiz .opt{padding:9px 14px}
+#quiz .scenario{font-size:18px;margin:8px 0 2px}#quiz .opts{gap:8px;margin:12px 0}#shortBox textarea{width:100%;margin-top:10px;resize:vertical}#shortBox textarea.right{border-color:var(--ok);background:var(--okbg)}#shortBox textarea.wrong{border-color:var(--bad);background:var(--badbg)}#quiz .opt{padding:9px 14px}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;margin:12px 0;font-size:14px}
 kbd{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 8px;margin-right:4px;border-radius:8px;background:var(--bg);border:1.5px solid var(--line);border-bottom-width:4px;font:700 13px system-ui;color:var(--ink)}
 .controlsRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}.controlsRow button{padding:7px 14px;font-size:14px}
@@ -159,6 +159,7 @@ tr.me td{background:#fffaf0;font-weight:700}.rk{font-size:18px;white-space:nowra
    <p class="hint" id="qLevel" style="margin:6px 0 0"></p>
    <p class="scenario" id="qText"></p>
    <div class="opts" id="opts"></div>
+   <div id="shortBox" hidden><textarea id="shortIn" rows="3" maxlength="200"></textarea><p class="hint" id="shortHint" style="margin:6px 0 10px"></p><div class="row" id="shortBtns"><button type="button" class="accent" id="shortGo" data-t="shortGo"></button><button type="button" class="ghost" id="shortSkip" data-t="shortSkip"></button></div></div>
    <div class="coach" id="feedback" hidden><div class="avatar" aria-hidden="true">M</div><div class="bubble"><b id="fbHead"></b><span id="fbText"></span></div></div>
    <div class="row" style="margin-top:12px"><button type="button" class="accent" id="next" hidden></button></div>
   </div></div>
@@ -228,12 +229,12 @@ ag_e:'data:image/webp;base64,UklGRoRcAABXRUJQVlA4WAoAAAAQAAAAYQEABwIAQUxQSAErAAA
 <script>
 /* ---------- interface text (English / 繁體中文) ---------- */
 const UI={
-en:{tagline:'BUSINESS INNOVATION STEALTH GAME',titlePress:'Press any key or tap to start',navPlay:'Missions',navRecords:'Records',navHow:'How to play',
- heroTitle:'Mission: unlock the Innovation Vault',heroText:'NovaCup\'s Innovation Vault has gone into lockdown, and its five strategy files are sealed behind security systems. As Agent Nova, you hang from a ceiling cable, dodge lasers and drones, and answer business innovation questions to unlock every terminal before time runs out. Score at least 50% on a mission to unlock the next one.',
- founderName:'Agent name',castTitle:'Characters',castHint:'Meet the people and machines inside the NovaCup Innovation Vault.',cast:[{name:'Agent Nova',role:'You – the agent',text:'A NovaCup innovation agent who slips into the locked vault on a ceiling cable. Nova must never touch the floor and opens each terminal with the right business framework.',facts:['Moves with W A S D','Stun pulse (J) stops drones for 4 seconds','Choose your agent below']},{name:'Coach Mia',role:'Your mentor',text:'NovaCup\'s strategy coach. After every answer, Mia explains the best choice and the framework behind it.',facts:['Explains every question','With a Claude API key, gives personal feedback and a bonus question']},{name:'Security drone',role:'Vault guard',text:'Flying guards that patrol the vault and sweep the room with a light beam to find intruders.',facts:['Caught in the light: −5 seconds','Touching a drone: −12 HP','A stunned drone stops for 4 seconds']}],lookTitle:'Choose your agent',lookHint:'Pick the agent who goes on the missions. Your choice is saved in this browser and does not change the score.',agentNames:{a:'A · Black suit',b:'B · Climbing harness',c:'C · Protective suit',d:'D · Safety vest',e:'E · Sportswear'},lookRandom:'Random look',lookParts:{outfit:'Outfit',hair:'Hair',hairCol:'Hair colour',skin:'Skin tone',acc:'Accessory'},lookNames:{stealth:'Stealth suit',suit:'Classic suit',lab:'Lab coat',red:'Leather jacket',tech:'Neon tech suit',short:'Short',pony:'Ponytail',bob:'Bob',beanie:'Beanie',black:'Black',brown:'Brown',blonde:'Blonde',silver:'Silver',none:'None',goggles:'Night-vision goggles',shades:'Sunglasses',s1:'Skin tone 1',s2:'Skin tone 2',s3:'Skin tone 3',s4:'Skin tone 4'},namePh:'e.g. Amy or Bear',nameHint:'One name per person: your English name or a nickname that no classmate uses. Use the same one every time. Do not use your student ID or phone number.',nameTitle:'What to enter as your agent name',nameText:'The agent name is your name in the game. It keeps your progress and every score together, and Coach Mia uses it in the ending talk. Everyone plays on their own and picks their own name: your English name or a nickname (such as Amy or Bear), so the teacher and classmates can tell it is you. Do not use a name a classmate already uses, or your records will mix with theirs. Capital letters do not matter, so amy and Amy are the same name. Enter the same name next time and you continue where you left off; a different name starts from Mission 1 again. Everyone can see the names on the Records page, and the records are saved to Google Sheet, so do not use your student ID, phone number or other personal details. Up to 40 characters.',kCleared:'MISSIONS CLEARED',kStars:'STARS OUT OF 18',kBest:'AVERAGE BEST',
+en:{tagline:'DATA ANALYTICS STEALTH GAME',titlePress:'Press any key or tap to start',navPlay:'Missions',navRecords:'Records',navHow:'How to play',
+ heroTitle:'Mission: unlock the Data Vault',heroText:'NovaCup\'s Data Vault has gone into lockdown, and its five data files are sealed behind security systems. As Agent Nova, you hang from a ceiling cable, dodge lasers and drones, and answer data questions to unlock every terminal before time runs out. Score at least 50% on a mission to unlock the next one.',
+ founderName:'Agent name',castTitle:'Characters',castHint:'Meet the people and machines inside the NovaCup Data Vault.',cast:[{name:'Agent Nova',role:'You – the agent',text:'A NovaCup data agent who slips into the locked vault on a ceiling cable. Nova must never touch the floor and opens each terminal with the right data concept.',facts:['Moves with W A S D','Stun pulse (J) stops drones for 4 seconds','Choose your agent below']},{name:'Coach Mia',role:'Your mentor',text:'NovaCup\'s data coach. After every answer, Mia explains the best choice and the idea behind it.',facts:['Explains every question','With a Claude API key, gives personal feedback and a bonus question']},{name:'Security drone',role:'Vault guard',text:'Flying guards that patrol the vault and sweep the room with a light beam to find intruders.',facts:['Caught in the light: −5 seconds','Touching a drone: −12 HP','A stunned drone stops for 4 seconds']}],lookTitle:'Choose your agent',lookHint:'Pick the agent who goes on the missions. Your choice is saved in this browser and does not change the score.',agentNames:{a:'A · Black suit',b:'B · Climbing harness',c:'C · Protective suit',d:'D · Safety vest',e:'E · Sportswear'},lookRandom:'Random look',lookParts:{outfit:'Outfit',hair:'Hair',hairCol:'Hair colour',skin:'Skin tone',acc:'Accessory'},lookNames:{stealth:'Stealth suit',suit:'Classic suit',lab:'Lab coat',red:'Leather jacket',tech:'Neon tech suit',short:'Short',pony:'Ponytail',bob:'Bob',beanie:'Beanie',black:'Black',brown:'Brown',blonde:'Blonde',silver:'Silver',none:'None',goggles:'Night-vision goggles',shades:'Sunglasses',s1:'Skin tone 1',s2:'Skin tone 2',s3:'Skin tone 3',s4:'Skin tone 4'},namePh:'e.g. Amy or Bear',nameHint:'One name per person: your English name or a nickname that no classmate uses. Use the same one every time. Do not use your student ID or phone number.',nameTitle:'What to enter as your agent name',nameText:'The agent name is your name in the game. It keeps your progress and every score together, and Coach Mia uses it in the ending talk. Everyone plays on their own and picks their own name: your English name or a nickname (such as Amy or Bear), so the teacher and classmates can tell it is you. Do not use a name a classmate already uses, or your records will mix with theirs. Capital letters do not matter, so amy and Amy are the same name. Enter the same name next time and you continue where you left off; a different name starts from Mission 1 again. Everyone can see the names on the Records page, and the records are saved to Google Sheet, so do not use your student ID, phone number or other personal details. Up to 40 characters.',kCleared:'MISSIONS CLEARED',kStars:'STARS OUT OF 18',kBest:'AVERAGE BEST',
  needName:'Enter an agent name to start and track your progress.',nextGoal:n=>'Next goal: clear mission '+n+'.',allDone:'All missions complete!',
  campaign:(t,a,s)=>['All missions complete · '+t,'You cleared all six missions, including the Final Heist, with an average best score of '+a+'% and '+s+' of 18 stars. Replay missions to earn every star.'],
- titles:['Master Strategist','Elite Innovator','Resilient Agent'],
+ titles:['Data Master','Elite Analyst','Resilient Agent'],
  best:b=>'Best: '+b+'%',ready:'Ready',lockedNeed:n=>'Score 50% in mission '+n+' to unlock',start:'Start',replay:'Replay',
  hp:'HP',time:'TIME',files:'TERMINALS',cash:'CASH',customers:'CUSTOMERS',reputation:'REPUTATION',quit:'Abort mission',
  streak:n=>'Streak ×'+n,great:'Great call!',brilliant:'Brilliant – three in a row!',notQuite:k=>'Not quite – the best answer is '+k+'.',seeEnding:'See the ending',continue:'Continue the mission',
@@ -256,24 +257,25 @@ en:{tagline:'BUSINESS INNOVATION STEALTH GAME',titlePress:'Press any key or tap 
  modeCloud:'History: Google Sheet',modeServerGas:'History: Google Sheet (via local server)',modeServerFile:'History: local file',modePractice:'History: this browser',
  lbCloud:'Cloud',lbServer:'Local server',lbPractice:'Practice',
  mission:n=>'Mission '+n,timeLimit:s=>'Time limit: '+s+' seconds.',go:'Start mission',pause:'Pause',resume:'Resume',paused:'Paused',soundOn:'Sound: on',soundOff:'Sound: off',musicOn:'♪ Music: on',musicOff:'♪ Music: off',arOn:'AR: on',arOff:'AR: off',arStart:'AR mode: the camera view is now the vault. Same rules apply.',arNo:'This browser cannot open a camera. AR mode needs a browser with camera access over localhost or HTTPS.',arDenied:'Camera access was blocked or no camera was found, so AR mode stays off.',attackBtn:'Action',
- introHelp:'Hang from the ceiling cable, unlock all four terminals, then escape through the exit hatch. Lasers, security drones and the floor sensor cost HP. If your HP or time runs out, the mission fails.',
+ introHelp:'Hang from the ceiling cable, unlock all four terminals, then answer one short question at the exit hatch to escape. Lasers, security drones and the floor sensor cost HP. If your HP or time runs out, the mission fails.',
  kMove:'Move along the cable (or use the arrow keys)',kPulse:'Stun pulse – stops nearby drones for 4 seconds',kHack:'Unlock a terminal (J also works next to a terminal)',kPause:'Pause',
  controls:'Move: W A S D or arrow keys · Stun pulse: J or Space · Unlock: E · Answer: 1–4 · Power-ups: Q / R · Pause: Esc',
+ shortTag:'Final lock · Short answer',shortPh:'Write one or two sentences.',shortGo:'Submit answer',shortSkip:'I do not know',shortAi:'AI marks your answer by its meaning, so use your own words. Your answer is sent to Claude and saved in the records.',shortKey:'Marked by keywords, so name the main idea. Your answer is saved in the records.',shortWait:'Coach Mia is reading your answer…',shortEmpty:'Write an answer first, or choose “I do not know”.',shortMiss:'Not quite – here is the model answer.',shortModel:'Model answer: ',shortBanner:'Final lock: one short answer',okShort:' +10 HP and +10 seconds.',
  termOf:n=>'Terminal '+n+' of 4',unlock:'E: unlock',exitLbl:'EXIT',okBonus:' +10 HP and +10 seconds.',badPenalty:' Alarm! −15 HP and −10 seconds.',
  hStart:'Stay in the air – the floor is pressure-sensitive.',hTerm:'Terminal in range: press E to unlock it.',hNearLaser:'Warning: laser ahead!',hLaser:'Laser alarm! −15 HP',hFloor:'Floor sensor triggered! −10 HP',
  hDrone:'Hit by a security drone! −12 HP',hDroneNear:'Security drone nearby – press J to stun it and stay out of its light.',hSpotted:'Spotted by a drone! −5 seconds',hLowHp:'Low HP – stay away from lasers and drones!',
- hTime:'20 seconds left – hurry!',hAllOpen:'All terminals unlocked! Escape through the exit hatch.',hStunned:'Drone stunned for 4 seconds.',exitOpen:'Exit hatch open!',
+ hTime:'20 seconds left – hurry!',hAllOpen:'All terminals unlocked! Go to the exit hatch and answer one short question.',hStunned:'Drone stunned for 4 seconds.',exitOpen:'Exit hatch open!',
  caught:'Caught by security!',timeUp:'Time is up!',escaped:'Mission complete!',fight:'Mission start!',leftStats:(h,s)=>'HP left: '+h+' · Time left: '+s+' s',
  stageLabel:'Mission area. Use W A S D to move, J or Space for the stun pulse and E to unlock terminals.',
  warnTitle:'Warnings and hints',warns:['Red laser beam – touching it costs 15 HP. Blinking dashed lines mean a beam is about to switch on.','Security drone – touching it costs 12 HP. Press J to stun it for 4 seconds.','Drone light beam – being spotted costs 5 seconds.','Floor sensor – touching the floor costs 10 HP.','Wrong answer – the alarm costs 15 HP and 10 seconds. A correct answer gives back 10 HP and 10 seconds.','The timer turns red when 20 seconds are left.'],
- steps:['Type your agent name on the Missions page. Your progress and records are kept under this name. You can also choose which agent goes on the missions.','Pick an open mission on the map. Mission 1 is open, and each later mission unlocks when you score at least 50% on the one before it. Mission 6, the Final Heist, opens when missions 1–5 are all cleared and mixes questions from all five frameworks.','Read the mission briefing and press Start mission. You hang from a ceiling cable: move with W A S D or the arrow keys. On a phone, use the on-screen joystick and the Action button.','Move next to a terminal and press E to unlock it. Each terminal asks a business scenario question with four answers (click one or press 1–4). The questions and the answer order are shuffled every time. Coach Mia explains the best answer straight away.','A correct answer gives +10 HP and +10 seconds and raises cash, customers and reputation. A wrong answer sets off the alarm: −15 HP and −10 seconds. Two correct answers in a row earn a power-up: Time Freeze (Q) switches the lasers off for 3 seconds, and the Invisibility Cloak (R) hides you from drones for 5 seconds.','Watch the warnings on screen: lasers, security drones (press J to stun them), drone light beams and the floor sensor.','Unlock all four terminals, then escape through the exit hatch before time runs out. If your HP or time reaches zero, the mission fails and the remaining terminals count as missed.','You then see your ending: Coach Mia and your agent talk about the result (click Next), followed by your stars and answer review. The result is saved automatically. Optional: ask the AI Coach for feedback or a bonus question (this needs an API key on the local server).','Write a reflection and save it. Open Records to edit reflections and to see the class leaderboard and the accuracy and score charts. The badges you earn appear on the Missions page.'],
- levelsTitle:'Missions and frameworks',starsTitle:'Stars',starsText:'100% = 3 stars · 75% = 2 stars · 50% = 1 star',fiction:'NovaCup, Agent Nova and all scenarios are fictional teaching examples.'},
-zh:{tagline:'商務創新潛行遊戲',titlePress:'按任意鍵或點一下開始',navPlay:'關卡',navRecords:'紀錄',navHow:'遊戲說明',
- heroTitle:'任務：解鎖創新金庫',heroText:'NovaCup 的創新金庫進入封鎖狀態，五份策略檔案被鎖在保全系統後面。你是特務 Nova，要吊在天花板的鋼索上，閃過雷射和無人機，在時間內回答商務創新題目，解鎖每一台終端機。每個任務得分達 50% 以上，就能解鎖下一個任務。',
- founderName:'特務代號',castTitle:'角色介紹',castHint:'認識 NovaCup 創新金庫裡的人物和保全。',cast:[{name:'特務 Nova',role:'你扮演的主角',text:'NovaCup 的創新特務，吊在天花板的鋼索上潛入封鎖的金庫。Nova 不能碰到地板，要用正確的商務創新架構，破解每一台終端機。',facts:['用 W A S D 移動','電擊脈衝（J）讓無人機停 4 秒','可以在下方「選擇特務」換人']},{name:'Mia 教練',role:'你的導師',text:'NovaCup 的策略教練。每答完一題，Mia 會說明最佳答案和背後用到的架構。',facts:['每一題都有解說','接上 Claude API 金鑰後，會給個人化回饋和 AI 加分題']},{name:'保全無人機',role:'金庫守衛',text:'在金庫裡來回巡邏的飛行保全，會用照射光搜尋入侵者。',facts:['被照射光照到：−5 秒','撞到無人機：−12 血量','被電暈後會停 4 秒']}],lookTitle:'選擇特務',lookHint:'選一位真人特務出任務。選擇會存在這個瀏覽器，不影響分數。',agentNames:{a:'A · 黑色緊身衣',b:'B · 攀岩吊帶',c:'C · 灰色防護衣',d:'D · 反光工作背心',e:'E · 運動服'},lookRandom:'隨機搭配',lookParts:{outfit:'服裝',hair:'髮型',hairCol:'髮色',skin:'膚色',acc:'配件'},lookNames:{stealth:'潛行戰術服',suit:'經典西裝',lab:'白色實驗袍',red:'紅色皮夾克',tech:'霓虹科技服',short:'短髮',pony:'馬尾',bob:'鮑伯頭',beanie:'毛帽',black:'黑色',brown:'棕色',blonde:'金色',silver:'銀灰',none:'無',goggles:'夜視鏡',shades:'墨鏡',s1:'膚色 1',s2:'膚色 2',s3:'膚色 3',s4:'膚色 4'},namePh:'例如 Amy 或 小熊',nameHint:'每人一個代號：填英文名字或暱稱，不要跟同學重複，每次都填同一個。不要填學號或電話。',nameTitle:'特務代號要填什麼？',nameText:'特務代號就是你在遊戲裡的名字，用來記住你的進度和每一次的成績，結局對話裡 Mia 教練也會叫這個名字。每個人自己玩、自己取一個代號，建議填英文名字或暱稱（例如 Amy、小熊），讓老師和同學認得出是你。代號不要跟同學重複，不然紀錄會混在一起；英文大小寫視為同一個（amy 和 Amy 一樣）。下次填同一個代號，就會接著原本的進度；換一個代號就會從任務 1 重新開始。「紀錄」頁大家都看得到代號，紀錄也會存到 Google Sheet，所以不要填學號、電話等個人資料。最多 40 個字。',kCleared:'已完成任務',kStars:'星星（滿分 18）',kBest:'平均最佳分數',
+ steps:['Type your agent name on the Missions page. Your progress and records are kept under this name. You can also choose which agent goes on the missions.','Pick an open mission on the map. Mission 1 is open, and each later mission unlocks when you score at least 50% on the one before it. Mission 6, the Final Heist, opens when missions 1–5 are all cleared and mixes questions from all five data topics.','Read the mission briefing and press Start mission. You hang from a ceiling cable: move with W A S D or the arrow keys. On a phone, use the on-screen joystick and the Action button.','Move next to a terminal and press E to unlock it. Each terminal asks a data question with four answers (click one or press 1–4). The questions and the answer order are shuffled every time. Coach Mia explains the best answer straight away.','A correct answer gives +10 HP and +10 seconds and raises cash, customers and reputation. A wrong answer sets off the alarm: −15 HP and −10 seconds. Two correct answers in a row earn a power-up: Time Freeze (Q) switches the lasers off for 3 seconds, and the Invisibility Cloak (R) hides you from drones for 5 seconds.','Watch the warnings on screen: lasers, security drones (press J to stun them), drone light beams and the floor sensor.','Unlock all four terminals, then go to the exit hatch. The final lock is a short-answer question: write one or two sentences. A wrong answer here lowers your score but costs no HP or time, and the hatch still opens. If your HP or time reaches zero, the mission fails and the remaining terminals count as missed.','You then see your ending: Coach Mia and your agent talk about the result (click Next), followed by your stars and answer review. The result is saved automatically. Optional: ask the AI Coach for feedback or a bonus question (this needs an API key on the local server).','Write a reflection and save it. Open Records to edit reflections and to see the class leaderboard and the accuracy and score charts. The badges you earn appear on the Missions page.'],
+ levelsTitle:'Missions and data topics',starsTitle:'Stars',starsText:'100% = 3 stars · 75% = 2 stars · 50% = 1 star',fiction:'NovaCup, Agent Nova and all scenarios are fictional teaching examples.'},
+zh:{tagline:'數據分析潛行遊戲',titlePress:'按任意鍵或點一下開始',navPlay:'關卡',navRecords:'紀錄',navHow:'遊戲說明',
+ heroTitle:'任務：解鎖數據金庫',heroText:'NovaCup 的數據金庫進入封鎖狀態，五份數據檔案被鎖在保全系統後面。你是特務 Nova，要吊在天花板的鋼索上，閃過雷射和無人機，在時間內回答數據題目，解鎖每一台終端機。每個任務得分達 50% 以上，就能解鎖下一個任務。',
+ founderName:'特務代號',castTitle:'角色介紹',castHint:'認識 NovaCup 數據金庫裡的人物和保全。',cast:[{name:'特務 Nova',role:'你扮演的主角',text:'NovaCup 的數據特務，吊在天花板的鋼索上潛入封鎖的金庫。Nova 不能碰到地板，要用正確的數據觀念，破解每一台終端機。',facts:['用 W A S D 移動','電擊脈衝（J）讓無人機停 4 秒','可以在下方「選擇特務」換人']},{name:'Mia 教練',role:'你的導師',text:'NovaCup 的數據教練。每答完一題，Mia 會說明最佳答案和背後的觀念。',facts:['每一題都有解說','接上 Claude API 金鑰後，會給個人化回饋和 AI 加分題']},{name:'保全無人機',role:'金庫守衛',text:'在金庫裡來回巡邏的飛行保全，會用照射光搜尋入侵者。',facts:['被照射光照到：−5 秒','撞到無人機：−12 血量','被電暈後會停 4 秒']}],lookTitle:'選擇特務',lookHint:'選一位真人特務出任務。選擇會存在這個瀏覽器，不影響分數。',agentNames:{a:'A · 黑色緊身衣',b:'B · 攀岩吊帶',c:'C · 灰色防護衣',d:'D · 反光工作背心',e:'E · 運動服'},lookRandom:'隨機搭配',lookParts:{outfit:'服裝',hair:'髮型',hairCol:'髮色',skin:'膚色',acc:'配件'},lookNames:{stealth:'潛行戰術服',suit:'經典西裝',lab:'白色實驗袍',red:'紅色皮夾克',tech:'霓虹科技服',short:'短髮',pony:'馬尾',bob:'鮑伯頭',beanie:'毛帽',black:'黑色',brown:'棕色',blonde:'金色',silver:'銀灰',none:'無',goggles:'夜視鏡',shades:'墨鏡',s1:'膚色 1',s2:'膚色 2',s3:'膚色 3',s4:'膚色 4'},namePh:'例如 Amy 或 小熊',nameHint:'每人一個代號：填英文名字或暱稱，不要跟同學重複，每次都填同一個。不要填學號或電話。',nameTitle:'特務代號要填什麼？',nameText:'特務代號就是你在遊戲裡的名字，用來記住你的進度和每一次的成績，結局對話裡 Mia 教練也會叫這個名字。每個人自己玩、自己取一個代號，建議填英文名字或暱稱（例如 Amy、小熊），讓老師和同學認得出是你。代號不要跟同學重複，不然紀錄會混在一起；英文大小寫視為同一個（amy 和 Amy 一樣）。下次填同一個代號，就會接著原本的進度；換一個代號就會從任務 1 重新開始。「紀錄」頁大家都看得到代號，紀錄也會存到 Google Sheet，所以不要填學號、電話等個人資料。最多 40 個字。',kCleared:'已完成任務',kStars:'星星（滿分 18）',kBest:'平均最佳分數',
  needName:'輸入特務代號就能開始，並記錄你的進度。',nextGoal:n=>'下一個目標：完成任務 '+n+'。',allDone:'全部任務完成！',
  campaign:(t,a,s)=>['全部任務完成 · '+t,'你完成了包含最終任務在內的全部六個任務，平均最佳分數 '+a+'%，獲得 '+s+' / 18 顆星。重玩任務，挑戰拿滿所有星星吧！'],
- titles:['策略大師','菁英創新家','堅毅特務'],
+ titles:['數據大師','菁英分析師','堅毅特務'],
  best:b=>'最佳：'+b+'%',ready:'可挑戰',lockedNeed:n=>'任務 '+n+' 達 50% 才能解鎖',start:'開始',replay:'再玩一次',
  hp:'血量',time:'時間',files:'終端機',cash:'現金',customers:'顧客數',reputation:'聲譽',quit:'放棄任務',
  streak:n=>'連續答對 ×'+n,great:'答得好！',brilliant:'太厲害了，連續答對三題！',notQuite:k=>'差一點！最佳答案是 '+k+'。',seeEnding:'看結局',continue:'繼續任務',
@@ -296,73 +298,92 @@ zh:{tagline:'商務創新潛行遊戲',titlePress:'按任意鍵或點一下開�
  modeCloud:'紀錄：Google Sheet',modeServerGas:'紀錄：Google Sheet（經本機伺服器）',modeServerFile:'紀錄：本機檔案',modePractice:'紀錄：這個瀏覽器',
  lbCloud:'雲端',lbServer:'本機伺服器',lbPractice:'練習模式',
  mission:n=>'任務 '+n,timeLimit:s=>'時間限制：'+s+' 秒。',go:'開始任務',pause:'暫停',resume:'繼續',paused:'已暫停',soundOn:'音效：開',soundOff:'音效：關',musicOn:'♪ 音樂：開',musicOff:'♪ 音樂：關',arOn:'AR 模式：開',arOff:'AR 模式：關',arStart:'AR 模式：鏡頭畫面就是金庫，規則不變。',arNo:'這個瀏覽器無法開啟鏡頭。AR 模式需要能使用相機的瀏覽器，並透過 localhost 或 HTTPS 開啟。',arDenied:'相機權限被拒絕或找不到相機，AR 模式維持關閉。',attackBtn:'行動',
- introHelp:'吊在天花板的鋼索上，解鎖全部四台終端機，再從出口艙門逃脫。碰到雷射、保全無人機或地板感應器都會扣血。血量或時間用完，任務就失敗。',
+ introHelp:'吊在天花板的鋼索上，解鎖全部四台終端機，再到出口艙門答一題簡答題就能逃脫。碰到雷射、保全無人機或地板感應器都會扣血。血量或時間用完，任務就失敗。',
  kMove:'沿著鋼索移動（也可以用方向鍵）',kPulse:'電擊脈衝：讓附近的無人機停擺 4 秒',kHack:'解鎖終端機（在終端機旁按 J 也可以）',kPause:'暫停',
  controls:'移動：W A S D 或方向鍵 · 電擊脈衝：J 或空白鍵 · 解鎖：E · 作答：1–4 · 道具：Q / R · 暫停：Esc',
+ shortTag:'最後一道鎖 · 簡答題',shortPh:'用一兩句話回答就好。',shortGo:'送出答案',shortSkip:'我不會',shortAi:'由 AI 看意思批改，用自己的話寫就可以。答案會傳給 Claude 批改，也會存進紀錄。',shortKey:'依關鍵字批改，請寫出重點觀念。答案會存進紀錄。',shortWait:'Mia 教練正在看你的答案…',shortEmpty:'請先寫答案，或按「我不會」。',shortMiss:'差一點！看看參考答案。',shortModel:'參考答案：',shortBanner:'最後一道鎖：簡答題',okShort:' 血量 +10、時間 +10 秒。',
  termOf:n=>'終端機 '+n+' / 4',unlock:'E：解鎖',exitLbl:'出口',okBonus:' 血量 +10、時間 +10 秒。',badPenalty:' 警報！血量 −15、時間 −10 秒。',
  hStart:'保持懸空：地板有感壓警報。',hTerm:'終端機在範圍內：按 E 解鎖。',hNearLaser:'注意：前方有雷射！',hLaser:'觸發雷射警報！血量 −15',hFloor:'踩到地板感應器！血量 −10',
  hDrone:'被保全無人機撞到！血量 −12',hDroneNear:'附近有保全無人機：按 J 電暈它，也別進入它的照射範圍。',hSpotted:'被無人機發現！時間 −5 秒',hLowHp:'血量偏低：遠離雷射和無人機！',
- hTime:'只剩 20 秒，快一點！',hAllOpen:'終端機全部解鎖！從出口艙門逃脫。',hStunned:'無人機被電暈 4 秒。',exitOpen:'出口艙門已開啟！',
+ hTime:'只剩 20 秒，快一點！',hAllOpen:'終端機全部解鎖！到出口艙門答一題簡答題。',hStunned:'無人機被電暈 4 秒。',exitOpen:'出口艙門已開啟！',
  caught:'被保全逮到了！',timeUp:'時間到！',escaped:'任務完成！',fight:'任務開始！',leftStats:(h,s)=>'剩餘血量：'+h+' · 剩餘時間：'+s+' 秒',
  stageLabel:'任務畫面。用 W A S D 移動，J 或空白鍵發出電擊脈衝，E 解鎖終端機。',
  warnTitle:'警示與提示',warns:['紅色雷射：碰到扣 15 點血量。虛線閃爍代表雷射即將開啟。','保全無人機：碰到扣 12 點血量。按 J 可以電暈它 4 秒。','無人機照射光：被照到會扣 5 秒。','地板感應器：碰到地板扣 10 點血量。','答錯題目：觸發警報，扣 15 點血量和 10 秒。答對則回復 10 點血量並加 10 秒。','剩下 20 秒時，計時器會變成紅色。'],
- steps:['在「關卡」頁輸入特務代號，你的進度和紀錄都會記在這個名字下。也可以選擇要派哪一位特務出任務。','在任務地圖選一個已開放的任務。任務 1 一開始就開放，之後每個任務在前一個任務得分達 50% 後解鎖。任務 6「最終任務」要等任務 1–5 都過關才會開放，題目會混合五種架構。','閱讀任務簡報後按「開始任務」。你吊在天花板的鋼索上，用 W A S D 或方向鍵移動。手機請用畫面上的搖桿和「行動」按鈕。','移到終端機旁邊按 E 解鎖。每台終端機會出一題商業情境題，有四個選項（點選或按 1–4）。題目和選項的順序每次都會打亂。Mia 教練會馬上說明最佳答案。','答對會回復 10 點血量、加 10 秒，並增加現金、顧客和聲譽；答錯會觸發警報，扣 15 點血量和 10 秒。連續答對 2 題會得到一個道具：時間凍結（Q）讓雷射停 3 秒，隱形斗篷（R）讓無人機 5 秒內看不到你。','注意畫面上的警示：雷射、保全無人機（按 J 電暈）、無人機照射光和地板感應器。','解鎖全部四台終端機後，在時間內從出口艙門逃脫。血量或時間歸零，任務就失敗，沒解鎖的終端機都算答錯。','接著進入結局：Mia 教練和你的特務會對話（按「下一句」），再看星星數和作答回顧，結果會自動儲存。選用：請 AI 教練給你回饋，或挑戰 AI 加分題（本機伺服器需設定 API 金鑰）。','寫下心得並儲存。到「紀錄」頁可以修改心得，也能看班級排行榜、各任務正確率和分數趨勢圖。拿到的徽章會顯示在「關卡」頁。'],
- levelsTitle:'任務與創新架構',starsTitle:'星星',starsText:'100% = 3 顆星 · 75% = 2 顆星 · 50% = 1 顆星',fiction:'NovaCup、特務 Nova 和所有情境都是虛構的教學範例。'}};
+ steps:['在「關卡」頁輸入特務代號，你的進度和紀錄都會記在這個名字下。也可以選擇要派哪一位特務出任務。','在任務地圖選一個已開放的任務。任務 1 一開始就開放，之後每個任務在前一個任務得分達 50% 後解鎖。任務 6「最終任務」要等任務 1–5 都過關才會開放，題目會混合五個數據主題。','閱讀任務簡報後按「開始任務」。你吊在天花板的鋼索上，用 W A S D 或方向鍵移動。手機請用畫面上的搖桿和「行動」按鈕。','移到終端機旁邊按 E 解鎖。每台終端機會出一題數據題，有四個選項（點選或按 1–4）。題目和選項的順序每次都會打亂。Mia 教練會馬上說明最佳答案。','答對會回復 10 點血量、加 10 秒，並增加現金、顧客和聲譽；答錯會觸發警報，扣 15 點血量和 10 秒。連續答對 2 題會得到一個道具：時間凍結（Q）讓雷射停 3 秒，隱形斗篷（R）讓無人機 5 秒內看不到你。','注意畫面上的警示：雷射、保全無人機（按 J 電暈）、無人機照射光和地板感應器。','解鎖全部四台終端機後，在時間內到出口艙門。最後一道鎖是簡答題，用一兩句話回答。這題答錯會影響分數，但不扣血、不扣時間，艙門一樣會打開。血量或時間歸零，任務就失敗，沒解鎖的終端機都算答錯。','接著進入結局：Mia 教練和你的特務會對話（按「下一句」），再看星星數和作答回顧，結果會自動儲存。選用：請 AI 教練給你回饋，或挑戰 AI 加分題（本機伺服器需設定 API 金鑰）。','寫下心得並儲存。到「紀錄」頁可以修改心得，也能看班級排行榜、各任務正確率和分數趨勢圖。拿到的徽章會顯示在「關卡」頁。'],
+ levelsTitle:'任務與數據主題',starsTitle:'星星',starsText:'100% = 3 顆星 · 75% = 2 顆星 · 50% = 1 顆星',fiction:'NovaCup、特務 Nova 和所有情境都是虛構的教學範例。'}};
 
 /* ---------- question bank (English / 繁體中文) ---------- */
 const LEVELS=[
-{id:1,en:{title:'Customer Discovery',framework:'Design Thinking',intro:'Understand your customers before you build anything.'},zh:{title:'顧客探索',framework:'設計思考',intro:'動手做之前，先了解你的顧客。'},q:[
- {a:1,en:{s:'NovaCup wants to create a new drink for office workers. What should the team do first?',o:['Build the full product and launch it quickly','Interview and observe office workers to understand their problems','Copy a competitor\'s best-selling drink','Set a price lower than every competitor\'s'],e:'Design Thinking starts with empathy: learn what users really need before deciding on a solution.'},
-  zh:{s:'NovaCup 想為上班族推出一款新飲品，團隊第一步該做什麼？',o:['先把完整產品做出來並盡快上市','訪談並觀察上班族，了解他們遇到的問題','照抄競爭對手最暢銷的飲品','把價格訂得比所有競爭對手都低'],e:'設計思考從同理心開始：先了解使用者真正的需求，再決定解決方案。'}},
- {a:2,en:{s:'Interviews show that many workers skip breakfast because they have no time. Which is the best problem statement?',o:['We need a cheaper drink.','Our sales are too low.','Busy office workers need a quick, filling breakfast they can take with them.','Competitors use better cups.'],e:'A good problem statement focuses on users and their needs, not on the company or a solution.'},
-  zh:{s:'訪談發現許多上班族因為沒時間而不吃早餐。哪一個是最好的問題陳述？',o:['我們需要更便宜的飲品。','我們的銷售量太低。','忙碌的上班族需要一份能快速帶著走、又能吃飽的早餐。','競爭對手用的杯子比較好。'],e:'好的問題陳述以使用者和他們的需求為中心，而不是以公司或解決方案為中心。'}},
- {a:0,en:{s:'The team has only one idea in its ideation session. What is the best next step?',o:['Generate many ideas before judging any of them','Choose the CEO\'s idea','Vote right away','End the session to save time'],e:'Ideation separates generating ideas from judging them, so the team can explore more options.'},
-  zh:{s:'發想會議上，團隊只有一個點子。下一步最好怎麼做？',o:['先盡量想出很多點子，再進行評估','直接採用執行長的點子','馬上投票表決','為了省時間直接結束會議'],e:'發想階段要把「產生點子」和「評估點子」分開，才能探索更多可能。'}},
- {a:3,en:{s:'What is the cheapest way to find out whether customers want a breakfast smoothie?',o:['Build a factory','Run a national TV advertisement','Wait a year for a market report','Make a simple prototype and let a few customers try it'],e:'Prototype and test: a quick, cheap version gives you real feedback early.'},
-  zh:{s:'想知道顧客要不要早餐果昔，最省錢的方法是什麼？',o:['蓋一座工廠','在全國電視台打廣告','等一年的市場調查報告','做一個簡單的原型，讓幾位顧客試用'],e:'做原型並測試：用快速又便宜的版本，及早得到真實回饋。'}}]},
-{id:2,en:{title:'Business Model Design',framework:'Business Model Canvas',intro:'Show how NovaCup creates, delivers and captures value.'},zh:{title:'商業模式設計',framework:'商業模式圖',intro:'說明 NovaCup 如何創造、傳遞並獲取價值。'},q:[
- {a:1,en:{s:'Which block of the Business Model Canvas explains why customers choose NovaCup over its rivals?',o:['Key Resources','Value Propositions','Cost Structure','Channels'],e:'The Value Proposition is the bundle of benefits that solves a customer\'s problem or meets a need.'},
-  zh:{s:'商業模式圖中，哪一個區塊說明顧客為什麼選擇 NovaCup 而不是對手？',o:['關鍵資源','價值主張','成本結構','通路'],e:'價值主張是能解決顧客問題或滿足需求的一組效益。'}},
- {a:0,en:{s:'NovaCup sells through a food delivery app and its own shop. Which block is this?',o:['Channels','Customer Segments','Key Activities','Revenue Streams'],e:'Channels describe how a company reaches its customers and delivers its value proposition.'},
-  zh:{s:'NovaCup 透過外送平台和自己的門市銷售。這屬於哪個區塊？',o:['通路','目標客層','關鍵活動','收益流'],e:'通路說明公司如何接觸顧客並傳遞價值主張。'}},
- {a:2,en:{s:'NovaCup launches a monthly subscription for ten smoothies. Which block changes most directly?',o:['Key Partnerships','Customer Relationships','Revenue Streams','Key Resources'],e:'Revenue Streams describe how a business earns money, for example through a subscription fee.'},
-  zh:{s:'NovaCup 推出每月 10 杯果昔的訂閱方案。最直接改變的是哪個區塊？',o:['關鍵合作夥伴','顧客關係','收益流','關鍵資源'],e:'收益流說明企業如何賺錢，例如訂閱費。'}},
- {a:3,en:{s:'NovaCup signs a long-term contract with local farms for fresh fruit. Which block is this?',o:['Customer Segments','Value Propositions','Cost Structure','Key Partnerships'],e:'Key Partnerships are the suppliers and partners that make the business model work.'},
-  zh:{s:'NovaCup 與在地農場簽訂長期的新鮮水果供應合約。這屬於哪個區塊？',o:['目標客層','價值主張','成本結構','關鍵合作夥伴'],e:'關鍵合作夥伴是讓商業模式運作的供應商與合作對象。'}}]},
-{id:3,en:{title:'Test and Learn',framework:'Lean Startup',intro:'Turn assumptions into quick experiments.'},zh:{title:'測試與學習',framework:'精實創業',intro:'把假設變成快速的實驗。'},q:[
- {a:1,en:{s:'What is a minimum viable product (MVP)?',o:['The cheapest product on the market','The smallest version of a product that lets the team start learning from real customers','A finished product with every feature','A product sold only to investors'],e:'An MVP is built to learn with the least effort, not to be perfect.'},
-  zh:{s:'什麼是最小可行產品（MVP）？',o:['市場上最便宜的產品','能讓團隊開始向真實顧客學習的最小版本產品','功能齊全的完成品','只賣給投資人的產品'],e:'MVP 的目的是用最少的力氣學習，而不是追求完美。'}},
- {a:0,en:{s:'NovaCup has given its MVP to 100 customers. In the Build–Measure–Learn loop, what should the team do next?',o:['Measure what customers actually do, such as repeat purchases','Add ten new flavors immediately','Ignore the results and keep building','Celebrate the launch and stop testing'],e:'After you build, you measure real behavior and then learn whether your assumption was right.'},
-  zh:{s:'NovaCup 已把 MVP 給 100 位顧客試用。在「開發－測量－學習」循環中，下一步該做什麼？',o:['測量顧客實際的行為，例如是否回購','立刻再加十種新口味','忽略結果，繼續開發','慶祝上市並停止測試'],e:'開發之後要測量真實行為，再從中學習當初的假設是否正確。'}},
- {a:3,en:{s:'Which of these is an actionable metric rather than a vanity metric?',o:['Total page views','Number of social media likes','Number of app downloads','Repeat-purchase rate among customers who tried the smoothie'],e:'Actionable metrics show cause and effect and guide decisions; vanity metrics only look good.'},
-  zh:{s:'下列哪一個是可行動指標，而不是虛榮指標？',o:['網頁總瀏覽量','社群按讚數','App 下載次數','試喝過果昔的顧客回購率'],e:'可行動指標能呈現因果關係並引導決策；虛榮指標只是看起來漂亮。'}},
- {a:2,en:{s:'The data show that few office workers buy again, but gym members love the smoothie. What is the Lean Startup response?',o:['Persevere and ignore the data','Spend more on advertising to office workers','Pivot to gym members as the customer segment and test again','Close the company'],e:'A pivot changes one part of the strategy (here, the customer segment) based on what the team has learned.'},
-  zh:{s:'數據顯示上班族很少回購，但健身房會員非常喜歡這款果昔。精實創業的做法是什麼？',o:['堅持原計畫並忽略數據','花更多錢對上班族打廣告','轉向以健身房會員為目標客層，再測試一次','關閉公司'],e:'轉向（pivot）是根據學到的結果，調整策略中的一部分（這裡是目標客層）。'}}]},
-{id:4,en:{title:'Find a Blue Ocean',framework:'Blue Ocean Strategy',intro:'Escape crowded competition by creating new market space.'},zh:{title:'尋找藍海',framework:'藍海策略',intro:'創造新的市場空間，跳脫激烈競爭。'},q:[
- {a:1,en:{s:'What is a "blue ocean"?',o:['A market with very strong competition','An uncontested market space where new demand is created','A strategy of pricing below rivals','A market only for seafood companies'],e:'Blue oceans are uncontested market spaces; red oceans are existing industries with fierce competition.'},
-  zh:{s:'什麼是「藍海」？',o:['競爭非常激烈的市場','尚未有競爭、由企業創造新需求的市場空間','把價格壓得比對手低的策略','只屬於海鮮業者的市場'],e:'藍海是沒有競爭的市場空間；紅海則是競爭激烈的既有產業。'}},
- {a:2,en:{s:'Which four actions make up the ERRC grid?',o:['Plan, Do, Check, Act','Strengths, Weaknesses, Opportunities, Threats','Eliminate, Reduce, Raise, Create','Product, Price, Place, Promotion'],e:'The ERRC grid asks which factors to eliminate, reduce, raise and create.'},
-  zh:{s:'ERRC 方格由哪四個行動組成？',o:['計畫、執行、檢核、行動','優勢、劣勢、機會、威脅','消除、減少、提升、創造','產品、價格、通路、推廣'],e:'ERRC 方格要思考哪些因素該消除、減少、提升和創造。'}},
- {a:0,en:{s:'What does "value innovation" mean in Blue Ocean Strategy?',o:['Pursuing differentiation and low cost at the same time','Raising prices to signal higher value','Copying the market leader','Focusing only on technology'],e:'Value innovation breaks the trade-off between differentiation and low cost.'},
-  zh:{s:'藍海策略中的「價值創新」是什麼意思？',o:['同時追求差異化與低成本','提高價格來彰顯價值','模仿市場領導者','只專注在技術上'],e:'價值創新打破了差異化與低成本只能二選一的取捨。'}},
- {a:3,en:{s:'NovaCup removes in-store seating and adds a 60-second pickup locker. What is this an example of?',o:['A price war','Vertical integration','A SWOT analysis','Using the ERRC grid to build a new value curve'],e:'Removing seating and adding lockers changes the value curve and offers something rivals do not.'},
-  zh:{s:'NovaCup 取消店內座位，並新增 60 秒取餐櫃。這是什麼的例子？',o:['價格戰','垂直整合','SWOT 分析','運用 ERRC 方格打造新的價值曲線'],e:'取消座位、新增取餐櫃改變了價值曲線，提供對手沒有的價值。'}}]},
-{id:5,en:{title:'Disrupt the Market',framework:'Disruptive Innovation',intro:'See how small entrants challenge large incumbents.'},zh:{title:'顛覆市場',framework:'破壞式創新',intro:'看小型新進者如何挑戰大型既有企業。'},q:[
- {a:1,en:{s:'According to disruptive innovation theory, how does disruption usually begin?',o:['With the most expensive premium product','By serving overlooked low-end or new-market customers with a simpler, cheaper offering','By buying the market leader','With a large advertising campaign'],e:'Disruptors first gain a foothold in low-end or new markets that incumbents overlook.'},
-  zh:{s:'根據破壞式創新理論，破壞通常從哪裡開始？',o:['從最昂貴的高階產品開始','以更簡單、更便宜的產品，服務被忽略的低階或新市場顧客','收購市場領導者','大規模廣告活動'],e:'破壞者先在既有企業忽略的低階市場或新市場站穩腳步。'}},
- {a:2,en:{s:'A large drink chain ignores NovaCup\'s low-cost vending machines because their profit margins are small. What does this show?',o:['The chain made a random mistake','Vending machines are illegal','Incumbents tend to focus on their most profitable customers','NovaCup has no customers'],e:'Incumbents rationally focus on their best customers, which leaves room for disruptors.'},
-  zh:{s:'一家大型飲料連鎖店因為利潤太低，而忽視 NovaCup 的平價自動販賣機。這說明了什麼？',o:['連鎖店犯了一個偶然的錯誤','自動販賣機是違法的','既有企業傾向專注在最有利潤的顧客','NovaCup 沒有顧客'],e:'既有企業理性地專注在最好的顧客，因此留下空間給破壞者。'}},
- {a:0,en:{s:'Which of these is an example of sustaining innovation?',o:['The large chain adds premium flavors for its existing best customers','A new low-cost vending service for students','A simple product for people who have never bought drinks before','A cheaper product for an overlooked market'],e:'Sustaining innovations improve products for existing mainstream customers.'},
-  zh:{s:'下列哪一個是延續性創新的例子？',o:['大型連鎖店為既有的主要顧客推出高級口味','為學生推出新的平價販賣服務','為從沒買過飲料的人推出簡單產品','為被忽略的市場推出更便宜的產品'],e:'延續性創新是為既有的主流顧客改良產品。'}},
- {a:3,en:{s:'NovaCup\'s vending-machine smoothies keep improving until they are good enough for mainstream customers. According to the theory, what happens next?',o:['Nothing changes in the market','NovaCup has to stop growing','Incumbents always win in the end','Mainstream customers start to adopt NovaCup, and disruption occurs'],e:'Disruption occurs when mainstream customers adopt the entrant\'s offering in large numbers.'},
-  zh:{s:'NovaCup 的販賣機果昔不斷改良，直到主流顧客也覺得夠好。根據理論，接下來會發生什麼事？',o:['市場不會有任何改變','NovaCup 必須停止成長','既有企業最後一定會贏','主流顧客開始採用 NovaCup，破壞就此發生'],e:'當主流顧客大量採用新進者的產品時，破壞就發生了。'}}]},
-{id:6,final:true,en:{title:'Final Heist',framework:'All Five Frameworks',fwTalk:'all five frameworks',intro:'The last vault mixes questions from all five frameworks. Every run draws a new set.'},zh:{title:'最終任務',framework:'五大架構綜合',fwTalk:'五大架構',intro:'最後一座金庫，題目從五種架構隨機混合，每次都不一樣。'},q:[]}
+{id:1,en:{title:'Know Your Data',framework:'Data Basics',intro:'Bad data leads to bad decisions. Check what NovaCup really has.'},zh:{title:'認識數據',framework:'數據基礎',intro:'數據不好，決策就會錯。先看清楚 NovaCup 手上有什麼數據。'},q:[
+ {a:3,en:{s:'In AI, what does the saying "garbage in, garbage out" stress the importance of?',o:['Clean, simple code','Complex algorithms','Computing power','Data quality'],e:'If the input data are wrong or biased, the output is unreliable, however powerful the model is.'},
+  zh:{s:'在 AI 領域中，「垃圾進，垃圾出」（Garbage In, Garbage Out）這句話主要強調什麼的重要性？',o:['程式碼的簡潔性','演算法的複雜度','運算設備的效能','數據品質'],e:'如果輸入的數據有錯誤或偏差，模型再強大，輸出的結果也不可靠。'}},
+ {a:1,en:{s:'Which type of data makes up the largest share of all data (about 80%) and is the hardest for machines to read?',o:['Relational databases','Unstructured data','Structured data','Semi-structured data'],e:'Unstructured data, such as text, images and audio, make up most of all data and are the hardest to process.'},
+  zh:{s:'目前在數據世界中佔比最大（約 80%）、對機器來說也最難讀懂的，是哪一種數據？',o:['關聯式資料庫（Relational Database）','非結構化數據（Unstructured Data）','結構化數據（Structured Data）','半結構化數據（Semi-structured Data）'],e:'文字、圖像、音訊等非結構化數據佔了數據總量的絕大部分，處理難度也最高。'}},
+ {a:0,en:{s:'NovaCup has four data sources. Which one is structured data?',o:['A sales table with date, product and price columns','Customer voice messages','Photos of the shop shelves','Free-text customer reviews'],e:'Structured data fit into fixed rows and columns, so they are easy to search and calculate.'},
+  zh:{s:'NovaCup 手上有四種資料，哪一種是結構化數據？',o:['有日期、品項、價格欄位的銷售表','顧客的語音留言','門市貨架的照片','顧客自由填寫的文字評論'],e:'結構化數據有固定的列和欄，容易查詢和計算。'}},
+ {a:2,en:{s:'NovaCup wants to know what all its customers think, but it surveys only gym members. What is the main problem?',o:['The survey is too short','The data are unstructured','The sample is biased','The data have duplicate rows'],e:'A biased sample does not represent all customers, so the conclusion may be wrong for everyone else.'},
+  zh:{s:'NovaCup 想了解全體顧客的想法，卻只訪問健身房會員。最主要的問題是什麼？',o:['問卷題目太少','數據是非結構化的','樣本有偏差','數據有重複的資料列'],e:'有偏差的樣本無法代表全體顧客，得到的結論套用到其他人身上可能是錯的。'}}]},
+{id:2,en:{title:'Clean Up the Mess',framework:'Data Cleaning',intro:'Fix missing, extreme and repeated values before you trust the numbers.'},zh:{title:'清理髒數據',framework:'數據清洗',intro:'先處理缺失值、離群值和重複值，數字才能信。'},q:[
+ {a:3,en:{s:'Some values are missing, and the data are skewed or contain extreme values. Which value is the more robust choice for filling the gaps?',o:['The mean','Zero','The mode','The median'],e:'The median is the middle value, so skewed data and outliers affect it much less than the mean.'},
+  zh:{s:'處理缺失值時，如果數據明顯偏態或有極端值，用哪一種值來填補比較穩健？',o:['平均數（Mean）','直接填 0','眾數（Mode）','中位數（Median）'],e:'中位數是排在正中間的值，比較不會受偏態和離群值影響；平均數很容易被極端值拉走。'}},
+ {a:0,en:{s:'In data cleaning, which problem is winsorizing mainly used for?',o:['Outliers','Missing values','Wrong data formats','Duplicate values'],e:'Winsorizing replaces extreme values with the value at a chosen percentile, so the rows are kept but have less influence.'},
+  zh:{s:'數據清洗中的「縮尾處理」（Winsorizing）主要用來處理哪一種問題？',o:['離群值（Outliers）','缺失值（Missing Values）','數據格式錯誤','重複值（Duplicate Values）'],e:'縮尾處理是用指定百分位數的值取代過於極端的值，保留這筆數據，同時減少它的干擾。'}},
+ {a:1,en:{s:'The same NovaCup order, with the same order number, appears twice in the sales table. What should the team do?',o:['Add the two amounts together','Check the order number and remove the extra row','Replace both amounts with the median','Leave both rows in the table'],e:'Use a unique key, such as the order number, to find duplicates; otherwise sales are counted twice.'},
+  zh:{s:'NovaCup 的銷售表裡，同一筆訂單（訂單編號相同）出現了兩次。團隊該怎麼做？',o:['把兩筆金額加起來','核對訂單編號，刪除多出來的那一筆','兩筆金額都改成中位數','兩筆都留在表裡'],e:'用訂單編號這類唯一的主鍵找出重複值並刪除，否則銷售額會被重複計算。'}},
+ {a:2,en:{s:'One NovaCup shop records dates as "2026/12/01" and another as "1 Dec 2026". What should the team do before merging the tables?',o:['Delete the data from one shop','Fill the date column with the mean','Convert all dates to one format','Sort the tables by price'],e:'Use one consistent format before merging; otherwise the same day is treated as different values.'},
+  zh:{s:'NovaCup 一家門市的日期寫「2026/12/01」，另一家寫「1 Dec 2026」。合併兩張表之前該先做什麼？',o:['刪掉其中一家門市的數據','用平均數填滿日期欄','把日期統一成同一種格式','把表格依價格排序'],e:'合併前要先統一格式，不然同一天會被當成不同的值。'}}]},
+{id:3,en:{title:'Reshape the Numbers',framework:'Data Transformation',intro:'Put the data on the same scale and keep only what matters.'},zh:{title:'重塑數據',framework:'數據轉換',intro:'把數據放到同一個尺度，只留下重要的資訊。'},q:[
+ {a:3,en:{s:'Which statement about standardization and normalization is correct?',o:['Standardization scales data to the range 0 to 1','Normalization is mainly used for categorical data','Only neural networks need data transformation','Standardization gives data a mean of 0 and a standard deviation of 1'],e:'This is Z-score standardization. Scaling data to the range 0 to 1 is normalization (min-max scaling).'},
+  zh:{s:'關於「標準化」（Standardization）與「歸一化」（Normalization），下列哪一個敘述正確？',o:['標準化是把數據縮放到 0 到 1 之間','歸一化主要用來處理類別型數據','只有神經網路需要數據轉換','標準化會讓數據的平均數為 0、標準差為 1'],e:'這就是 Z-score 標準化。把數據縮放到 0 到 1 之間的是歸一化（Min-Max Scaling）。'}},
+ {a:1,en:{s:'What is the main purpose of principal component analysis (PCA)?',o:['To fill in missing values','To compress high-dimensional data into fewer dimensions','To add more features and raise accuracy','To pick the best subset of the original features'],e:'PCA projects data onto the few directions with the most variance. Picking original features is feature selection.'},
+  zh:{s:'主成分分析（PCA）的主要目的是什麼？',o:['填補數據中的缺失值','把高維數據壓縮到低維空間','增加特徵數量來提升準確度','從原始特徵中挑出最重要的子集'],e:'PCA 找出變異最大的幾個方向，把數據投影上去來降低維度。直接挑選原始特徵則叫「特徵選擇」。'}},
+ {a:0,en:{s:'NovaCup groups similar customers by age (18–70) and yearly spending ($0–$50,000), using a distance-based method. Why should it scale the data first?',o:['Spending has larger numbers and would dominate the distance','Age cannot be used in any model','Scaling removes duplicate customers','Scaling fills in missing ages'],e:'Without scaling, the feature with the largest range decides almost everything in a distance calculation.'},
+  zh:{s:'NovaCup 用「年齡（18–70）」和「年消費（0–50,000 元）」，以計算距離的方法把相似顧客分群。為什麼要先縮放數據？',o:['年消費的數字大很多，會主導距離的計算','年齡不能放進任何模型','縮放可以刪除重複的顧客','縮放可以補上缺少的年齡'],e:'如果不縮放，範圍最大的特徵幾乎會決定整個距離的計算結果。'}},
+ {a:2,en:{s:'A model accepts only numbers, but NovaCup has a "flavor" column: mango, berry and green. The flavors have no order. What is a suitable way to convert it?',o:['Winsorizing','Filling with the median','One-hot encoding','Min-max scaling'],e:'One-hot encoding makes one 0/1 column for each category, so no false order is added.'},
+  zh:{s:'模型只吃數字，但 NovaCup 有一欄「口味」：芒果、莓果、綠蔬，彼此沒有大小順序。適合用什麼方法轉換？',o:['縮尾處理','用中位數填補','獨熱編碼（One-hot Encoding）','Min-Max 縮放'],e:'獨熱編碼會替每個類別建立一個 0/1 欄位，不會製造不存在的大小順序。'}}]},
+{id:4,en:{title:'Ask the Right Question',framework:'Levels of Analytics',intro:'What happened? Why? What will happen? What should we do?'},zh:{title:'問對問題',framework:'數據分析層次',intro:'發生了什麼？為什麼？將會怎樣？該怎麼做？'},q:[
+ {a:1,en:{s:'An analysis answers "What should we do?" and recommends the best action. Which level of analytics is this?',o:['Descriptive analytics','Prescriptive analytics','Diagnostic analytics','Predictive analytics'],e:'Prescriptive analytics builds on predictions and recommends specific actions.'},
+  zh:{s:'如果一個分析要回答「我們應該怎麼做？」並提供最佳行動建議，這屬於哪一種分析層次？',o:['描述性分析（Descriptive）','處方性分析（Prescriptive）','診斷性分析（Diagnostic）','預測性分析（Predictive）'],e:'處方性分析會根據預測的結果，提出具體的行動建議。'}},
+ {a:0,en:{s:'For which use is data timeliness (how up to date the data are) most critical?',o:['Predicting future trends, such as weather or stock prices','Research on cultural history','Sorting personnel files from ten years ago','Making a one-time statistical chart'],e:'Predictions need the latest data; outdated data make them much less accurate.'},
+  zh:{s:'「數據時效性」（Data Timeliness）對哪一種應用最關鍵？',o:['預測未來趨勢（如天氣或股市）','歷史文化研究','整理公司十年前的人事檔案','製作一次性的統計圖表'],e:'預測未來需要最新的數據，過時的數據會大幅降低準確性。'}},
+ {a:2,en:{s:'A NovaCup dashboard shows that 1,200 smoothies were sold last month. Which level of analytics is this?',o:['Predictive analytics','Prescriptive analytics','Descriptive analytics','Diagnostic analytics'],e:'Descriptive analytics summarizes past data to answer "What happened?"'},
+  zh:{s:'NovaCup 的儀表板顯示：上個月賣出 1,200 杯果昔。這屬於哪一種分析層次？',o:['預測性分析（Predictive）','處方性分析（Prescriptive）','描述性分析（Descriptive）','診斷性分析（Diagnostic）'],e:'描述性分析整理過去的數據，回答「發生了什麼」。'}},
+ {a:3,en:{s:'Sales fell last week. The team compares shops, weather and stock levels to find out why. Which level of analytics is this?',o:['Descriptive analytics','Predictive analytics','Prescriptive analytics','Diagnostic analytics'],e:'Diagnostic analytics looks for causes to answer "Why did it happen?"'},
+  zh:{s:'上週銷售下滑，團隊比較各門市、天氣和庫存，想找出原因。這屬於哪一種分析層次？',o:['描述性分析（Descriptive）','預測性分析（Predictive）','處方性分析（Prescriptive）','診斷性分析（Diagnostic）'],e:'診斷性分析尋找原因，回答「為什麼發生」。'}}]},
+{id:5,en:{title:'Weigh the Evidence',framework:'Statistical Thinking',intro:'Do not be fooled by numbers that only look convincing.'},zh:{title:'判讀證據',framework:'統計思維',intro:'別被看起來很有說服力的數字騙了。'},q:[
+ {a:0,en:{s:'Which example best shows that correlation is not causation?',o:['Ice cream sales and drownings both rise in summer','More advertising leads to higher sales','More study time usually brings higher scores','Colder weather raises heating bills'],e:'The two are correlated, but hot weather drives both of them. Neither one causes the other.'},
+  zh:{s:'下列哪一個例子最能說明「相關不等於因果」？',o:['夏天冰淇淋銷量和溺水人數同時上升','廣告投入增加，帶動銷量上升','讀書時間越長，考試分數通常越高','氣溫下降，使暖氣電費增加'],e:'兩者高度相關，但都是受「天氣熱」這個第三方因素影響，彼此沒有因果關係。'}},
+ {a:3,en:{s:'In hypothesis testing, what does the p-value mean?',o:['The probability that the alternative hypothesis is true','The size of the sample','How confident we are that the experiment is completely correct','The probability of a result at least this extreme if the null hypothesis is true'],e:'If this probability is very small (usually below 0.05), we reject the null hypothesis.'},
+  zh:{s:'在假設檢定中，p 值（p-value）的意義是什麼？',o:['對立假設成立的機率','樣本數量的多寡','實驗結果完全正確的信心程度','在虛無假設成立下，觀察到目前或更極端結果的機率'],e:'如果這個機率很小（通常小於 0.05），我們就會拒絕虛無假設。'}},
+ {a:1,en:{s:'NovaCup wants to know whether a new menu causes higher sales. Which design gives the strongest evidence?',o:['Ask the manager for an opinion','Randomly show customers the old or new menu and compare sales','Show the new menu only to loyal customers','Compare this summer with last winter'],e:'Random assignment makes the two groups similar, so a difference in sales can be linked to the menu.'},
+  zh:{s:'NovaCup 想知道新菜單是否真的「造成」銷售增加。哪一種做法的證據最有力？',o:['詢問店長的看法','隨機讓顧客看到新或舊菜單，再比較銷售','只給忠實顧客看新菜單','拿今年夏天和去年冬天比較'],e:'隨機分配讓兩組顧客條件相近，銷售的差異才能歸因於菜單。'}},
+ {a:2,en:{s:'NovaCup tests a new cup design at a significance level of 0.05 and gets p = 0.30. What is the correct conclusion?',o:['The new design is proven to work','The null hypothesis is proven true','There is not enough evidence to reject the null hypothesis','There is a 30% chance that the design works'],e:'Because 0.30 is above 0.05, we do not reject the null hypothesis. That does not prove it is true.'},
+  zh:{s:'NovaCup 用顯著水準 0.05 檢定新杯型的效果，得到 p = 0.30。正確的結論是什麼？',o:['證明新杯型有效','證明虛無假設是真的','證據不足，無法拒絕虛無假設','新杯型有 30% 的機率有效'],e:'0.30 大於 0.05，所以不拒絕虛無假設；但這不代表證明了虛無假設是真的。'}}]},
+{id:6,final:true,en:{title:'Final Heist',framework:'All Five Topics',fwTalk:'all five topics',intro:'The last vault mixes questions from all five data topics. Every run draws a new set.'},zh:{title:'最終任務',framework:'五大主題綜合',fwTalk:'五大主題',intro:'最後一座金庫，題目從五個數據主題隨機混合，每次都不一樣。'},q:[]}
 ];
+/* Short-answer questions: the last lock on the exit hatch, one per topic. e = model answer.
+   k = keyword groups, used only when AI marking is not available: the answer must match every group. */
+const SHORTS={
+1:{k:[/垃圾|輸入|數據|資料|品質|garbage|input|data|quality/i,/垃圾|不可靠|不準|不正確|輸出|結果|品質|偏|garbage|unreliable|inaccurate|wrong|output|result|quality|bias/i],
+ en:{s:'NovaCup wants AI to predict sales, but its sales data are full of errors. Why will a more powerful model not solve the problem?',e:'The input data are wrong, so the output is unreliable too: garbage in, garbage out. Clean the data first.'},
+ zh:{s:'NovaCup 想用 AI 預測銷量，但銷售數據裡有很多錯誤。為什麼換更強的模型也沒用？',e:'因為輸入的數據是錯的，輸出的結果也不可靠（垃圾進，垃圾出），要先把數據清乾淨。'}},
+2:{k:[/極端|離群|偏|異常|拉|影響|太大|outlier|extreme|skew|affect|pull|influence|distort/i],
+ en:{s:'Most NovaCup orders are about $100, but one is $50,000. Some order amounts are missing. Why is the median better than the mean for filling the gaps?',e:'The $50,000 order is an outlier that pulls the mean up. The median is the middle value, so it is hardly affected.'},
+ zh:{s:'NovaCup 的訂單大多約 100 元，但有一筆是 50,000 元，另外有幾筆金額缺失。為什麼用中位數填補比平均數好？',e:'50,000 元是離群值，會把平均數拉高；中位數是排在正中間的值，幾乎不受影響。'}},
+3:{k:[/新|組合|合成|合併|轉換|投影|壓縮|new|combin|transform|project|compress|creat/i,/挑|選|原|保留|pick|select|choos|keep|original|subset/i],
+ en:{s:'PCA and feature selection both reduce the number of features. What is the difference between them?',e:'PCA combines the original features into a few new ones. Feature selection keeps some of the original features unchanged.'},
+ zh:{s:'主成分分析（PCA）和特徵選擇都能減少特徵數量，兩者有什麼不同？',e:'PCA 是把原本的特徵組合成少數幾個新特徵；特徵選擇是直接從原本的特徵中挑幾個留下來。'}},
+4:{k:[/發生了?什麼|發生甚麼|過去|現況|現狀|what (has )?happen|past|summar/i,/為什麼|為甚麼|為何|原因|why|cause|reason/i],
+ en:{s:'What question does descriptive analytics answer, and what question does diagnostic analytics answer?',e:'Descriptive analytics answers "What happened?" Diagnostic analytics answers "Why did it happen?"'},
+ zh:{s:'描述性分析和診斷性分析，各自回答什麼問題？',e:'描述性分析回答「發生了什麼」；診斷性分析回答「為什麼發生」。'}},
+5:{k:[/雨|天氣|天冷|氣溫|第三|其他|共同|因素|相關|rain|weather|cold|third|other|common|factor|confound|correlat/i],
+ en:{s:'On days when shops sell more umbrellas, NovaCup sells more hot drinks. Why can we not say that umbrella sales cause hot drink sales?',e:'Correlation is not causation. A third factor, such as cold and rainy weather, raises both.'},
+ zh:{s:'雨傘賣得多的日子，NovaCup 的熱飲也賣得多。為什麼不能說「賣雨傘」造成「熱飲賣得好」？',e:'相關不等於因果。兩者可能都是受第三方因素影響，例如又冷又下雨的天氣。'}}};
 const ENDINGS=[
- {min:100,en:{title:'Market Leader',story:'Every decision was backed by the right framework. NovaCup becomes the brand that others try to copy.'},zh:{title:'市場領導者',story:'每個決策都有正確的架構支撐，NovaCup 成為別人爭相模仿的品牌。'}},
+ {min:100,en:{title:'Market Leader',story:'Every decision was backed by solid data. NovaCup becomes the brand that others try to copy.'},zh:{title:'市場領導者',story:'每個決策都有可靠的數據支撐，NovaCup 成為別人爭相模仿的品牌。'}},
  {min:75,en:{title:'Growing Venture',story:'Most of your decisions were sound. NovaCup grows steadily and learns a few lessons along the way.'},zh:{title:'穩健成長',story:'大部分的決策都很正確，NovaCup 穩定成長，過程中也學到一些教訓。'}},
  {min:50,en:{title:'Pivot Needed',story:'NovaCup survives, but some choices cost time and money. Review the feedback and adjust your strategy.'},zh:{title:'需要轉向',story:'NovaCup 撐了下來，但有些選擇浪費了時間和金錢。看看回饋，調整策略吧。'}},
- {min:0,en:{title:'Back to the Drawing Board',story:'The market did not respond. Review the framework and try the level again.'},zh:{title:'回到原點',story:'市場沒有反應。重新複習這個架構，再挑戰一次。'}}];
+ {min:0,en:{title:'Back to the Drawing Board',story:'The market did not respond. Review the topic and try the mission again.'},zh:{title:'回到原點',story:'市場沒有反應。重新複習這個主題，再挑戰一次。'}}];
 const endingFor=p=>ENDINGS.find(e=>p>=e.min),starsFor=p=>p>=100?3:p>=75?2:p>=50?1:0;
 const START={cash:10000,cust:100,rep:50},GAIN={cash:2500,cust:150,rep:10},LOSS={cash:-2000,cust:-40,rep:-10};
 const FAILS={
@@ -664,7 +685,7 @@ el('arBtn').onclick=()=>{arStream?arStop():arStart()};
 /* ---------- world ---------- */
 function makeWorld(id){const m=MAPS[id-1];return{id,scene:m.scene||id,map:m,t:0,lt:0,freeze:0,cloak:0,time:m.time,
  agent:{x:m.start,y:CEIL+64,vx:0,vy:0,ang:0,inv:0,cd:0},
- terms:m.term.map(([x,y])=>({x,y,done:null})),lasers:m.lasers.map(o=>({...o})),
+ lockDone:false,terms:m.term.map(([x,y])=>({x,y,done:null})),lasers:m.lasers.map(o=>({...o})),
  drones:m.drones.map(d=>({x:(d.a+d.b)/2,y:d.y,a:d.a,b:d.b,s:d.s,dir:1,stun:0})),
  parts:[],texts:[],banner:{t:0},hint:{t:0},alarm:0,shake:0,pulse:0,phase:'play',phaseT:0,once:new Set(),spotCd:0,warnCd:0,near:null,target:null,ended:false}}
 function lz(L,t){let on=true,warn=false,x=L.x;
@@ -706,7 +727,7 @@ function update(dt){
   if(w.spotCd<=0&&inCone(d,a.x,a.y-8,w.t)){w.spotCd=2.5;w.time=Math.max(.5,w.time-5);hudTime();floatText(a.x,a.y-60,'−5 s','#ffd36a');flash('dTime',-5,v=>v+' s');hint(T('hSpotted'));w.alarm=.35;sfx('alarm')}}
  BGM.level(w.time<=20||game.hp<=30?2:1);
  w.near=w.terms.find(t=>!t.done&&Math.hypot(t.x-a.x,t.y-a.y)<62)||null;if(w.near)hint(T('hTerm'),'term');
- if(w.terms.every(t=>t.done)&&Math.abs(a.x-w.map.exit)<44&&a.y<CEIL+86){w.phase='escape';w.phaseT=0;sfx('win');banner(T('escaped'),'#7ee8a8')}}
+ if(w.terms.every(t=>t.done)&&Math.abs(a.x-w.map.exit)<44&&a.y<CEIL+86){if(!w.lockDone){hack({x:w.map.exit,y:CEIL+60,lock:true});return}w.phase='escape';w.phaseT=0;sfx('win');banner(T('escaped'),'#7ee8a8')}}
 function hurt(n,msg,src,s){
  const w=world,a=w.agent;game.hits++;game.hp=Math.max(0,game.hp-n);a.inv=1.2;w.alarm=.7;w.shake=.3;sfx('alarm');
  if(src===null)a.vy=-260;else if(src.k==='h')a.vy=(a.y-8>src.y?1:-1)*280;else if(src.k==='v')a.vx=(a.x>s.x?1:-1)*300;else{const dx=a.x-src.x,dy=a.y-8-src.y,m=Math.hypot(dx,dy)||1;a.vx=dx/m*300;a.vy=dy/m*300}
@@ -1001,12 +1022,13 @@ function start(id){
  el('msg').textContent='';show('play');world=makeWorld(id);BGM.play('mission');BGM.level(0);
  el('quiz').hidden=true;el('pauseBox').hidden=true;el('introBox').hidden=false;drawIntro();hud();startLoop();el('go').focus()}
 /* Questions come in a new order every run, and so do the answer choices. Answers are saved with the original question number and letter,
-   so records stay comparable. Mission 6 takes one random question from each of four random frameworks (saved as mission-question, e.g. 3-2). */
+   so records stay comparable. The short answer comes last and is saved as S + topic number + the first 60 characters. Mission 6 takes one random question from each of four random topics (saved as mission-question, e.g. 3-2). */
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function pickQs(lv){
  const pool=lv.final?shuffle(LEVELS.filter(l=>!l.final)).slice(0,4).map(l=>{const n=Math.floor(Math.random()*l.q.length);return{q:l.q[n],n,from:l}}):shuffle(lv.q.map((q,n)=>({q,n,from:lv})));
- return pool.map(x=>({...x,perm:shuffle(x.q.en.o.map((_,j)=>j))}))}
-const qTag=(g,x)=>g.level.final?x.from.id+'-'+(x.n+1):String(x.n+1);
+ const from=lv.final?shuffle(LEVELS.filter(l=>!l.final))[0]:lv;
+ return [...pool.map(x=>({...x,perm:shuffle(x.q.en.o.map((_,j)=>j))})),{q:SHORTS[from.id],from,short:true}]}
+const qTag=(g,x)=>x.short?'S'+x.from.id:g.level.final?x.from.id+'-'+(x.n+1):String(x.n+1);
 function drawIntro(){const lv=game.level;el('iLevel').textContent=T('mission')(lv.id)+' · '+L(lv).framework;el('iTitle').textContent=L(lv).title;el('iText').textContent=L(lv).intro+' '+T('timeLimit')(MAPS[lv.id-1].time)}
 function begin(){if(el('introBox').hidden)return;el('introBox').hidden=true;BGM.level(1);cv.focus();banner(T('fight'),'#ffd36a');hint(T('hStart'),'start');sfx('open')}
 el('go').onclick=begin;
@@ -1017,8 +1039,9 @@ function hud(){if(!game)return;el('hHp').textContent=game.hp;el('hpBar').style.w
 function flash(id,v,fmt){const d=el(id);d.textContent=(v>0?'+':'−')+fmt(Math.abs(v));d.className='delta '+(v>0?'up':'down');void d.offsetWidth;d.classList.add('show')}
 function ask(redraw){
  const {level,i}=game,x=game.qs[i],q=L(x.q);
- el('termTag').textContent=T('termOf')(i+1);el('qLevel').textContent=lvName(level)+' · '+L(x.from).framework;el('qText').textContent=q.s;
+ el('termTag').textContent=x.short?T('shortTag'):T('termOf')(i+1);el('qLevel').textContent=lvName(level)+' · '+L(x.from).framework;el('qText').textContent=q.s;
  el('streak').textContent=game.streak>=2?T('streak')(game.streak):'';
+ el('opts').hidden=!!x.short;el('shortBox').hidden=!x.short;if(x.short)return askShort(redraw);
  el('opts').replaceChildren(...x.perm.map((j,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML='<span class="k">'+String.fromCharCode(65+k)+'</span><span></span>';b.lastChild.textContent=q.o[j];b.onclick=()=>answer(k);return b}));
  if(redraw&&game.answered)return markAnswer(game.lastPick);
  el('feedback').hidden=true;el('next').hidden=true;el('quizPanel').focus()}
@@ -1029,19 +1052,45 @@ function markAnswer(k){
  el('fbText').textContent=' '+q.e+(ok?T('okBonus'):T('badPenalty'))+(game.pwGot?T('pwGot')(T('pwNames')[game.pwGot]):'');el('feedback').hidden=false;
  el('next').textContent=T(game.hp<=0?'seeEnding':'continue');el('next').hidden=false}
 function answer(k){
- if(game.answered||performance.now()-quizAt<300)return;const x=game.qs[game.i],ok=x.perm[k]===x.q.a,d=ok?GAIN:LOSS;
+ if(game.answered||performance.now()-quizAt<300||game.qs[game.i].short)return;const x=game.qs[game.i],ok=x.perm[k]===x.q.a,d=ok?GAIN:LOSS;
  game.answered=true;game.lastPick=k;game.streak=ok?game.streak+1:0;if(ok)game.correct++;game.answers.push(qTag(game,x)+':'+String.fromCharCode(65+x.perm[k])+(ok?'✓':'✗'));
  if(ok&&game.streak%2===0){game.pwGot=Math.random()<.5?'freeze':'cloak';game.pw[game.pwGot]++}
  game.cash+=d.cash;game.cust=Math.max(0,game.cust+d.cust);game.rep=Math.max(0,Math.min(100,game.rep+d.rep));
  if(ok){game.hp=Math.min(100,game.hp+10);world.time+=10}else{game.hp=Math.max(0,game.hp-15);world.time=Math.max(1,world.time-10)}
  hud();flash('dCash',d.cash,money);flash('dCust',d.cust,v=>v.toLocaleString('en-US'));flash('dRep',d.rep,v=>v);flash('dHp',ok?10:-15,v=>v);flash('dTime',ok?10:-10,v=>v+' s');
  el('streak').textContent=game.streak>=2?T('streak')(game.streak)+'!':'';sfx(ok?'right':'wrong');markAnswer(k);el('next').focus()}
+/* Short answer: marked by Claude when the local server has an API key, otherwise (or if that fails) by keywords. */
+let grading=false;
+function askShort(redraw){
+ const t=el('shortIn');t.placeholder=T('shortPh');t.setAttribute('aria-label',T('shortTag'));el('shortHint').textContent=grading?T('shortWait'):T(aiOn?'shortAi':'shortKey');
+ if(redraw&&game.answered)return markShort();if(redraw)return;
+ t.value='';t.disabled=false;t.className='';el('shortBtns').hidden=false;el('shortGo').disabled=el('shortSkip').disabled=false;el('feedback').hidden=true;el('next').hidden=true;t.focus()}
+const keyMark=(q,t)=>q.k.every(r=>r.test(t));
+async function submitShort(skip){
+ const g=game,t=el('shortIn').value.trim();if(!g||g.answered||grading||!g.qs[g.i]?.short)return;
+ if(!skip&&t.length<2){el('shortHint').textContent=T('shortEmpty');el('shortIn').focus();return}
+ const x=g.qs[g.i];let ok=false,tip='';
+ if(!skip){ok=keyMark(x.q,t);
+  if(aiOn){grading=true;el('shortIn').disabled=el('shortGo').disabled=el('shortSkip').disabled=true;el('shortHint').textContent=T('shortWait');
+   try{const r=await Promise.race([post('/api/ai/grade',{question:L(x.q).s,model:L(x.q).e,answer:t,lang}),new Promise((_,no)=>setTimeout(()=>no(Error('timeout')),20000))]);ok=r.correct===true;tip=r.feedback||''}catch{}
+   grading=false;if(game!==g)return}}
+ const said=skip?'?':t.replace(/[;✓✗\s]+/g,' ').replace(/^[\s-]+/,'').slice(0,60)||'?';
+ g.answered=true;g.shortRes={ok,tip,text:skip?'':t};g.streak=ok?g.streak+1:0;g.answers.push(qTag(g,x)+':'+said+(ok?'✓':'✗'));
+ if(ok){g.correct++;g.cash+=GAIN.cash;g.cust+=GAIN.cust;g.rep=Math.min(100,g.rep+GAIN.rep);g.hp=Math.min(100,g.hp+10);world.time+=10}
+ hud();sfx(ok?'right':'wrong');markShort();el('next').focus()}
+function markShort(){
+ const {ok,tip}=game.shortRes,q=L(game.qs[game.i].q),t=el('shortIn');t.disabled=true;t.className=ok?'right':'wrong';el('shortBtns').hidden=true;el('shortHint').textContent='';
+ el('fbHead').textContent=T(ok?'great':'shortMiss');el('fbText').textContent=' '+(tip?tip+' ':'')+T('shortModel')+q.e+(ok?T('okShort'):'');
+ el('feedback').hidden=false;el('next').textContent=T('continue');el('next').hidden=false}
+el('shortGo').onclick=()=>submitShort(false);el('shortSkip').onclick=()=>submitShort(true);
+el('shortIn').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submitShort(false)}};
 el('next').onclick=()=>{
  const w=world,tm=w.target,ok=game.answers[game.i].endsWith('✓');el('quiz').hidden=true;tm.done=ok?'ok':'bad';game.i++;game.answered=false;w.target=null;
+ if(tm.lock){w.lockDone=true;hud();cv.focus();banner(T('exitOpen'),'#7ee8a8');sfx('open');return}
  if(ok){burst(tm.x,tm.y,18,'#ffd36a',220,'coin');floatText(tm.x,tm.y-44,'+10 HP  +10 s','#7ee8a8')}
  else{w.alarm=.9;w.shake=.3;burst(tm.x,tm.y,14,'#ff5a4a',220,'spark');floatText(tm.x,tm.y-44,'−15 HP  −10 s','#ff6b5a');sfx('alarm')}
  hud();cv.focus();if(game.hp<=0)return fail('hp');
- if(w.terms.every(t=>t.done)){banner(T('exitOpen'),'#7ee8a8');hint(T('hAllOpen'));sfx('open')}};
+ if(w.terms.every(t=>t.done)){banner(T('shortBanner'),'#ffd36a');hint(T('hAllOpen'));sfx('open')}};
 el('quit').onclick=()=>{if(confirm(T('quitAsk'))){game=null;show('home')}};
 
 /* ---------- ending ---------- */
@@ -1052,8 +1101,8 @@ const TALK={
      zh:[['m','做得好，{name}。{n} 題答對 {c} 題。'],['a','有一題我猶豫太久了。'],['m','看看下面的回顧，把那題弄懂，下次就能拿三顆星。']]},
  50:{en:[['m','You made it out, but some choices cost NovaCup time and money.'],['a','I know. I got {w} wrong.'],['m','Read the review, then adjust your strategy. A pivot is not a failure.']],
      zh:[['m','你逃出來了，但有些選擇讓 NovaCup 付出了時間和金錢。'],['a','我知道，有 {w} 題選錯了。'],['m','先看回顧，再調整策略。轉向不是失敗。']]},
- 0:{en:[['m','{name}, the market did not respond this time.'],['a','I need to rethink this framework.'],['m','Right. Review {fw} and try again. I will be on comms.']],
-    zh:[['m','{name}，這次市場沒有反應。'],['a','我得重新想想這個架構。'],['m','對。先複習「{fw}」，再挑戰一次，我會在通訊器陪你。']]},
+ 0:{en:[['m','{name}, the market did not respond this time.'],['a','I need to go over this topic again.'],['m','Right. Review {fw} and try again. I will be on comms.']],
+    zh:[['m','{name}，這次市場沒有反應。'],['a','我得重新讀讀這個主題。'],['m','對。先複習「{fw}」，再挑戰一次，我會在通訊器陪你。']]},
  hp:{en:[['m','{name}! Security is on you. Pull out now!'],['a','Sorry, there were too many alarms.'],['m','Wrong answers set off alarms. Next time dodge the lasers and drones, and save your health for the questions.']],
      zh:[['m','{name}！保全追上來了，快撤退！'],['a','抱歉，警報太多了。'],['m','答錯會觸發警報。下次避開雷射和無人機，把血量留給答題。']]},
  time:{en:[['m','The vault is locked down, {name}.'],['a','I was so close to the exit.'],['m','Each correct answer adds 10 seconds. Plan a shorter route and try again.']],
@@ -1085,7 +1134,7 @@ function drawEnding(){
  endScene(g);el('eLevel').textContent=lvName(g.level);el('eTitle').textContent=end.title;el('eStars').innerHTML=starHtml(st);
  el('eScore').textContent=p+'%';el('eStory').textContent=end.story+(lang==='zh'?'（'+T('correctOf')(g.correct,total)+'）':' ('+T('correctOf')(g.correct,total)+')')+' '+T('leftStats')(g.hp,g.timeLeft);
  el('eCash').textContent=money(g.cash);el('eCust').textContent=g.cust.toLocaleString('en-US');el('eRep').textContent=g.rep;
- el('eReview').replaceChildren(...g.qs.map(({q},i)=>{const li=document.createElement('li'),a=g.answers[i],ok=a.endsWith('✓'),s=document.createElement('span');s.className=ok?'ok':'no';s.textContent=T(ok?'correct':a.includes(':-')?'notReached':'missed');li.append(s,' – '+L(q).s);return li}));
+ el('eReview').replaceChildren(...g.qs.map(({q},i)=>{const li=document.createElement('li'),a=g.answers[i],ok=a.endsWith('✓'),s=document.createElement('span');s.className=ok?'ok':'no';s.textContent=T(ok?'correct':a.endsWith(':-✗')?'notReached':'missed');li.append(s,' – '+L(q).s);return li}));
  showNewBadges();
 }
 async function finish(){
@@ -1108,7 +1157,7 @@ el('again').onclick=()=>lastGame&&start(lastGame.level.id);el('nextLevel').oncli
 /* ---------- AI Coach (local server only; the API key stays on the server) ---------- */
 el('aiCoach').onclick=async()=>{
  const g=lastGame;if(!g)return;setBusy(true);note(T('thinking'));
- try{const missed=g.qs.map(({q},i)=>({q,a:g.answers[i]})).filter(x=>x.a.endsWith('✗')).map(({q,a})=>({scenario:L(q).s,chosen:a.includes(':-')?T('notReached'):L(q).o[a.charCodeAt(a.indexOf(':')+1)-65],correct:L(q).o[q.a]}));
+ try{const missed=g.qs.map(({q},i)=>({q,a:g.answers[i]})).filter(x=>x.a.endsWith('✗')).map(({q,a})=>({scenario:L(q).s,chosen:a.endsWith(':-✗')?T('notReached'):L(q).o?L(q).o[a.charCodeAt(a.indexOf(':')+1)-65]:a.slice(a.indexOf(':')+1,-1),correct:L(q).o?L(q).o[q.a]:L(q).e}));
   const r=await post('/api/ai/coach',{level:L(g.level).title,framework:g.level.en.framework,score:g.p,missed,lang});el('aiText').textContent=r.text;el('aiText').hidden=false;note(T('aiReady'))}
  catch(e){note(e.message||String(e))}setBusy(false)};
 el('aiBonus').onclick=async()=>{

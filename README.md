@@ -1,17 +1,21 @@
-# 金庫大逃脫 – Business Innovation Stealth Game
+# 金庫大逃脫 – Data Analytics Stealth Game
 
-Track B (AI Educational Game) final project. NovaCup, a fictional drink startup, has an Innovation Vault in lockdown. The player is **Agent Nova**. Agent Nova hangs from a ceiling cable, dodges lasers and security drones, and unlocks four terminals in each room. Each terminal asks a business-innovation question. The interface works in English and Traditional Chinese.
+Track B (AI Educational Game) final project. NovaCup, a fictional drink startup, has a Data Vault in lockdown. The player is **Agent Nova**. Agent Nova hangs from a ceiling cable, dodges lasers and security drones, and unlocks four terminals in each room. Each terminal asks a question about data. The interface works in English and Traditional Chinese.
 
-| Mission | Title | Framework | Time limit |
+| Mission | Title | Data topic | Time limit |
 |---|---|---|---|
-| 1 | Customer Discovery | Design Thinking | 150 s |
-| 2 | Business Model Design | Business Model Canvas | 140 s |
-| 3 | Test and Learn | Lean Startup | 135 s |
-| 4 | Find a Blue Ocean | Blue Ocean Strategy | 130 s |
-| 5 | Disrupt the Market | Disruptive Innovation | 125 s |
-| 6 | Final Heist | All five frameworks (mixed) | 150 s |
+| 1 | Know Your Data | Data Basics | 150 s |
+| 2 | Clean Up the Mess | Data Cleaning | 140 s |
+| 3 | Reshape the Numbers | Data Transformation | 135 s |
+| 4 | Ask the Right Question | Levels of Analytics | 130 s |
+| 5 | Weigh the Evidence | Statistical Thinking | 125 s |
+| 6 | Final Heist | All five topics (mixed) | 150 s |
 
-Mission 6 opens when missions 1–5 are all cleared (50% or more). Each run takes one question from each of four random frameworks.
+Mission 6 opens when missions 1–5 are all cleared (50% or more). Each run takes one question from each of four random topics.
+
+Each of missions 1–5 has four questions: two adapted from the author's NotebookLM data quiz and two new NovaCup scenarios on the same topic.
+
+**Short answer:** after the four terminals, the exit hatch asks one short-answer question (one per topic; Mission 6 picks a topic at random), so a run has five scored questions. With a Claude API key, Claude marks the answer by its meaning (`/api/ai/grade`). Without a key, or if the call fails, the page checks for key words. A wrong short answer lowers the score but costs no HP or time.
 
 ## Controls
 | Key | Action |
