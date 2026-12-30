@@ -91,8 +91,8 @@ export function createStage(canvas, hud, base) {
   const camPos = new Vector3(), v = new Vector3();
   function sync(w, now) {
     if (!S || !w || S.id !== w.id) return; const p = w.p, xr = renderer.xr.isPresenting;
-    rig.position.set(p.x, xr ? p.y - (p.duck ? .55 : 0) : 0, p.z); rig.rotation.y = xr ? p.yaw : 0;
-    if (!xr) { camera.position.set(0, p.y + p.eye + (p.bob || 0), 0); camera.rotation.set(p.pitch, p.yaw, w.shake > 0 ? (Math.random() - .5) * .05 * w.shake : 0); }
+    rig.position.set(p.x, xr ? p.lift - (p.duck ? .55 : 0) : 0, p.z); rig.rotation.y = xr ? p.yaw : 0;
+    if (!xr) { camera.position.set(0, p.lift + p.eye + (p.bob || 0), 0); camera.rotation.set(p.pitch, p.yaw, w.shake > 0 ? (Math.random() - .5) * .05 * w.shake : 0); }
     camera.updateWorldMatrix(true, false); camera.getWorldPosition(camPos);
     const face = (o) => { o.getWorldPosition(v); return Math.atan2(camPos.x - v.x, camPos.z - v.z); };
     S.clues.forEach((c, i) => { const t = w.terms[i], near = t === w.near; c.g.visible = !t.done && !panel.visible; c.card.rotation.y = face(c.g) + Math.sin(now * 1.3 + i) * .5; c.card.position.y = 1.22 + Math.sin(now * 2 + i) * .04; c.tag.rotation.y = face(c.g); const dist = Math.hypot(camPos.x - t.x, camPos.z - t.y), k = Math.max(.8, dist / 2.6); c.tag.scale.setScalar(k); c.ring.material.opacity = near ? 1 : .55 + .3 * Math.sin(now * 4); c.ray.material.opacity = .15 * Math.min(1, Math.max(0, (dist - .9) / 1.6)); });

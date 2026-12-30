@@ -690,7 +690,7 @@ for(const k in PHOTO_SRC){const im=new Image();im.onload=()=>{PH[k]=im;drawLook(
    The local server and the share link load it from this computer. Opened as a file or from Apps Script, the page loads it from the project's public copy. */
 const ASSETS=location.protocol.startsWith('http')&&!gasRun?new URL('assets/',location.href).href:'https://cdn.jsdelivr.net/gh/WilsonLiao0208/vault-escape-game@main/assets/';
 let S3=null,S3p=null;
-function engine(){return S3p=S3p||import(ASSETS+'stage3d.js?v=22').then(m=>{S3=m.createStage(el('gl'),cv,ASSETS);S3.setAR(!!arStream);S3.vr.onSelect=vrSelect;S3.vr.onSqueeze=()=>pulse();S3.vr.onEnd=vrEnded;return S3}).catch(e=>{S3p=null;throw e})}
+function engine(){return S3p=S3p||import(ASSETS+'stage3d.js?v=23').then(m=>{S3=m.createStage(el('gl'),cv,ASSETS);S3.setAR(!!arStream);S3.vr.onSelect=vrSelect;S3.vr.onSqueeze=()=>pulse();S3.vr.onEnd=vrEnded;return S3}).catch(e=>{S3p=null;throw e})}
 async function loadRoom(){const w=world;if(!w)return;w.loadErr=null;goUi();
  try{const s=await engine();if(world!==w)return;s.loop(loop);const c=game.clues.map(x=>clueOf(x)[0]);await s.load(w.id,w.map,c,{open:T('uiOpen'),exitOpen:T('uiExit'),exitShut:T('uiShut')});if(world===w&&lang!==w.lang){w.lang=lang;return loadRoom()}}
  catch(e){console.error(e);if(world===w)w.loadErr=true}
@@ -700,7 +700,7 @@ function goUi(){if(!world)return;const b=el('go'),v=el('vrGo'),ok=roomReady();b.
  if(ok&&!el('introBox').hidden&&document.activeElement===document.body)b.focus()}
 
 let actx=null,muted=localStorage.getItem('vqMute')==='1';
-const SFX={pulse:[300,900,.18,'sine',.06],stun:[900,200,.25,'square',.04],alarm:[880,440,.35,'sawtooth',.05],hack:[440,880,.15,'triangle',.06],charge:[300,1300,.55,'sine',.05],shot:[1800,240,.22,'sawtooth',.045],jump:[260,520,.14,'sine',.05],right:[660,1320,.3,'triangle',.08],wrong:[220,110,.4,'square',.06],win:[523,1568,.7,'triangle',.08],fail:[330,80,.9,'sawtooth',.07],tick:[1200,1200,.05,'square',.025],open:[392,784,.4,'triangle',.07]};
+const SFX={pulse:[300,900,.18,'sine',.06],stun:[900,200,.25,'square',.04],alarm:[880,440,.35,'sawtooth',.05],hack:[440,880,.15,'triangle',.06],charge:[300,1300,.55,'sine',.05],shot:[1800,240,.22,'sawtooth',.045],jump:[170,110,.12,'sine',.05],land:[95,48,.14,'sine',.09],right:[660,1320,.3,'triangle',.08],wrong:[220,110,.4,'square',.06],win:[523,1568,.7,'triangle',.08],fail:[330,80,.9,'sawtooth',.07],tick:[1200,1200,.05,'square',.025],open:[392,784,.4,'triangle',.07]};
 function sfx(k){if(muted)return;try{actx=actx||new AudioContext();const [f1,f2,d,type,v]=SFX[k],o=actx.createOscillator(),g=actx.createGain(),n=actx.currentTime;o.type=type;o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(actx.destination);o.start(n);o.stop(n+d+.02)}catch{}}
 el('mute').onclick=()=>{muted=!muted;localStorage.setItem('vqMute',muted?'1':'0');el('mute').textContent=T(muted?'soundOff':'soundOn');cv.focus()};
 /* ---------- background music: original loops, synthesized live (no audio files, no copyrighted music) ----------
@@ -780,14 +780,14 @@ el('arBtn').onclick=()=>{arStream?arStop():arStart()};
 
 /* ---------- the stage (first person). Units: metres and seconds. yaw 0 looks along -z; the third coordinate z is called y in the clue list ---------- */
 function makeWorld(id){const m=MAPS[id-1],[x,z]=m.start,p0=g=>({x:g.path[0][0],z:g.path[0][1]});return{id,map:m,lang,t:0,lt:0,freeze:0,cloak:0,time:m.time,
- p:{x,z,y:0,yaw:Math.atan2(x-m.exit[0],z-m.exit[1]),pitch:0,eye:1.65,bob:0,vx:0,vz:0,vy:0,step:0,inv:2,cd:0,duck:false},
+ p:{x,z,y:0,yaw:Math.atan2(x-m.exit[0],z-m.exit[1]),pitch:0,eye:1.65,bob:0,vx:0,vz:0,vy:0,lift:0,dip:0,dv:0,jq:0,step:0,inv:2,cd:0,duck:false},
  terms:m.clues.map(([x,y])=>({x,y,done:null})),beams:m.beams.map(b=>({...b})),gates:m.gates.map(()=>({on:false,warn:false})),
  guards:m.guards.map(g=>({...p0(g),g,i:1,dir:Math.atan2(g.path[1][1]-g.path[0][1],g.path[1][0]-g.path[0][0]),wait:1,base:0,moving:false,stun:0,see:0,out:!!g.late,chase:0,charge:0,fire:0})),shots:[],escape:0,open:false,siren:0,
  texts:[],banner:{t:0},hint:{t:0},alarm:0,shake:0,pulse:0,phase:'play',phaseT:0,once:new Set(),warnCd:0,near:null,target:null,ended:false}}
 const floatText=(text,col)=>world.texts.push({text,col,life:1.5});
 const banner=(text,col)=>world.banner={text,col:col||'#fff',t:2};
 function hint(text,key){const w=world;if(key){if(w.once.has(key))return;w.once.add(key)}w.hint={text:TOUCH||S3?.inVR?text.replace(/ ?[（(][^（）()]*[）)]/g,''):text,t:3.6}} // key names in brackets are left out on phones and in VR
-const bodyH=p=>S3?.inVR?S3.head().y-p.y+.1:p.duck?1.1:1.75;
+const bodyH=p=>S3?.inVR?S3.head().y-p.lift+.1:p.duck?1.1:1.75;
 function turnVR(d){const p=world.p,h=S3.head(),dx=h.x-p.x,dz=h.z-p.z,c=Math.cos(d),s=Math.sin(d);p.yaw+=d;p.x=h.x-(dx*c+dz*s);p.z=h.z-(dz*c-dx*s)}
 
 function update(dt){
@@ -809,7 +809,7 @@ function update(dt){
  if(vr){const s=S3.sticks(),dz=v=>Math.abs(v)<.18?0:v;sx+=dz(s.x);sy+=dz(s.y);if(Math.abs(s.turn)>.7){if(!w.turned){w.turned=true;turnVR(-Math.sign(s.turn)*Math.PI/6)}}else if(Math.abs(s.turn)<.3)w.turned=false;
   if(s.up<-.7)jump();p.duck=s.up>.7;at=S3.head();dir=at.yaw}
  const m=Math.hypot(sx,sy);if(m>1){sx/=m;sy/=m}
- const sp=p.duck?1.3:2.4,k=Math.min(1,dt*10),tx=(Math.cos(dir)*sx+Math.sin(dir)*sy)*sp,tz=(-Math.sin(dir)*sx+Math.cos(dir)*sy)*sp;p.vx+=(tx-p.vx)*k;p.vz+=(tz-p.vz)*k;
+ const sp=p.duck?1.3:2.4,k=Math.min(1,dt*(p.y>0?3:10)),tx=(Math.cos(dir)*sx+Math.sin(dir)*sy)*sp,tz=(-Math.sin(dir)*sx+Math.cos(dir)*sy)*sp;p.vx+=(tx-p.vx)*k;p.vz+=(tz-p.vz)*k;
  const ox=w.px??at.x,oz=w.pz??at.z;let nx=at.x+p.vx*dt,nz=at.z+p.vz*dt;
  {const r=Math.hypot(nx,nz);if(r>ROOM){nx*=ROOM/r;nz*=ROOM/r}if(r<.75&&w.beams.length){const q=.75/(r||1);nx=r?nx*q:.75;nz*=q}}
  /* laser fences: solid while they are on */
@@ -817,12 +817,15 @@ function update(dt){
   if(w.freeze<=0&&w.gates[i].on&&s1*s2<0&&t1*t2<=0){nx=ox;nz=oz;p.vx=p.vz=0;if(p.inv<=0)hurt(15,T('hGate'))}
   else if(w.warnCd<=0&&Math.abs(s2)/Math.hypot(q.b[0]-q.a[0],q.b[1]-q.a[1])<.8&&Math.hypot(nx,nz)>.9&&nx*(q.a[0]+q.b[0])+nz*(q.a[1]+q.b[1])>0){hint(T('hNearGate'),'gate')}});
  p.x+=nx-at.x;p.z+=nz-at.z;w.px=nx;w.pz=nz;
- if(p.y>0||p.vy>0){p.vy-=9.8*dt;p.y=Math.max(0,p.y+p.vy*dt);if(p.y===0)p.vy=0}
- p.eye+=((p.duck?1.02:1.65)-p.eye)*Math.min(1,dt*12);const v=Math.hypot(p.vx,p.vz);if(v>.4&&p.y===0)p.step+=dt*v*3.4;p.bob=RM?0:Math.sin(p.step*2)*.022*Math.min(1,v/2);
+ /* jump: a short hop. The view rises about half as far as the feet (the legs are pulled up), and the knees give a little on landing. */
+ p.jq=Math.max(0,p.jq-dt);
+ if(p.y>0||p.vy>0){p.vy-=13*dt;p.y=Math.max(0,p.y+p.vy*dt);if(p.y===0){p.vy=0;if(!RM&&!S3?.inVR)p.dv=-1.5;sfx('land');if(p.jq>0)jump()}}
+ p.dv+=(-190*p.dip-22*p.dv)*dt;p.dip+=p.dv*dt;p.lift=p.y*.55+p.dip;
+ p.eye+=((p.duck?1.02:1.65)-p.eye)*Math.min(1,dt*12);const v=Math.hypot(p.vx,p.vz);if(v>.4&&p.y===0)p.step+=dt*v*3.4;p.bob+=((RM||p.y>0?0:Math.sin(p.step*2)*.022*Math.min(1,v/2))-p.bob)*Math.min(1,dt*14);
  if(w.phase!=='play')return;
  /* rotating lasers: jump over the low one, crouch under the high one */
  const R=Math.hypot(nx,nz),pa=Math.atan2(nz,nx),top=p.y+bodyH(p);
- if(w.freeze<=0)for(const b of w.beams){const d=Math.sin(pa-b.a)*R,low=b.h<.8,inWay=p.y<b.h&&top>b.h;
+ if(w.freeze<=0)for(const b of w.beams){const d=Math.sin(pa-b.a)*R,low=b.h<.8,inWay=p.y<b.h-.1&&top>b.h;
   if(Math.abs(d)<.13&&inWay&&p.inv<=0)hurt(15,T(low?'hLow':'hHigh'));
   else if(inWay&&w.warnCd<=0){let gap=((pa-b.a)*Math.sign(b.w))%Math.PI;if(gap<0)gap+=Math.PI;if(gap/Math.abs(b.w)<1.3){hint(T(low?'hNearLow':'hNearHigh'));w.warnCd=low?3:3}}}
  /* guards: they patrol until the flashlight finds the player, then run after the player and fire slow light shots */
@@ -865,7 +868,7 @@ function hurt(n,msg){const w=world;game.hits++;game.hp=Math.max(0,game.hp-n);w.p
  if(game.hp<=0)return fail('hp');if(game.hp<=30)hint(T('hLowHp'),'lowhp')}
 function fail(kind){const w=world;if(w.phase!=='play')return;game.fail=kind;w.phase='fail';w.phaseT=0;w.alarm=1.5;unlockPtr();banner(T(kind==='hp'?'caught':'timeUp'),'#ff6b5a');sfx('fail');BGM.level(0)}
 const playing=()=>world&&world.phase==='play'&&running();
-function jump(){const p=world?.p;if(!playing()||p.y>0||p.vy>0)return;p.vy=4.2;p.y=.001;sfx('jump')}
+function jump(){const p=world?.p;if(!playing())return;if(p.y>0||p.vy>0){p.jq=.15;return}p.jq=0;p.vy=4;p.y=.001;sfx('jump')}
 /* Signal jammer: every guard stops and goes dark for 4 seconds, then it recharges for 8 seconds. */
 function pulse(){const w=world;if(!playing())return;const p=w.p;if(p.cd>0){hint(T('hPulseCd')(Math.ceil(p.cd)));return}p.cd=8;w.pulse=.4;sfx('pulse');for(const o of w.guards)o.stun=4;w.shots=[];hint(T('hStunned'))}
 function tryHack(){if(playing()&&world.near)hack(world.near)}

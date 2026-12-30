@@ -100,6 +100,7 @@
 | 90 | 幫我生關於這個遊戲的PPT 5~10分鐘不要太多 | Made a short deck about the v22 game: 8 slides plus references, in Chinese and English, with new screenshots (test data), and one speaker script with both languages and a Q&A (about 7–8 minutes with a 2-minute demo). share_qr.py now updates these decks too. |
 | 91 | 這個遊戲會讓我學到甚麼能力 | Explained the skills each mission practices: checking data quality, cleaning data, transforming and comparing data, the levels of analytics, and statistical thinking, plus judging AI results. Noted that the learning effect has not been formally tested. |
 | 92 | 背景動機、研究問題是甚麼 | Wrote the background, motivation and three research questions for the current finance-data version of the game, in Chinese and English, with what has been done for each question and what has not been tested yet. |
+| 93 | 你不覺得程式跳躍起來怪怪的嗎 | Measured the jump: the view rose about 90 cm for a 32 cm laser, floated for almost 0.9 s and stopped dead on landing. Made it a short hop (about 0.6 s, view up 32 cm) with a soft landing, new sounds and a jump key that still counts if pressed just before landing. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
@@ -135,5 +136,6 @@
 | v20 | Finance story mode: recap, briefing, clue files with hints, questions after the escape, and a story ending. Correct answers no longer change HP or time; clue files do. A failed stage is not scored or saved. |
 | v21 | First-person 3D stage in real 360° rooms with a real-person guard, plus VR (WebXR). New files: `assets/`, `src/stage3d.js`. `server.js` serves `/assets/`. |
 | v22 | Escape mode: guards chase and fire light shots, alarm with a 10-second exit, story consequences for every wrong answer, nudges in clue files. |
+| v23 | More natural jump: shorter, lower view, soft landing, softer sounds. |
 
 The git history of this folder (`git log`) records the committed versions.
