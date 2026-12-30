@@ -101,6 +101,7 @@
 | 91 | 這個遊戲會讓我學到甚麼能力 | Explained the skills each mission practices: checking data quality, cleaning data, transforming and comparing data, the levels of analytics, and statistical thinking, plus judging AI results. Noted that the learning effect has not been formally tested. |
 | 92 | 背景動機、研究問題是甚麼 | Wrote the background, motivation and three research questions for the current finance-data version of the game, in Chinese and English, with what has been done for each question and what has not been tested yet. |
 | 93 | 你不覺得程式跳躍起來怪怪的嗎 | Measured the jump: the view rose about 90 cm for a 32 cm laser, floated for almost 0.9 s and stopped dead on landing. Made it a short hop (about 0.6 s, view up 32 cm) with a soft landing, new sounds and a jump key that still counts if pressed just before landing. |
+| 94 | 網址再幫我開一次 | Tried several more Cloudflare quick tunnels over QUIC and HTTP/2. Each connected, but Cloudflare's own DNS servers never listed the addresses, so none could be opened. The local game still works. Recommended the fixed link, which needs one login by the user. |
 
 ## 2. Prompts used inside the game (sent to Claude by `server.js`)
 
